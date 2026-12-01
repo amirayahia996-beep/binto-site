@@ -70,19 +70,12 @@ button{font:inherit;cursor:pointer}
 .sec>h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;color:var(--teal)}
 .sec>p.sub{color:var(--teal2);font-size:16px;margin-top:-8px}
 
-/* ===== وش يناسبكم ===== */
-.quiz{background:var(--teal2);color:var(--sand);border-radius:14px;padding:clamp(22px,4vw,34px);display:grid;gap:18px}
-.quiz h2{font-size:clamp(22px,3vw,28px);font-weight:800}
-.quiz h2 .m{color:var(--sand)}
-.q{display:grid;gap:10px}
-.q>b{font-size:17px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{background:transparent;color:var(--sand);border:1.5px solid var(--soft);border-radius:999px;padding:8px 18px;font-weight:700;font-size:16px;transition:background .2s,color .2s,border-color .2s}
-.chip:hover{border-color:var(--gold)}
-.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--night)}
-.ans{min-height:1.7em;font-size:17px;font-weight:700}
-.ans b{color:var(--gold)}
-.ans a{color:var(--sand);font-weight:800;margin-inline-start:6px}
+/* ===== رابط الأعمال ===== */
+.works{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--teal2);color:var(--sand);border-radius:14px;padding:18px 22px;text-decoration:none;font-weight:800;font-size:clamp(17px,2.2vw,20px);transition:translate .3s var(--ease),background .25s}
+.works:hover{translate:0 -3px;background:var(--teal)}
+.works .ic{width:52px;height:52px;border-radius:50%;background:var(--teal);display:grid;place-items:center;flex:none}
+.works:hover .ic{background:var(--teal2)}
+.works .ar{color:var(--gold)}
 
 /* ===== البطاقات ===== */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:stretch}
@@ -101,7 +94,6 @@ button{font:inherit;cursor:pointer}
 .card .for{font-size:16px;color:var(--teal2);min-height:3.4em}
 .card.main .for{color:var(--soft)}
 .flag{position:absolute;top:-14px;right:22px;background:var(--gold);color:var(--night);font-size:13px;font-weight:800;padding:3px 14px;border-radius:999px}
-.fit{position:absolute;top:-14px;left:22px;background:var(--rose);color:var(--night);font-size:13px;font-weight:800;padding:3px 14px;border-radius:999px;animation:pop .4s var(--ease)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .pricebox{display:grid;gap:6px;justify-items:start}
 .offer{font-size:13px;font-weight:800;color:var(--night);background:var(--rose);padding:3px 12px;border-radius:6px}
@@ -200,7 +192,7 @@ button{font:inherit;cursor:pointer}
       <span>ينتهي العرض خلال</span>
       <div class="tbox"><div><b id="td">–</b><small>يوم</small></div><div><b id="th">–</b><small>ساعة</small></div><div><b id="tm">–</b><small>دقيقة</small></div><div><b id="ts">–</b><small>ثانية</small></div></div>
     </div>
-    <a class="go" href="#fit">اختيار الباقة المناسبة ↓</a>
+    <a class="go" href="#plans">اختيار الباقة المناسبة ↓</a>
   </header>
 
   <section class="sec rv">
@@ -214,22 +206,7 @@ button{font:inherit;cursor:pointer}
     </div>
   </section>
 
-  <section class="quiz rv" id="fit" aria-labelledby="fit-h">
-    <h2 id="fit-h">وش <span class="m">يناسبكم</span>؟ سؤالين بس</h2>
-    <div class="q"><b>كم منشور بالأسبوع؟</b>
-      <div class="chips" data-q="posts">
-        <button class="chip" data-v="0" aria-pressed="false">منشورين</button>
-        <button class="chip" data-v="1" aria-pressed="false">3 منشورات</button>
-        <button class="chip" data-v="2" aria-pressed="false">4 وأكثر</button>
-      </div></div>
-    <div class="q"><b>فيديو موشن أو كاروسيل؟</b>
-      <div class="chips" data-q="motion">
-        <button class="chip" data-v="0" aria-pressed="false">مو ضروري</button>
-        <button class="chip" data-v="1" aria-pressed="false">مرة أو مرتين بالشهر</button>
-        <button class="chip" data-v="2" aria-pressed="false">كل أسبوع</button>
-      </div></div>
-    <p class="ans" id="ans" aria-live="polite"></p>
-  </section>
+  <a class="works rv" href="https://bintodesign.net/#work" target="_blank" rel="noopener"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C8A24A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>نماذج من أعمالنا <span class="ar">←</span></a>
 
   <section class="sec" id="plans">
     <h2>الباقات</h2>
@@ -324,6 +301,7 @@ button{font:inherit;cursor:pointer}
 
   <nav class="foot rv" aria-label="التواصل">
     <a href="https://wa.me/966534189330" aria-label="الواتساب" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#C8A24A" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+    <a href="https://bintodesign.net/#work" aria-label="أعمالنا على الموقع" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8A24A" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></a>
     <a href="https://www.instagram.com/bintodesign/" aria-label="إنستقرام" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8A24A" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="#C8A24A" stroke="none"/></svg></a>
   </nav>
 </div>
@@ -389,24 +367,6 @@ function select(k,scroll){
 cards.forEach(c=>{
   c.addEventListener('click',e=>{if(!e.target.closest('.pick'))select(c.dataset.k)});
   c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(c.dataset.k)}});
-});
-
-/* وش يناسبكم */
-const ans={};
-document.querySelectorAll('.chips').forEach(g=>{
-  g.addEventListener('click',e=>{
-    const b=e.target.closest('.chip');if(!b)return;
-    g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    ans[g.dataset.q]=+b.dataset.v;
-    if('posts' in ans&&'motion' in ans){
-      const k=['start','grow','pro'][Math.max(ans.posts,ans.motion)];
-      document.querySelectorAll('.fit').forEach(f=>f.remove());
-      const f=document.createElement('span');f.className='fit';f.textContent='يناسبكم';
-      document.querySelector('.card[data-k="'+k+'"]').appendChild(f);
-      $('ans').innerHTML='الأنسب لكم: <b>'+PLANS[k].name+'</b> <a href="#plans">عرض الباقة ←</a>';
-      select(k,true);
-    }
-  });
 });
 
 /* الظهور عند التمرير + عدّ الأسعار */
