@@ -11,9 +11,9 @@
   });
 })();
 
-// عداد العرض — نهاية العرض: 30 نوفمبر 2026، 11:59:59 مساءً بتوقيت الرياض
+// عداد العرض — نهاية العرض: 31 ديسمبر 2026، 11:59:59 مساءً بتوقيت الرياض
 (function () {
-  var END = Date.parse('2026-11-30T23:59:59+03:00');
+  var END = Date.parse('2026-12-31T23:59:59+03:00');
   var timer = document.getElementById('offer-timer');
   var over = document.getElementById('offer-over');
   if (!timer) return;
