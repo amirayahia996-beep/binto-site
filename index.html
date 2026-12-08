@@ -193,6 +193,17 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 .rn{display:flex;justify-content:center;gap:12px;margin-top:26px}
 .rn button{width:54px;height:54px;border-radius:50%;border:0;background:var(--gold);color:var(--night);font-size:24px}
 
+/* الفيديوهات */
+.vids{background:var(--night);color:var(--sand);padding-block:90px;text-align:center}.vids .big{color:var(--sand)}
+.vr{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-top:36px;padding-inline:24px}.vr::-webkit-scrollbar{display:none}
+.vd{flex:none;width:min(270px,68vw);margin:0;scroll-snap-align:center}.vd:first-child{margin-inline-start:auto}.vd:last-child{margin-inline-end:auto}
+.vd button,.vd video{display:block;position:relative;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:28px;overflow:hidden;background:var(--teal);cursor:pointer}
+.vd img{width:100%;height:100%;object-fit:cover;transition:scale .7s var(--ease)}.vd button:hover img{scale:1.04}
+.vd i{position:absolute;inset:20% 0 0;margin:auto;width:74px;height:74px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.vd i::after{content:"";border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--night);margin-left:6px}
+.vd figcaption{padding-top:14px;line-height:1.5}.vd b{display:block;font-size:20px;font-weight:800}
+.playing .bot{opacity:0;visibility:hidden}
+
 /* المواقع */
 .sites{background:var(--sand);padding-block:90px}.sites .big{text-align:center}
 .sg{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
@@ -332,6 +343,10 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
   <div class="rn"><button id="pv" aria-label="السابق">→</button><button id="nx" aria-label="التالي">←</button></div>
 </div></section>
 
+<section class="vids" id="videos"><div class="wrap">
+  <h2 class="big rv"><small>فيديو وموشن</small>اضغطوا وشوفوا</h2>
+</div><div class="vr" id="vr"></div></section>
+
 <section class="sites" id="sites"><div class="wrap">
   <h2 class="big rv"><small>مواقع وصفحات هبوط</small>ادخلوا وجرّبوها بأنفسكم</h2>
   <div class="sg">
@@ -393,6 +408,12 @@ $('wt').innerHTML=W.map(w=>`<button role="tab" aria-controls="ring">${w[1]}</but
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();[...ring.children].forEach(x=>x.loading='eager')}},{rootMargin:'900px 0px'}).observe(ring);
 const mv=d=>{at+=d;lay()};$('nx').onclick=()=>mv(1);$('pv').onclick=()=>mv(-1);addEventListener('resize',lay);
 let px=null;ring.onpointerdown=e=>px=e.clientX;addEventListener('pointerup',e=>{if(px===null)return;const d=e.clientX-px;px=null;if(Math.abs(d)>40)mv(d>0?1:-1)});addEventListener('pointercancel',()=>px=null);
+// الفيديوهات: الملف، العميل، العنوان. ما يتحمّل الفيديو إلا بعد الضغط، ويشتغل واحد بس
+const V=[['mehwar-1','محور الأبطال','أول خطوة للبطل المائي'],['celine-1','Céline Beauty Clinics','الدكتور يتكلم عن الفيلر'],['mehwar-2','محور الأبطال','أجواء المسبح']];
+$('vr').innerHTML=V.map(v=>`<figure class="vd"><button type="button" aria-label="تشغيل فيديو ${v[1]}: ${v[2]}"><img src="videos/${v[0]}.jpg" width="540" height="960" alt="" loading="lazy"><i aria-hidden="true"></i></button><figcaption><b>${v[1]}</b>${v[2]}</figcaption></figure>`).join('');
+all('.vd button').forEach((b,i)=>b.onclick=()=>{const v=document.createElement('video');v.controls=v.playsInline=true;v.poster=`videos/${V[i][0]}.jpg`;v.src=`videos/${V[i][0]}.mp4`;v.setAttribute('aria-label',V[i][1]+': '+V[i][2]);
+  v.onplay=()=>{all('.vd video').forEach(o=>o!==v&&o.pause());document.body.classList.add('playing')};v.onpause=v.onended=()=>{if(![...all('.vd video')].some(o=>!o.paused))document.body.classList.remove('playing')};
+  new IntersectionObserver(e=>{if(!e[0].isIntersecting)v.pause()}).observe(v);b.replaceWith(v);v.focus({preventScroll:true});v.play().catch(()=>{})});
 // النموذج
 const Q=[['وش نوع نشاطكم؟',['مطعم أو كافيه','متجر','عيادة أو مركز','شركة خدمات','غيره']],['وش تحتاجون؟',['محتوى سوشال','موقع أو صفحة هبوط','متجر','لينكدإن','ما أدري، أبغى رأيكم']]];
 const pick=[];
@@ -406,7 +427,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]
 // بي-بوت يطير بين الأقسام: القسم، الجهة (R يمين / L يسار)، الجملة
 const bot=$('bot'),slot=$('slot'),say=$('say');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const P=[['.hero','R','وين الزبون؟'],['.facts','L','بدون مبالغات!'],['.need','R','أي وحدة تشبهكم؟'],['.how','L','خطوة خطوة'],['.wave','R','ولا رسالة؟'],['.hard','L','راسي لفّ!'],['.ease','R','كذا أريح!'],['.svc','L','وش تختارون؟'],['.work','R','أحب هذي!'],['.sites','L','ادخلوا وجرّبوا'],['.faq','R','اسألوا عادي'],['.start','L','باقي ضغطتين!'],['.foot','R','نشوفكم!']].map(p=>[document.querySelector(p[0]),p[1],p[2]]);
+  const P=[['.hero','R','وين الزبون؟'],['.facts','L','بدون مبالغات!'],['.need','R','أي وحدة تشبهكم؟'],['.how','L','خطوة خطوة'],['.wave','R','ولا رسالة؟'],['.hard','L','راسي لفّ!'],['.ease','R','كذا أريح!'],['.svc','L','وش تختارون؟'],['.work','R','أحب هذي!'],['.vids','R','شغّلوا الصوت!'],['.sites','L','ادخلوا وجرّبوا'],['.faq','R','اسألوا عادي'],['.start','L','باقي ضغطتين!'],['.foot','R','نشوفكم!']].map(p=>[document.querySelector(p[0]),p[1],p[2]]);
   let at=-1,raf=0,t0=0,tm,p=null,v=[0,0,0];
   const goal=()=>{ // [يسار، أعلى، عرض]
     const W=document.documentElement.clientWidth,H=innerHeight;
@@ -419,7 +440,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     if(m<1.5){p=g;v=[0,0,0];raf=0}else raf=requestAnimationFrame(tick);draw()};
   const wake=()=>{if(!raf){t0=performance.now();raf=requestAnimationFrame(tick)}};
   const look=()=>{let n=0;P.forEach((q,i)=>{if(q[0].getBoundingClientRect().top<innerHeight*.55)n=i});
-    if(n!==at){const first=at<0;at=n;bot.className='bot '+P[n][1]+(n?'':' home')+(n>10?' end':'');if(!first)v[1]-=620;
+    if(n!==at){const first=at<0;at=n;bot.className='bot '+P[n][1]+(n?'':' home')+(n>11?' end':'');if(!first)v[1]-=620;
       clearTimeout(tm);tm=setTimeout(()=>{say.textContent=P[at][2];bot.classList.add('talk');if(at)tm=setTimeout(()=>bot.classList.remove('talk'),3200)},first?500:850)}
     if(p)wake()};
   bot.hidden=false;slot.classList.add('off');look();p=goal();draw();
