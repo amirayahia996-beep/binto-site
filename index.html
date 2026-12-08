@@ -188,6 +188,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 .ws{margin-top:14px;opacity:.85}
 .ring{position:relative;height:clamp(340px,34vw,430px);margin-top:26px;perspective:1100px;touch-action:pan-y;user-select:none}
 .ring img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;aspect-ratio:4/5;object-fit:cover;clip-path:inset(3.2% round 24px);transition:transform .7s var(--ease),opacity .5s}
+.ring img.sq{height:80%;top:10%;aspect-ratio:1}.ring img[src*=jarra]{clip-path:inset(0 round 24px)}
 .rn{display:flex;justify-content:center;gap:12px;margin-top:26px}
 .rn button{width:54px;height:54px;border-radius:50%;border:0;background:var(--gold);color:var(--night);font-size:24px}
 
@@ -376,7 +377,7 @@ let y0=scrollY;const bar=()=>{if(Math.abs(scrollY-y0)>60){open(false);y0=scrollY
 addEventListener('scroll',bar,{passive:true});bar();
 $('dots').onclick=()=>{y0=scrollY;open(!nav.classList.contains('open'))};
 // العملاء: المفتاح، الاسم، الوصف، أرقام الصور (بدون صور قبل/بعد)
-const W=[['mehwar','محور الأبطال','مركز رياضي للأطفال',[3,2,4,5,6,7,8,1]],['celine','Céline Beauty Clinics','عيادات تجميل وليزر · مكة المكرمة',[13,9,2,15,16,17,11]],['mubarak','مجمع مبارك الطبي','عيادات أسنان وجلدية وتجميل · مكة المكرمة',[3,8,4,5,1,6]],['alaa','مجمع آلاء لطب الأسنان','عيادة أسنان',[7,6,4,2,1]]];
+const W=[['jarra','مطاعم الجرة','مطاعم · الشرائع',[1,2,3,4,5,6,7]],['mehwar','محور الأبطال','مركز رياضي للأطفال',[3,2,4,5,6,7,8,1]],['celine','Céline Beauty Clinics','عيادات تجميل وليزر · مكة المكرمة',[13,9,2,15,16,17,11]],['mubarak','مجمع مبارك الطبي','عيادات أسنان وجلدية وتجميل · مكة المكرمة',[3,8,4,5,1,6]],['alaa','مجمع آلاء لطب الأسنان','عيادة أسنان',[7,4,2,1]]];
 const names=W.map(w=>`<span>${w[1]}</span>`).join('');
 $('mq').innerHTML=names+`<div style="display:contents" aria-hidden="true">${names.repeat(7)}</div>`;
 // الخطوات
@@ -387,8 +388,9 @@ all('.tg button').forEach(b=>b.onclick=()=>steps(b.dataset.k));steps('content');
 let at=0;const ring=$('ring');
 function lay(){const im=[...ring.children],n=im.length,w=ring.clientHeight*.8;im.forEach((e,i)=>{let d=((i-at)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d),x=a?-Math.sign(d)*w*(1.02+(a-1)*.72):0;
   e.style.transform=`translateX(calc(-50% + ${x}px)) translateZ(${-a*90}px) rotateY(${-d*27}deg)`;e.style.opacity=a>2?0:1;e.style.zIndex=9-a;e.setAttribute('aria-hidden',a>0)})}
-function work(i){const w=W[i];at=0;$('ws').textContent=w[2];ring.innerHTML=w[3].map(n=>`<img draggable="false" src="work/${w[0]}-${String(n).padStart(2,'0')}.jpg" alt="تصميم من أعمال بنتو لـ${w[1]}" loading="lazy">`).join('');lay();all('#wt button').forEach((b,j)=>b.setAttribute('aria-selected',j===i))}
-$('wt').innerHTML=W.map(w=>`<button role="tab" aria-controls="ring">${w[1]}</button>`).join('');all('#wt button').forEach((b,i)=>b.onclick=()=>work(i));work(0);
+function work(i,now){const w=W[i];at=0;$('ws').textContent=w[2];ring.innerHTML=w[3].map(n=>`<img draggable="false" src="work/${w[0]}-${String(n).padStart(2,'0')}.jpg" alt="تصميم من أعمال بنتو لـ${w[1]}" loading="${now?"eager":"lazy"}">`).join('');[...ring.children].forEach(e=>{e.onload=()=>e.classList.toggle('sq',e.naturalWidth>e.naturalHeight*.95);if(e.complete&&e.naturalWidth)e.onload()});lay();all('#wt button').forEach((b,j)=>b.setAttribute('aria-selected',j===i))}
+$('wt').innerHTML=W.map(w=>`<button role="tab" aria-controls="ring">${w[1]}</button>`).join('');all('#wt button').forEach((b,i)=>b.onclick=()=>work(i,1));work(0);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();[...ring.children].forEach(x=>x.loading='eager')}},{rootMargin:'900px 0px'}).observe(ring);
 const mv=d=>{at+=d;lay()};$('nx').onclick=()=>mv(1);$('pv').onclick=()=>mv(-1);addEventListener('resize',lay);
 let px=null;ring.onpointerdown=e=>px=e.clientX;addEventListener('pointerup',e=>{if(px===null)return;const d=e.clientX-px;px=null;if(Math.abs(d)>40)mv(d>0?1:-1)});addEventListener('pointercancel',()=>px=null);
 // النموذج
