@@ -316,6 +316,23 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 .v3 .slot{top:20%}.v3 .slot[data-s="0"]{left:auto;right:-20%}.v3 .slot[data-s="1"]{left:-20%}
 @media(max-width:700px){.v3 .slot{top:-46px}.v3 .slot[data-s="0"]{right:0}.v3 .slot[data-s="1"]{left:0}.v3 .faces{margin-top:70px}}
 @media(min-width:701px) and (max-width:1000px){.v3 .slot[data-s="0"]{right:-8%}.v3 .slot[data-s="1"]{left:-8%}}
+
+/* وين يضيع الزبون: شغل حقيقي بدل الرسومات */
+.nc{padding:10px 10px 18px}
+.nc .pic{position:relative;aspect-ratio:4/5;order:-1;margin-bottom:16px}
+.nc .pic img{width:100%;height:100%;object-fit:cover;transition:scale .7s var(--ease)}
+.nc:hover .pic img{scale:1.06}
+.nc .tg{position:absolute;top:12px;inset-inline-start:12px;background:var(--night);color:var(--sand);border-radius:999px;padding:3px 13px;font-size:14px;font-weight:800}
+.nc em{position:absolute;bottom:12px;inset-inline-end:12px;background:rgba(246,242,237,.92);color:var(--teal);border-radius:999px;padding:2px 11px;font-size:12px;font-style:normal;font-weight:700}
+.nc b{font-size:clamp(19px,1.7vw,23px)}
+.nc p{display:flex;gap:7px;align-items:flex-start;padding-top:8px;color:var(--teal)}
+.nc p i{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--gold);color:var(--night);font-style:normal;font-size:13px;font-weight:800}
+.need .big small{display:block;font-size:.42em;font-weight:600;color:var(--gold);margin-bottom:4px}
+@media(max-width:700px){.nc .pic{aspect-ratio:16/11}}
+.nc img[src*="sites/"]{object-position:100% 0}
+.nc img[src*="khotwa"]{object-position:50% 18%}
+.nc .tg{top:auto;bottom:12px}
+@media(max-width:700px){.in4{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.in4::-webkit-scrollbar{display:none}.in4 .nc{scroll-snap-align:center}.nc .pic{aspect-ratio:4/5}}
 </style>
 </head>
 <body>
@@ -348,13 +365,8 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 
 
 <section class="need"><div class="wrap"><div class="pan rv">
-  <h2 class="big">وش ناقص حضوركم؟</h2>
-  <div class="in4">
-    <a class="nc" href="#services"><b>محتوى</b><p>حساب ينشر كثير، والرسائل قليلة؟</p><div class="pic"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#2F6B6E" d="M0 0h200v200H0z"/><rect x="42" y="30" width="84" height="146" rx="16" fill="#062B2C"/><rect x="49" y="38" width="70" height="130" rx="10" fill="#F6F2ED"/><rect x="56" y="46" width="56" height="56" rx="8" fill="#CFA2A2"/><path d="m77 62 20 12-20 12z" fill="#062B2C"/><rect x="72" y="110" width="40" height="7" rx="3.5" fill="#0B3D3F"/><rect x="84" y="122" width="28" height="6" rx="3" fill="#D9D2CB"/><rect x="66" y="138" width="46" height="18" rx="9" fill="#C8A24A"/><rect x="104" y="58" width="68" height="42" rx="16" fill="#C8A24A"/><path d="M146 92h18v20z" fill="#C8A24A"/><circle cx="123" cy="79" r="5" fill="#062B2C"/><circle cx="138" cy="79" r="5" fill="#062B2C"/><circle cx="153" cy="79" r="5" fill="#062B2C"/></svg></div></a>
-    <a class="nc" href="#services"><b>هوية</b><p>كل منشور بشكل، وما أحد يعرفكم من أول نظرة؟</p><div class="pic"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0B3D3F" d="M0 0h200v200H0z"/><g transform="rotate(-14 70 165)"><rect x="46" y="44" width="50" height="126" rx="12" fill="#CFA2A2"/></g><g transform="rotate(6 80 165)"><rect x="66" y="40" width="50" height="126" rx="12" fill="#C8A24A"/></g><g transform="rotate(24 90 165)"><rect x="82" y="40" width="50" height="126" rx="12" fill="#F6F2ED"/><circle cx="107" cy="68" r="14" fill="#0B3D3F"/><rect x="93" y="94" width="28" height="6" rx="3" fill="#2F6B6E"/><rect x="93" y="106" width="28" height="6" rx="3" fill="#D9D2CB"/></g><circle cx="90" cy="152" r="5" fill="#062B2C"/></svg></div></a>
-    <a class="nc" href="#services"><b>موقع</b><p>يعرّف بكم، وما فيه طريق واضح للتواصل؟</p><div class="pic"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#C8A24A" d="M0 0h200v200H0z"/><rect x="28" y="42" width="144" height="116" rx="14" fill="#F6F2ED"/><path fill="#0B3D3F" d="M28 66V56a14 14 0 0 1 14-14h116a14 14 0 0 1 14 14v10z"/><rect x="84" y="80" width="74" height="12" rx="6" fill="#0B3D3F"/><rect x="104" y="98" width="54" height="8" rx="4" fill="#D9D2CB"/><rect x="100" y="118" width="58" height="22" rx="11" fill="#CFA2A2"/><circle cx="60" cy="108" r="20" fill="#2F6B6E"/><path d="m112 132 10 34 8-13 15-2z" fill="#062B2C"/></svg></div></a>
-    <a class="nc" href="#services"><b>متجر</b><p>فيه زيارات، والسلة فاضية؟</p><div class="pic"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#CFA2A2" d="M0 0h200v200H0z"/><path fill="#F6F2ED" d="M40 88h120v82H40z"/><path fill="#0B3D3F" d="M30 46h140l14 40H16z"/><path fill="#C8A24A" d="M20 86h32a16 16 0 0 1-32 0m64 0h32a16 16 0 0 1-32 0m64 0h32a16 16 0 0 1-32 0"/><path fill="#F6F2ED" d="M52 86h32a16 16 0 0 1-32 0m64 0h32a16 16 0 0 1-32 0"/><path fill="#2F6B6E" d="M54 118h44v30H54z"/><path fill="#062B2C" d="M114 118h30v52h-30z"/></svg></div></a>
-  </div>
+  <h2 class="big"><small>اختاروا اللي يشبهكم</small>وين يضيع عليكم الزبون؟</h2>
+  <div class="in4"><a class="nc" href="#services"><div class="pic"><img src="videos/khotwa-1.jpg" alt="" loading="lazy"><span class="tg">محتوى</span><em>خطوة خير</em></div><b>يشوف المنشور… ويكمّل تمرير</b><p><i aria-hidden="true">✓</i>محتوى يوقفه من أول ثانيتين، ويقول له وش يسوي بعدها.</p></a><a class="nc" href="#services"><div class="pic"><img src="work/mubarak-11.jpg" alt="" loading="lazy"><span class="tg">هوية</span><em>مجمع مبارك الطبي</em></div><b>يشوفكم… وما يتذكركم</b><p><i aria-hidden="true">✓</i>هوية واحدة في كل منشور، تنعرفون فيها من أول نظرة.</p></a><a class="nc" href="#services"><div class="pic"><img src="sites/truegamers.jpg" alt="" loading="lazy"><span class="tg">موقع</span><em>ترو جيمرز</em></div><b>يدخل الموقع… وما يلقى وين يضغط</b><p><i aria-hidden="true">✓</i>موقع كل صفحة فيه توصل لزر حجز أو تواصل.</p></a><a class="nc" href="#services"><div class="pic"><img src="work/glory-03.jpg" alt="" loading="lazy"><span class="tg">متجر</span><em>مجد الجمال</em></div><b>يحب المنتج… وما يكمّل الطلب</b><p><i aria-hidden="true">✓</i>صور منتجات تبيع، وخطوات طلب أقصر.</p></a></div>
 </div></div></section>
 
 <section class="how" id="how"><div class="wrap">
