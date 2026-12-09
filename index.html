@@ -334,6 +334,18 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 }
 /* معانا كله من مكان واحد: على الجوال الرسومات الأربع في شريط واحد صغير */
 @media(max-width:700px){.sky{min-width:0;width:100%;margin-top:22px}}
+/* المواقع على الجوال: 2×2 */
+@media(max-width:700px){
+ .sites{padding-block:60px}
+ .sg{grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+ .site{border-radius:20px;padding:6px}
+ .site .bar{padding:0 4px 6px}.site .bar em{display:none}
+ .shot{border-radius:14px}
+ .cap{padding:10px 4px 4px;gap:6px}
+ .cap b{font-size:14px}
+ .cap span,.cap small,.cap p{font-size:11.5px;line-height:1.45}
+ .cap i{width:30px;height:30px;font-size:15px}
+}
 </style>
 </head>
 <body>
