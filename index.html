@@ -359,6 +359,13 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
  .st b{font-size:16px}
  .st p{font-size:12.5px;line-height:1.55;margin-top:4px}
 }
+/* الفيديوهات: حلقة مثل البوستات */
+.vids{overflow-x:clip}
+.vr{position:relative;display:block;overflow:visible;margin-top:36px;padding:0;perspective:1100px;touch-action:pan-y;user-select:none}
+.vd{position:absolute;top:0;left:50%;transition:transform .7s var(--ease),opacity .5s}
+.vd:first-child,.vd:last-child{margin:0}
+.vd figcaption{transition:opacity .4s}.vd:not(.on) figcaption{opacity:0}
+.vd:not(.on) i{opacity:0}
 </style>
 </head>
 <body>
@@ -484,7 +491,7 @@ let y0=scrollY;const bar=()=>{if(Math.abs(scrollY-y0)>60){open(false);y0=scrollY
 addEventListener('scroll',bar,{passive:true});bar();
 $('dots').onclick=()=>{y0=scrollY;open(!nav.classList.contains('open'))};
 // العملاء: المفتاح، الاسم، الوصف، أرقام الصور (بدون صور قبل/بعد)
-const W=[['jarra','مطاعم الجرة','مطاعم · الشرائع',[2,1,3,4,5,6,7]],['padel','بادل ماب','حجز ملاعب بادل',[2,1,3,4,5,6]],['tg','ترو جيمرز','مركز ألعاب',[1,2,3,4,5]],['ketli','كتلي','منتجات غذائية · تصوير وتصميم',[4,1,3,2]],['glory','مجد الجمال','متجر أجهزة عناية بالشعر · تصوير وتصميم',[3,2,4,1]],['naji','أحمد سعيد ناجي','ساعات · تصوير منتجات',[2,1,3,4]],['mehwar','محور الأبطال','مركز رياضي للأطفال · تصوير وتصميم',[21,11,12,22,23]],['celine','Céline Beauty Clinics','عيادات تجميل وليزر · مكة المكرمة',[21,22,23,24,25,26]],['mubarak','مجمع مبارك الطبي','عيادات أسنان وجلدية وتجميل · مكة المكرمة',[11,12,13,14,15,16]]];
+const W=[['jarra','مطاعم الجرة','مطاعم · الشرائع',[2,3,4,5,6,7]],['padel','بادل ماب','حجز ملاعب بادل',[2,1,3,4,5,6]],['tg','ترو جيمرز','مركز ألعاب',[1,2,3,4,5]],['ketli','كتلي','منتجات غذائية · تصوير وتصميم',[4,1,3,2]],['glory','مجد الجمال','متجر أجهزة عناية بالشعر · تصوير وتصميم',[3,2,4,1]],['naji','أحمد سعيد ناجي','ساعات · تصوير منتجات',[2,1,3,4]],['mehwar','محور الأبطال','مركز رياضي للأطفال · تصوير وتصميم',[21,11,12,22,23]],['celine','Céline Beauty Clinics','عيادات تجميل وليزر · مكة المكرمة',[21,22,23,24,25,26]],['mubarak','مجمع مبارك الطبي','عيادات أسنان وجلدية وتجميل · مكة المكرمة',[11,12,13,14,15,16]]];
 const names=W.map(w=>`<span>${w[1]}</span>`).join('');
 $('mq').innerHTML=names+`<div style="display:contents" aria-hidden="true">${names.repeat(7)}</div>`;
 // الخطوات
@@ -503,13 +510,16 @@ let px=null;ring.onpointerdown=e=>px=e.clientX;addEventListener('pointerup',e=>{
 // الفيديوهات: الملف، العميل، العنوان، مكان زر التشغيل (اختياري). ما يتحمّل الفيديو إلا بعد الضغط، ويشتغل واحد بس
 const V=[['celine-1','Céline Beauty Clinics','الدكتور يتكلم عن الفيلر'],['khotwa-1','خطوة خير','كم تمشي في عمرتك؟','68%'],['mehwar-1','محور الأبطال','أول خطوة للبطل المائي'],['mehwar-2','محور الأبطال','أجواء المسبح'],['tg-1','ترو جيمرز','رحلة مدرسية لمركز الألعاب'],['riza-1','ريزا','مين قتل النبتة؟ · اليوم العالمي للتربة'],['riza-2','ريزا','٤ أشياء لحديقتك هالشتاء']];
 $('vr').innerHTML=V.map(v=>`<figure class="vd"><button type="button" aria-label="تشغيل فيديو ${v[1]}: ${v[2]}"><img src="videos/${v[0]}.jpg" width="540" height="960" alt="" loading="lazy"><i aria-hidden="true"${v[3]?` style="top:${v[3]}"`:''}></i></button><figcaption><b>${v[1]}</b>${v[2]}</figcaption></figure>`).join('');
-// أسهم الفيديو: تمرير بطاقة وحدة، وتخفيف السهم عند الطرف
-{const vr=$('vr'),vp=$('vp'),vn=$('vn'),step=()=>{const d=vr.querySelector('.vd');return d?d.offsetWidth+22:300};
- const rtl=getComputedStyle(vr).direction==='rtl';
- vn.onclick=()=>vr.scrollBy({left:(rtl?-1:1)*step(),behavior:'smooth'});
- vp.onclick=()=>vr.scrollBy({left:(rtl?1:-1)*step(),behavior:'smooth'});
- const ends=()=>{const max=vr.scrollWidth-vr.clientWidth,x=Math.abs(vr.scrollLeft);vp.disabled=x<4;vn.disabled=x>max-4;vp.parentNode.hidden=max<4};
- vr.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends()}
+// الفيديوهات بنفس نظام البوستات: الأول في النص، والباقي يمين ويسار، بالأسهم والسحب
+{const vr=$('vr'),F=[...vr.children];let at=0;
+ const lay=()=>{const n=F.length,w=F[0].offsetWidth;vr.style.height=F[0].offsetHeight+'px';
+  F.forEach((e,i)=>{let d=((i-at)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d),x=a?-Math.sign(d)*w*(.98+(a-1)*.7):0;
+   e.style.transform=`translateX(calc(-50% + ${x}px)) translateZ(${-a*90}px) rotateY(${-d*27}deg)`;e.style.opacity=a>2?0:1;e.style.zIndex=9-a;e.classList.toggle('on',!a);e.setAttribute('aria-hidden',a>0)})};
+ const mv=d=>{at+=d;all('.vd video').forEach(v=>v.pause());lay()};
+ $('vn').onclick=()=>mv(1);$('vp').onclick=()=>mv(-1);
+ F.forEach((f,i)=>f.addEventListener('click',e=>{const n=F.length;let d=((i-at)%n+n)%n;if(d>n/2)d-=n;if(d){e.stopPropagation();e.preventDefault();mv(d)}},true));
+ let px=null;vr.addEventListener('pointerdown',e=>px=e.clientX);addEventListener('pointerup',e=>{if(px===null)return;const d=e.clientX-px;px=null;if(Math.abs(d)>40)mv(d>0?1:-1)});addEventListener('pointercancel',()=>px=null);
+ addEventListener('resize',lay);addEventListener('load',lay);lay()}
 all('.vd button').forEach((b,i)=>b.onclick=()=>{const v=document.createElement('video');v.controls=v.playsInline=true;v.poster=`videos/${V[i][0]}.jpg`;v.src=`videos/${V[i][0]}.mp4`;v.setAttribute('aria-label',V[i][1]+': '+V[i][2]);
   v.onplay=()=>{all('.vd video').forEach(o=>o!==v&&o.pause());document.body.classList.add('playing')};v.onpause=v.onended=()=>{if(![...all('.vd video')].some(o=>!o.paused))document.body.classList.remove('playing')};
   new IntersectionObserver(e=>{if(!e[0].isIntersecting)v.pause()}).observe(v);b.replaceWith(v);v.focus({preventScroll:true});v.play().catch(()=>{})});
