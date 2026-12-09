@@ -272,9 +272,34 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 .faces{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:clamp(40px,6vw,80px);margin:28px 0 8px}
 .face.cam,.slot{position:relative;inset:auto}
 .cam{width:clamp(112px,11vw,150px)}.slot{width:clamp(116px,11vw,150px);top:-8px}
+
+/* الفكرة الثانية: بنتو طالعة من البوست (?v=2) */
+.pop{display:none}.v2 .pop{display:block}.v2 .cam,.v2 .ph{display:none}
+.pop{--w:clamp(150px,15vw,196px);width:var(--w);margin-top:calc(var(--w)*.62);rotate:3deg;animation:sway2 4.5s ease-in-out infinite alternate}
+@keyframes sway2{to{rotate:-1.5deg;translate:0 -5px}}
+.post{position:relative;background:#fff;border-radius:16px;padding:6px 6px 8px;box-shadow:0 24px 44px -22px rgba(0,0,0,.45);text-align:start}
+.hd{position:absolute;left:6px;bottom:calc(100% - 6px - var(--w)*0 - 0px);width:calc(100% - 12px);height:auto;z-index:2;filter:drop-shadow(0 8px 7px rgba(0,0,0,.28));pointer-events:none}
+.pv{position:relative;height:calc((var(--w) - 12px)*.741);overflow:hidden;border-radius:4px 4px 10px 10px}
+.pv img{display:block;width:100%;margin-top:calc((var(--w) - 12px)*-.741)}
+.spon{position:absolute;bottom:6px;right:6px;direction:ltr;background:rgba(0,0,0,.5);color:#fff;border-radius:999px;padding:1px 7px;font:600 9px/1.6 system-ui,sans-serif}
+.act{display:flex;gap:9px;align-items:center;padding:7px 3px 3px;color:var(--night)}
+.act svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.bm{margin-inline-start:auto;display:flex}
+.lk{position:relative;display:flex}
+.lk svg{fill:#ff3040;stroke:#ff3040;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{scale:1}70%{scale:1.3}80%{scale:.95}}
+.lk i{position:absolute;inset:0;background:#ff3040;clip-path:path('M8.5 15S3.2 11.8 1.7 8.6C.6 6.1 2.1 3.4 4.7 3.4c1.6 0 2.7.9 3.8 2.2 1-1.3 2.2-2.2 3.7-2.2 2.6 0 4.1 2.7 3.1 5.2C13.8 11.8 8.5 15 8.5 15z');opacity:0;animation:fly 2.4s ease-out infinite}
+.lk i:nth-child(3){animation-delay:.8s;--dx:-10px}.lk i:nth-child(4){animation-delay:1.6s;--dx:8px}
+@keyframes fly{0%{opacity:0;translate:0 0;scale:.5}15%{opacity:.9}100%{opacity:0;translate:var(--dx,3px) -70px;scale:1}}
+.capt{margin:3px 3px 6px;font-size:11px;line-height:1.5;color:var(--night)}
+.capt b{direction:ltr;margin-inline-end:4px}
+.ctab{display:flex;justify-content:space-between;align-items:center;background:var(--teal);color:var(--sand);border-radius:9px;padding:4px 10px;font-weight:800;font-size:12px}
+.ctab i{font-style:normal}
+@media(max-width:860px){.pop{--w:150px}}
 </style>
 </head>
 <body>
+<script>/[?&]v=2/.test(location.search)&&document.documentElement.classList.add("v2")</script>
 <header class="nav" id="nav">
   <a class="brand" href="#top"><img src="images/logo-light.png" alt="شعار بنتو"></a>
   <nav class="links" id="links" aria-label="أقسام الصفحة"><div><a href="#services">الخدمات</a><a href="#how">طريقة الشغل</a><a href="#work">الأعمال</a><a href="#sites">المواقع</a><a href="#faq">الأسئلة</a></div></nav>
@@ -290,7 +315,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
   <div class="wrap">
     <h1><span>اللايكات ما تدفع الإيجار…</span><span>العملاء يدفعون!</span></h1>
     <div class="faces" aria-hidden="true">
-      <div class="face f1 cam"><span><img src="images/host.jpg" alt=""><b class="rec"><i></i>REC <em id="tc">00:00</em></b><q id="cap"></q></span></div>
+      <div class="pop"><div class="post"><img class="hd" src="images/host-head.webp" width="540" height="400" alt=""><div class="pv"><img src="images/host.jpg" alt=""><b class="spon">bintodesign · ممول</b></div><div class="act"><span class="lk"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.8 1.3 5.3 3.1 1.5-1.8 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><i></i><i></i><i></i></span><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg><svg viewBox="0 0 24 24"><path d="M21.5 3 10 14.2M21.5 3 14.6 21l-3.9-7.6L3 9.6 21.5 3z"/></svg><span class="bm"><svg viewBox="0 0 24 24"><path d="M18.5 21 12 16.3 5.5 21V4.5c0-.6.4-1 1-1h11c.6 0 1 .4 1 1V21z"/></svg></span></div><p class="capt"><b>bintodesign</b> محتوى يوقف التمرير… ويودّي للطلب</p><span class="ctab">اطلب الآن<i>←</i></span></div></div><div class="face f1 cam"><span><img src="images/host.jpg" alt=""><b class="rec"><i></i>REC <em id="tc">00:00</em></b><q id="cap"></q></span></div>
       <div class="slot" id="slot"><img src="images/bbot.webp" width="440" height="558" alt=""><i class="ph"><i></i></i></div>
     </div>
     <p class="sub">محتوى وتصاميم ومواقع ومتاجر، معمولة عشان الزائر <b>يطلب، أو يحجز، أو يتواصل.</b></p>
@@ -431,7 +456,7 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();[...ring
 const mv=d=>{at+=d;lay()};$('nx').onclick=()=>mv(1);$('pv').onclick=()=>mv(-1);addEventListener('resize',lay);
 let px=null;ring.onpointerdown=e=>px=e.clientX;addEventListener('pointerup',e=>{if(px===null)return;const d=e.clientX-px;px=null;if(Math.abs(d)>40)mv(d>0?1:-1)});addEventListener('pointercancel',()=>px=null);
 // الفيديوهات: الملف، العميل، العنوان، مكان زر التشغيل (اختياري). ما يتحمّل الفيديو إلا بعد الضغط، ويشتغل واحد بس
-const V=[['khotwa-1','خطوة خير','كم تمشي في عمرتك؟','68%'],['mehwar-1','محور الأبطال','أول خطوة للبطل المائي'],['celine-1','Céline Beauty Clinics','الدكتور يتكلم عن الفيلر'],['mehwar-2','محور الأبطال','أجواء المسبح'],['tg-1','ترو جيمرز','رحلة مدرسية لمركز الألعاب']];
+const V=[['khotwa-1','خطوة خير','كم تمشي في عمرتك؟','68%'],['mehwar-1','محور الأبطال','أول خطوة للبطل المائي'],['celine-1','Céline Beauty Clinics','الدكتور يتكلم عن الفيلر'],['mehwar-2','محور الأبطال','أجواء المسبح'],['tg-1','ترو جيمرز','رحلة مدرسية لمركز الألعاب'],['riza-1','ريزا','مين قتل النبتة؟ · اليوم العالمي للتربة']];
 $('vr').innerHTML=V.map(v=>`<figure class="vd"><button type="button" aria-label="تشغيل فيديو ${v[1]}: ${v[2]}"><img src="videos/${v[0]}.jpg" width="540" height="960" alt="" loading="lazy"><i aria-hidden="true"${v[3]?` style="top:${v[3]}"`:''}></i></button><figcaption><b>${v[1]}</b>${v[2]}</figcaption></figure>`).join('');
 all('.vd button').forEach((b,i)=>b.onclick=()=>{const v=document.createElement('video');v.controls=v.playsInline=true;v.poster=`videos/${V[i][0]}.jpg`;v.src=`videos/${V[i][0]}.mp4`;v.setAttribute('aria-label',V[i][1]+': '+V[i][2]);
   v.onplay=()=>{all('.vd video').forEach(o=>o!==v&&o.pause());document.body.classList.add('playing')};v.onpause=v.onended=()=>{if(![...all('.vd video')].some(o=>!o.paused))document.body.classList.remove('playing')};
