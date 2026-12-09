@@ -317,7 +317,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 @media(max-width:700px){.v3 .slot{top:-46px}.v3 .slot[data-s="0"]{right:0}.v3 .slot[data-s="1"]{left:0}.v3 .faces{margin-top:70px}}
 @media(min-width:701px) and (max-width:1000px){.v3 .slot[data-s="0"]{right:-8%}.v3 .slot[data-s="1"]{left:-8%}}
 
-/* وين يضيع الزبون: شغل حقيقي بدل الرسومات */
+/* وين يضيع العميل: شغل حقيقي بدل الرسومات */
 .nc{padding:10px 10px 18px}
 .nc .pic{position:relative;aspect-ratio:4/5;order:-1;margin-bottom:16px}
 .nc .pic img{width:100%;height:100%;object-fit:cover;transition:scale .7s var(--ease)}
@@ -371,7 +371,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 
 
 <section class="need"><div class="wrap"><div class="pan rv">
-  <h2 class="big"><small>اختاروا اللي يشبهكم</small>وين يضيع عليكم الزبون؟</h2>
+  <h2 class="big"><small>اختاروا اللي يشبهكم</small>وين يضيع عليكم العميل؟</h2>
   <div class="in4"><a class="nc" href="#services"><div class="pic"><img src="videos/khotwa-1.jpg" alt="" loading="lazy"><span class="tg">محتوى</span><em>خطوة خير</em></div><b>يشوف المنشور… ويكمّل تمرير</b><p><i aria-hidden="true">✓</i>محتوى يوقفه من أول ثانيتين، ويقول له وش يسوي بعدها.</p></a><a class="nc" href="#services"><div class="pic"><img src="work/mubarak-11.jpg" alt="" loading="lazy"><span class="tg">هوية</span><em>مجمع مبارك الطبي</em></div><b>يشوفكم… وما يتذكركم</b><p><i aria-hidden="true">✓</i>هوية واحدة في كل منشور، تنعرفون فيها من أول نظرة.</p></a><a class="nc" href="#services"><div class="pic"><img src="sites/truegamers.jpg" alt="" loading="lazy"><span class="tg">موقع</span><em>ترو جيمرز</em></div><b>يدخل الموقع… وما يلقى وين يضغط</b><p><i aria-hidden="true">✓</i>موقع كل صفحة فيه توصل لزر حجز أو تواصل.</p></a><a class="nc" href="#services"><div class="pic"><img src="work/glory-03.jpg" alt="" loading="lazy"><span class="tg">متجر</span><em>مجد الجمال</em></div><b>يحب المنتج… وما يكمّل الطلب</b><p><i aria-hidden="true">✓</i>صور منتجات تبيع، وخطوات طلب أقصر.</p></a></div>
 </div></div></section>
 
@@ -460,7 +460,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 </main>
 
 <footer class="foot"><div class="wrap">
-  <div class="ft"><div class="fq"><small>وين الزبون؟</small><p>خلّوه يلقاكم.</p><a class="btn" href="#start">طلب ملاحظة مجانية<i aria-hidden="true">←</i></a></div><nav aria-label="روابط"><a href="#services">الخدمات</a><a href="#how">طريقة الشغل</a><a href="#work">الأعمال</a><a href="#sites">المواقع</a><a href="#faq">الأسئلة</a><a href="https://wa.me/966534189330?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9." data-where="footer">واتساب</a><a href="https://www.instagram.com/bintodesign/">إنستقرام</a></nav></div>
+  <div class="ft"><div class="fq"><small>وين العميل؟</small><p>خلّوه يلقاكم.</p><a class="btn" href="#start">طلب ملاحظة مجانية<i aria-hidden="true">←</i></a></div><nav aria-label="روابط"><a href="#services">الخدمات</a><a href="#how">طريقة الشغل</a><a href="#work">الأعمال</a><a href="#sites">المواقع</a><a href="#faq">الأسئلة</a><a href="https://wa.me/966534189330?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9." data-where="footer">واتساب</a><a href="https://www.instagram.com/bintodesign/">إنستقرام</a></nav></div>
   <div class="fb"><a class="brand" href="#top"><img src="images/logo-light.png" alt="شعار بنتو"></a><span>عمل حر موثّق بوثيقة العمل الحر</span></div>
 </div></footer>
 
@@ -513,7 +513,7 @@ function form(focus){const k=pick.length;
 $('form').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.className==='back'?pick.pop():pick.push(b.textContent);form(true)};form();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(a&&window.gtag)gtag('event','whatsapp_click',{page:'home',where:a.dataset.where||'other',label:(pick[0]||'')+'|'+(pick[1]||'')})});
 // تصوير بي-بوت: عدّاد وترجمة كلمة كلمة
-{const cap=$('cap'),tc=$('tc'),L=['الزبون يشوف…','يدخل الموقع…','ويطلب!'];let s=0,k=0;
+{const cap=$('cap'),tc=$('tc'),L=['العميل يشوف…','يدخل الموقع…','ويطلب!'];let s=0,k=0;
  const show=()=>{cap.innerHTML=L[k].split(' ').map((w,i)=>`<span style="animation-delay:${i*.28}s">${w}</span>`).join(' ');k=(k+1)%L.length};
  show();if(!matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(show,2600);setInterval(()=>{s++;tc.textContent='00:'+String(s%60).padStart(2,'0')},1000)}}
 // الفكرة الثالثة: مروحة تصاميم العملاء تدور، وبي-بوت ينتقل بينها
@@ -523,7 +523,7 @@ if(document.documentElement.classList.contains('v3')){const F=[...$('fan').child
 // بي-بوت يطير بين الأقسام: القسم، الجهة (R يمين / L يسار)، الجملة
 const bot=$('bot'),slot=$('slot'),say=$('say');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const P=[['.hero','R','وين الزبون؟'],['.need','R','أي وحدة تشبهكم؟'],['.how','L','خطوة خطوة'],['.wave','R','ولا رسالة؟'],['.hard','L','راسي لفّ!'],['.ease','R','كذا أريح!'],['.svc','L','وش تختارون؟'],['.work','R','أحب هذي!'],['.vids','R','شغّلوا الصوت!'],['.sites','L','ادخلوا وجرّبوا'],['.faq','R','اسألوا عادي'],['.start','L','باقي ضغطتين!'],['.foot','R','نشوفكم!']].map(p=>[document.querySelector(p[0]),p[1],p[2]]);
+  const P=[['.hero','R','وين العميل؟'],['.need','R','أي وحدة تشبهكم؟'],['.how','L','خطوة خطوة'],['.wave','R','ولا رسالة؟'],['.hard','L','راسي لفّ!'],['.ease','R','كذا أريح!'],['.svc','L','وش تختارون؟'],['.work','R','أحب هذي!'],['.vids','R','شغّلوا الصوت!'],['.sites','L','ادخلوا وجرّبوا'],['.faq','R','اسألوا عادي'],['.start','L','باقي ضغطتين!'],['.foot','R','نشوفكم!']].map(p=>[document.querySelector(p[0]),p[1],p[2]]);
   let at=-1,raf=0,t0=0,tm,p=null,v=[0,0,0];
   const goal=()=>{ // [يسار، أعلى، عرض]
     const W=document.documentElement.clientWidth,H=innerHeight;
