@@ -317,6 +317,21 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
  .nc p i{width:16px;height:16px;font-size:10px;margin-top:1px}
  .nc:hover{translate:none;rotate:none}
 }
+
+/* خدماتنا على الجوال: رزمة كروت فوق بعض */
+.svd{display:none}
+@media(max-width:700px){
+ .sv{display:grid;grid-template-columns:1fr;grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;margin:34px 0 0;padding:0 0 30px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .sv .sc{grid-area:1/1;align-self:start;transition:translate .6s var(--ease),scale .6s var(--ease),rotate .6s var(--ease),opacity .4s;transform-origin:50% 100%;box-shadow:0 18px 34px -22px rgba(0,0,0,.4)}
+ .sv .sc[data-p="0"]{z-index:4}
+ .sv .sc[data-p="1"]{z-index:3;translate:0 14px;scale:.95;rotate:-2deg}
+ .sv .sc[data-p="2"]{z-index:2;translate:0 28px;scale:.9;rotate:2deg}
+ .sv .sc[data-p="3"]{z-index:1;translate:0 28px;scale:.9;opacity:0}
+ .sv .sc:not([data-p="0"]) *{visibility:hidden}
+ .svd{display:flex;justify-content:center;gap:8px;margin-top:4px}
+ .svd i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}
+ .svd i.on{width:22px;background:var(--teal)}
+}
 </style>
 </head>
 <body>
@@ -383,6 +398,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
     <article class="sc" style="--i:2"><div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="36" y="46" width="128" height="96" rx="12" fill="#F6F2ED"/><path fill="#062B2C" d="M36 66v-8a12 12 0 0 1 12-12h104a12 12 0 0 1 12 12v8z"/><rect x="92" y="80" width="58" height="10" rx="5" fill="#0B3D3F"/><rect x="104" y="112" width="46" height="18" rx="9" fill="#CFA2A2"/><circle cx="66" cy="102" r="16" fill="#2F6B6E"/></svg></div><div><h3>المواقع والمتاجر</h3><ul><li><b>تصميم المواقع</b>موقع واضح يوصل الزائر للتواصل بضغطة.</li><li><b>صفحات الهبوط</b>صفحة وحدة لعرض أو حملة، كل شي فيها يقود لزر واحد.</li><li><b>إدارة المتاجر الإلكترونية</b>منتجات وعروض واضحة، والطريق للطلب قصير.</li></ul></div></article>
     <article class="sc" style="--i:3"><div class="pic"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#2F6B6E" d="M0 0h200v200H0z"/><rect x="40" y="44" width="120" height="112" rx="14" fill="#F6F2ED"/><path fill="#C8A24A" d="M40 82V58a14 14 0 0 1 14-14h92a14 14 0 0 1 14 14v24z"/><circle cx="130" cy="84" r="20" fill="#F6F2ED"/><circle cx="130" cy="84" r="16" fill="#0B3D3F"/><circle cx="130" cy="79" r="5.5" fill="#CFA2A2"/><path d="M120 94a10 9 0 0 1 20 0z" fill="#CFA2A2"/><rect x="88" y="110" width="58" height="9" rx="4.5" fill="#0B3D3F"/><rect x="104" y="125" width="42" height="7" rx="3.5" fill="#D9D2CB"/><circle cx="60" cy="138" r="8" fill="#0B3D3F"/><circle cx="76" cy="138" r="8" fill="#CFA2A2"/><circle cx="92" cy="138" r="8" fill="#C8A24A"/></svg></div><div><h3>الهوية ولينكدإن</h3><ul><li><b>الهوية البصرية</b>ألوان وخط ثابتين، تمشي عليهم كل تصاميمكم.</li><li><b>كتابة لينكدإن للمدراء</b>حضور مهني بصوتكم، بدون ما تكتبون بأنفسكم.</li></ul></div></article>
   </div>
+  <div class="svd" id="svd" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </div></section>
 
 <section class="work" id="work"><div class="wrap">
@@ -484,6 +500,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]
 {const F=[...$('fan').children],ring=[3,1,0,2,4];let k=0;
  const set=()=>{F.forEach((f,i)=>f.dataset.p=ring[(i+k)%5]);$('slot').dataset.s=k%2;dispatchEvent(new Event('scroll'))};
  set();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{k=(k+1)%5;set()},2800)}
+// خدماتنا على الجوال: رزمة كروت فوق بعض تتبدّل كل شوي، وباللمس
+{const sv=document.querySelector('.sv'),C=[...sv.children],D=[...$('svd').children];let k=0,t=0,seen=false;
+ const set=()=>{C.forEach((c,i)=>c.dataset.p=(i-k+C.length)%C.length);D.forEach((d,i)=>d.classList.toggle('on',i===k))};
+ const next=()=>{k=(k+1)%C.length;set()};
+ const go=()=>{clearInterval(t);if(seen&&!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(next,3200)};
+ sv.addEventListener('click',()=>{if(matchMedia('(max-width:700px)').matches){next();go()}});
+ if('IntersectionObserver' in window)new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()},{threshold:.4}).observe(sv);
+ set()}
 // بي-بوت يطير بين الأقسام: القسم، الجهة (R يمين / L يسار)، الجملة
 const bot=$('bot'),slot=$('slot'),say=$('say');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
