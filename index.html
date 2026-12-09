@@ -332,15 +332,8 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
  .svd i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}
  .svd i.on{width:22px;background:var(--teal)}
 }
-/* معانا كله من مكان واحد: على الجوال الرسومات الأربع 2×2 بدل ما تنقص */
-@media(max-width:700px){
- .sky{min-width:0;width:min(100%,420px);margin-top:26px}
- .sky>circle{transform:translate(130px,400px)}
- .sky g:nth-of-type(1){transform:translate(-25px,-90px)}
- .sky g:nth-of-type(2){transform:translate(25px,-30px)}
- .sky g:nth-of-type(3){transform:translate(-575px,290px)}
- .sky g:nth-of-type(4){transform:translate(-595px,330px)}
-}
+/* معانا كله من مكان واحد: على الجوال الرسومات الأربع في شريط واحد صغير */
+@media(max-width:700px){.sky{min-width:0;width:100%;margin-top:22px}}
 </style>
 </head>
 <body>
@@ -517,8 +510,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]
  sv.addEventListener('click',()=>{if(matchMedia('(max-width:700px)').matches){next();go()}});
  if('IntersectionObserver' in window)new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()},{threshold:.4}).observe(sv);
  set()}
-// رسمة «معانا» على الجوال: إطار أطول يتسع للرسومات 2×2
-{const s=$('sky'),q=matchMedia('(max-width:700px)'),f=()=>s.setAttribute('viewBox',q.matches?'0 0 640 720':'0 0 1280 330');f();q.addEventListener('change',f)}
+// رسمة «معانا» على الجوال: شريط واحد مقصوص على الرسومات
+{const s=$('sky'),q=matchMedia('(max-width:700px)'),f=()=>s.setAttribute('viewBox',q.matches?'40 40 1200 300':'0 0 1280 330');f();q.addEventListener('change',f)}
 // بي-بوت يطير بين الأقسام: القسم، الجهة (R يمين / L يسار)، الجملة
 const bot=$('bot'),slot=$('slot'),say=$('say');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
