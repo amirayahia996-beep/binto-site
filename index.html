@@ -18,6 +18,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-868R70M59M"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-868R70M59M');</script>
 <script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="fonts/Tajawal-ExtraBold.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="fonts/Tajawal-Medium.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{font-family:Tajawal;src:url(fonts/Tajawal-Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:Tajawal;src:url(fonts/Tajawal-Medium.ttf);font-weight:500;font-display:swap}
@@ -339,12 +340,27 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 .fq p{background:var(--sand);color:var(--teal);border-radius:36px;padding:.12em .5em .2em;font-size:clamp(38px,6.4vw,84px);line-height:1.2;font-weight:800}
 .fq .btn{margin-top:10px}
 @media(max-width:700px){.fq{align-items:center;text-align:center;width:100%}.ft nav{grid-template-columns:1fr 1fr;width:100%;text-align:center}}
+.brand img{height:auto}
+/* بي-بوت على الجوال: يطلع مع جملته ثم يختفي، فما يغطي الكلام */
+@media(max-width:1099px){.bot:not(.home):not(.talk){opacity:0;visibility:hidden}}
+/* الخدمات: كروت قصيرة، أربعة جنب بعض، وصف يتسحب على الجوال */
+.sv{grid-template-columns:repeat(4,1fr);gap:18px}
+.sc{position:static;grid-template-columns:1fr;min-height:0;align-items:start;padding:12px 12px 22px;border-radius:30px;gap:14px}
+.sc .pic{height:170px;border-radius:22px 22px 90px 90px}
+.sc:nth-child(even) .pic{border-radius:90px 90px 22px 22px}
+.sc h3{font-size:clamp(22px,1.9vw,26px)}
+.sc li{font-size:15px;margin-top:10px}.sc li b{font-size:17px}
+.sc>div:last-child{padding-inline:6px}
+@media(max-width:1100px){.sv{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.sv{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.sv::-webkit-scrollbar{display:none}.sc{scroll-snap-align:center;padding-bottom:22px}.sc .pic{height:150px}}
+.sc{align-content:start}
+@media(max-width:700px){.sv{margin-inline:calc(50% - 50vw);padding-inline:20px}}
 </style>
 </head>
 <body>
 <script>var m=location.search.match(/[?&]v=(\d)/);m&&document.documentElement.classList.add("v"+m[1])</script>
 <header class="nav" id="nav">
-  <a class="brand" href="#top"><img src="images/logo-light.png" alt="شعار بنتو"></a>
+  <a class="brand" href="#top"><img src="images/logo-sm.webp" width="200" height="176" alt="شعار بنتو"></a>
   <nav class="links" id="links" aria-label="أقسام الصفحة"><div><a href="#services">الخدمات</a><a href="#how">طريقة الشغل</a><a href="#work">الأعمال</a><a href="#sites">المواقع</a><a href="#faq">الأسئلة</a></div></nav>
   <button class="dots" id="dots" aria-label="القائمة" aria-expanded="false" aria-controls="links">•••</button>
   <a class="go" href="#start">ملاحظة مجانية</a>
@@ -387,15 +403,6 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
   <div class="wrap wrel"><div class="tilt"><b>خلّوا لكل منشور شغلة!</b><p>نراجع حسابكم ونقول لكم وش ناقصه، مجاناً.</p><a class="btn" href="#start">نبدأ؟</a></div></div>
 </section>
 
-<section class="hard"><div class="wrap">
-  <h2 class="big"><small>إدارة حضوركم الرقمي</small>بالطريقة الصعبة</h2>
-  <ul class="hs">
-    <li style="--i:0;--c:var(--rose);--r:-3deg"><span>شخص للمحتوى، وشخص للتصميم،<b>وشخص للموقع</b></span></li>
-    <li style="--i:1;--c:var(--gold);--r:2.5deg"><span>حساب بشكل، ومتجر بشكل،<b>وموقع بشكل ثالث</b></span></li>
-    <li class="d" style="--i:2;--c:var(--teal2);--r:-2deg"><span>تنسيق يومي<b>ومتابعة ما تخلص</b></span></li>
-    <li class="d" style="--i:3;--c:var(--night);--r:3deg"><span>وفي الآخر، محتوى<b>للعرض بس!</b></span></li>
-  </ul>
-</div></section>
 <section class="ease">
   <h2 class="big rv">مع بنتو<br><mark>كله من مكان واحد</mark></h2>
   <svg class="sky" id="sky" viewBox="0 0 1280 330" aria-hidden="true">
@@ -461,7 +468,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 
 <footer class="foot"><div class="wrap">
   <div class="ft"><div class="fq"><small>وين العميل؟</small><p>خلّوه يلقاكم.</p><a class="btn" href="#start">طلب ملاحظة مجانية<i aria-hidden="true">←</i></a></div><nav aria-label="روابط"><a href="#services">الخدمات</a><a href="#how">طريقة الشغل</a><a href="#work">الأعمال</a><a href="#sites">المواقع</a><a href="#faq">الأسئلة</a><a href="https://wa.me/966534189330?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9." data-where="footer">واتساب</a><a href="https://www.instagram.com/bintodesign/">إنستقرام</a></nav></div>
-  <div class="fb"><a class="brand" href="#top"><img src="images/logo-light.png" alt="شعار بنتو"></a><span>عمل حر موثّق بوثيقة العمل الحر</span></div>
+  <div class="fb"><a class="brand" href="#top"><img src="images/logo-sm.webp" width="200" height="176" alt="شعار بنتو"></a><span>عمل حر موثّق بوثيقة العمل الحر</span></div>
 </div></footer>
 
 <script>
@@ -523,12 +530,12 @@ if(document.documentElement.classList.contains('v3')){const F=[...$('fan').child
 // بي-بوت يطير بين الأقسام: القسم، الجهة (R يمين / L يسار)، الجملة
 const bot=$('bot'),slot=$('slot'),say=$('say');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const P=[['.hero','R','وين العميل؟'],['.need','R','أي وحدة تشبهكم؟'],['.how','L','خطوة خطوة'],['.wave','R','ولا رسالة؟'],['.hard','L','راسي لفّ!'],['.ease','R','كذا أريح!'],['.svc','L','وش تختارون؟'],['.work','R','أحب هذي!'],['.vids','R','شغّلوا الصوت!'],['.sites','L','ادخلوا وجرّبوا'],['.faq','R','اسألوا عادي'],['.start','L','باقي ضغطتين!'],['.foot','R','نشوفكم!']].map(p=>[document.querySelector(p[0]),p[1],p[2]]);
+  const P=[['.hero','R','وين العميل؟'],['.need','R','أي وحدة تشبهكم؟'],['.how','L','خطوة خطوة'],['.wave','R','ولا رسالة؟'],['.ease','R','كذا أريح!'],['.svc','L','وش تختارون؟'],['.work','R','أحب هذي!'],['.vids','R','شغّلوا الصوت!'],['.sites','L','ادخلوا وجرّبوا'],['.faq','R','اسألوا عادي'],['.start','L','باقي ضغطتين!'],['.foot','R','نشوفكم!']].map(p=>[document.querySelector(p[0]),p[1],p[2]]);
   let at=-1,raf=0,t0=0,tm,p=null,v=[0,0,0];
   const goal=()=>{ // [يسار، أعلى، عرض]
     const W=document.documentElement.clientWidth,H=innerHeight;
     if(at<1){const r=slot.getBoundingClientRect();return [r.left,r.top,r.width]}
-    const gut=(W-Math.min(W,1120))/2+Math.max(W*.04,16),small=W<1100,w=small?62:Math.min(124,gut-14),x=small?10:(gut-w)/2;
+    const gut=(W-Math.min(W,1120))/2+Math.max(W*.04,16),small=W<1100,w=small?54:Math.min(124,gut-14),x=small?6:(gut-w)/2;
     return [P[at][1]==='L'?x:W-x-w,small?H-w*1.3-14:H*.56,w]};
   const draw=()=>{bot.style.transform=`translate(${p[0]}px,${p[1]}px) rotate(${Math.max(-24,Math.min(24,v[0]/45))}deg)`;bot.style.width=p[2]+'px'};
   const tick=t=>{const dt=Math.min(.032,(t-t0)/1000||.016);t0=t;const g=goal();let m=0;
@@ -536,7 +543,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     if(m<1.5){p=g;v=[0,0,0];raf=0}else raf=requestAnimationFrame(tick);draw()};
   const wake=()=>{if(!raf){t0=performance.now();raf=requestAnimationFrame(tick)}};
   const look=()=>{let n=0;P.forEach((q,i)=>{if(q[0].getBoundingClientRect().top<innerHeight*.55)n=i});
-    if(n!==at){const first=at<0;at=n;bot.className='bot '+P[n][1]+(n?'':' home')+(n>10?' end':'')+(P[n][0].id==='videos'?' off':'');if(!first)v[1]-=620;
+    if(n!==at){const first=at<0;at=n;bot.className='bot '+P[n][1]+(n?'':' home')+(n>9?' end':'')+(P[n][0].id==='videos'?' off':'');if(!first)v[1]-=620;
       clearTimeout(tm);tm=setTimeout(()=>{say.textContent=P[at][2];bot.classList.add('talk');if(at)tm=setTimeout(()=>bot.classList.remove('talk'),3200)},first?500:850)}
     if(p)wake()};
   bot.hidden=false;slot.classList.add('off');look();p=goal();draw();
