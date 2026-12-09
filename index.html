@@ -298,10 +298,27 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 @media(max-width:860px){.pop{--w:150px}}
 .rn button:disabled{opacity:.35;cursor:default}
 .vids .rn{margin-top:30px}
+
+/* الفكرة الثالثة: مروحة تصاميم العملاء (?v=3) */
+.fan{display:none}
+.v3 .cam,.v3 .pop,.v3 .ph{display:none}
+.v3 .faces{display:block;position:relative;--fw:min(560px,92vw);width:var(--fw);height:calc(var(--fw)*.4*1.25 + 44px);margin:34px auto 6px}
+.v3 .fan{display:block;position:absolute;inset:0}
+.fan figure{position:absolute;left:30%;top:10px;width:40%;margin:0;transition:translate .9s var(--ease),rotate .9s var(--ease),scale .9s var(--ease),filter .9s;will-change:translate}
+.fan img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 22px 40px -20px rgba(0,0,0,.5)}
+.fan figcaption{position:absolute;bottom:10px;inset-inline-start:10px;background:var(--sand);color:var(--teal);border-radius:999px;padding:2px 11px;font-size:12px;font-weight:800;opacity:0;translate:0 6px;transition:opacity .4s,translate .4s}
+.fan [data-p="0"]{z-index:5}.fan [data-p="0"] figcaption{opacity:1;translate:0;transition-delay:.5s}
+.fan [data-p="1"]{z-index:4;translate:-34% 3%;rotate:-8deg;scale:.86;filter:brightness(.92)}
+.fan [data-p="2"]{z-index:4;translate:34% 3%;rotate:8deg;scale:.86;filter:brightness(.92)}
+.fan [data-p="3"]{z-index:3;translate:-64% 9%;rotate:-16deg;scale:.72;filter:brightness(.82)}
+.fan [data-p="4"]{z-index:3;translate:64% 9%;rotate:16deg;scale:.72;filter:brightness(.82)}
+.v3 .slot{position:absolute;z-index:6;width:clamp(78px,9vw,108px);top:-26px;transition:none}
+.v3 .slot{top:20%}.v3 .slot[data-s="0"]{left:auto;right:-20%}.v3 .slot[data-s="1"]{left:-20%}
+@media(max-width:700px){.v3 .slot{top:-46px}.v3 .slot[data-s="0"]{right:0}.v3 .slot[data-s="1"]{left:0}.v3 .faces{margin-top:70px}}
 </style>
 </head>
 <body>
-<script>/[?&]v=2/.test(location.search)&&document.documentElement.classList.add("v2")</script>
+<script>var m=location.search.match(/[?&]v=(\d)/);m&&document.documentElement.classList.add("v"+m[1])</script>
 <header class="nav" id="nav">
   <a class="brand" href="#top"><img src="images/logo-light.png" alt="شعار بنتو"></a>
   <nav class="links" id="links" aria-label="أقسام الصفحة"><div><a href="#services">الخدمات</a><a href="#how">طريقة الشغل</a><a href="#work">الأعمال</a><a href="#sites">المواقع</a><a href="#faq">الأسئلة</a></div></nav>
@@ -317,7 +334,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
   <div class="wrap">
     <h1><span>اللايكات ما تدفع الإيجار…</span><span>العملاء يدفعون!</span></h1>
     <div class="faces" aria-hidden="true">
-      <div class="pop"><div class="post"><img class="hd" src="images/host-head.webp" width="540" height="400" alt=""><div class="pv"><img src="images/host.jpg" alt=""><b class="spon">bintodesign · ممول</b></div><div class="act"><span class="lk"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.8 1.3 5.3 3.1 1.5-1.8 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><i></i><i></i><i></i></span><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg><svg viewBox="0 0 24 24"><path d="M21.5 3 10 14.2M21.5 3 14.6 21l-3.9-7.6L3 9.6 21.5 3z"/></svg><span class="bm"><svg viewBox="0 0 24 24"><path d="M18.5 21 12 16.3 5.5 21V4.5c0-.6.4-1 1-1h11c.6 0 1 .4 1 1V21z"/></svg></span></div><p class="capt"><b>bintodesign</b> محتوى يوقف التمرير… ويودّي للطلب</p><span class="ctab">اطلب الآن<i>←</i></span></div></div><div class="face f1 cam"><span><img src="images/host.jpg" alt=""><b class="rec"><i></i>REC <em id="tc">00:00</em></b><q id="cap"></q></span></div>
+      <div class="fan" id="fan"><figure><img src="images/fan-jarra.webp" width="440" height="550" alt=""><figcaption>مطاعم الجرة</figcaption></figure><figure><img src="images/fan-padel.webp" width="440" height="550" alt=""><figcaption>بادل ماب</figcaption></figure><figure><img src="images/fan-celine.webp" width="440" height="550" alt=""><figcaption>Céline</figcaption></figure><figure><img src="images/fan-riza.webp" width="440" height="550" alt=""><figcaption>ريزا</figcaption></figure><figure><img src="images/fan-mehwar.webp" width="440" height="550" alt=""><figcaption>محور الأبطال</figcaption></figure></div><div class="pop"><div class="post"><img class="hd" src="images/host-head.webp" width="540" height="400" alt=""><div class="pv"><img src="images/host.jpg" alt=""><b class="spon">bintodesign · ممول</b></div><div class="act"><span class="lk"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.8 1.3 5.3 3.1 1.5-1.8 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><i></i><i></i><i></i></span><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/></svg><svg viewBox="0 0 24 24"><path d="M21.5 3 10 14.2M21.5 3 14.6 21l-3.9-7.6L3 9.6 21.5 3z"/></svg><span class="bm"><svg viewBox="0 0 24 24"><path d="M18.5 21 12 16.3 5.5 21V4.5c0-.6.4-1 1-1h11c.6 0 1 .4 1 1V21z"/></svg></span></div><p class="capt"><b>bintodesign</b> محتوى يوقف التمرير… ويودّي للطلب</p><span class="ctab">اطلب الآن<i>←</i></span></div></div><div class="face f1 cam"><span><img src="images/host.jpg" alt=""><b class="rec"><i></i>REC <em id="tc">00:00</em></b><q id="cap"></q></span></div>
       <div class="slot" id="slot"><img src="images/bbot.webp" width="440" height="558" alt=""><i class="ph"><i></i></i></div>
     </div>
     <p class="sub">محتوى وتصاميم ومواقع ومتاجر، معمولة عشان الزائر <b>يطلب، أو يحجز، أو يتواصل.</b></p>
@@ -484,6 +501,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]
 {const cap=$('cap'),tc=$('tc'),L=['الزبون يشوف…','يدخل الموقع…','ويطلب!'];let s=0,k=0;
  const show=()=>{cap.innerHTML=L[k].split(' ').map((w,i)=>`<span style="animation-delay:${i*.28}s">${w}</span>`).join(' ');k=(k+1)%L.length};
  show();if(!matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(show,2600);setInterval(()=>{s++;tc.textContent='00:'+String(s%60).padStart(2,'0')},1000)}}
+// الفكرة الثالثة: مروحة تصاميم العملاء تدور، وبي-بوت ينتقل بينها
+if(document.documentElement.classList.contains('v3')){const F=[...$('fan').children],ring=[3,1,0,2,4];let k=0;
+ const set=()=>{F.forEach((f,i)=>f.dataset.p=ring[(i+k)%5]);$('slot').dataset.s=k%2;dispatchEvent(new Event('scroll'))};
+ set();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{k=(k+1)%5;set()},2800)}
 // بي-بوت يطير بين الأقسام: القسم، الجهة (R يمين / L يسار)، الجملة
 const bot=$('bot'),slot=$('slot'),say=$('say');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
