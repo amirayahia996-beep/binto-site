@@ -296,6 +296,8 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 .ctab{display:flex;justify-content:space-between;align-items:center;background:var(--teal);color:var(--sand);border-radius:9px;padding:4px 10px;font-weight:800;font-size:12px}
 .ctab i{font-style:normal}
 @media(max-width:860px){.pop{--w:150px}}
+.rn button:disabled{opacity:.35;cursor:default}
+.vids .rn{margin-top:30px}
 </style>
 </head>
 <body>
@@ -392,7 +394,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 
 <section class="vids" id="videos"><div class="wrap">
   <h2 class="big rv"><small>فيديو وموشن</small>اضغطوا وشوفوا</h2>
-</div><div class="vr" id="vr"></div></section>
+</div><div class="vr" id="vr"></div><div class="rn"><button type="button" id="vp" aria-label="الفيديو السابق">→</button><button type="button" id="vn" aria-label="الفيديو التالي">←</button></div></section>
 
 <section class="sites" id="sites"><div class="wrap">
   <h2 class="big rv"><small>مواقع وصفحات هبوط</small>ادخلوا وجرّبوها بأنفسكم</h2>
@@ -458,6 +460,13 @@ let px=null;ring.onpointerdown=e=>px=e.clientX;addEventListener('pointerup',e=>{
 // الفيديوهات: الملف، العميل، العنوان، مكان زر التشغيل (اختياري). ما يتحمّل الفيديو إلا بعد الضغط، ويشتغل واحد بس
 const V=[['khotwa-1','خطوة خير','كم تمشي في عمرتك؟','68%'],['mehwar-1','محور الأبطال','أول خطوة للبطل المائي'],['celine-1','Céline Beauty Clinics','الدكتور يتكلم عن الفيلر'],['mehwar-2','محور الأبطال','أجواء المسبح'],['tg-1','ترو جيمرز','رحلة مدرسية لمركز الألعاب'],['riza-1','ريزا','مين قتل النبتة؟ · اليوم العالمي للتربة'],['riza-2','ريزا','٤ أشياء لحديقتك هالشتاء']];
 $('vr').innerHTML=V.map(v=>`<figure class="vd"><button type="button" aria-label="تشغيل فيديو ${v[1]}: ${v[2]}"><img src="videos/${v[0]}.jpg" width="540" height="960" alt="" loading="lazy"><i aria-hidden="true"${v[3]?` style="top:${v[3]}"`:''}></i></button><figcaption><b>${v[1]}</b>${v[2]}</figcaption></figure>`).join('');
+// أسهم الفيديو: تمرير بطاقة وحدة، وتخفيف السهم عند الطرف
+{const vr=$('vr'),vp=$('vp'),vn=$('vn'),step=()=>{const d=vr.querySelector('.vd');return d?d.offsetWidth+22:300};
+ const rtl=getComputedStyle(vr).direction==='rtl';
+ vn.onclick=()=>vr.scrollBy({left:(rtl?-1:1)*step(),behavior:'smooth'});
+ vp.onclick=()=>vr.scrollBy({left:(rtl?1:-1)*step(),behavior:'smooth'});
+ const ends=()=>{const max=vr.scrollWidth-vr.clientWidth,x=Math.abs(vr.scrollLeft);vp.disabled=x<4;vn.disabled=x>max-4;vp.parentNode.hidden=max<4};
+ vr.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends()}
 all('.vd button').forEach((b,i)=>b.onclick=()=>{const v=document.createElement('video');v.controls=v.playsInline=true;v.poster=`videos/${V[i][0]}.jpg`;v.src=`videos/${V[i][0]}.mp4`;v.setAttribute('aria-label',V[i][1]+': '+V[i][2]);
   v.onplay=()=>{all('.vd video').forEach(o=>o!==v&&o.pause());document.body.classList.add('playing')};v.onpause=v.onended=()=>{if(![...all('.vd video')].some(o=>!o.paused))document.body.classList.remove('playing')};
   new IntersectionObserver(e=>{if(!e[0].isIntersecting)v.pause()}).observe(v);b.replaceWith(v);v.focus({preventScroll:true});v.play().catch(()=>{})});
