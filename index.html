@@ -301,6 +301,22 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 @media(max-width:700px){.sv{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.sv::-webkit-scrollbar{display:none}.sc{scroll-snap-align:center;padding-bottom:22px}.sc .pic{height:150px}}
 .sc{align-content:start}
 @media(max-width:700px){.sv{margin-inline:calc(50% - 50vw);padding-inline:20px}}
+/* وين يضيع عميلكم: على الجوال 2×2 في شاشة وحدة */
+.need .big{white-space:nowrap}
+@media(max-width:700px){
+ .need{padding-block:28px}
+ .pan{padding:22px 8px 8px}
+ .pan .big{font-size:clamp(25px,7.4vw,32px);padding-inline:10px}
+ .in4{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto;overflow:visible;gap:8px;padding:8px;margin-top:16px}
+ .in4 .nc{padding:6px 6px 10px;border-radius:20px}
+ .nc .pic{aspect-ratio:1;margin-bottom:8px;border-radius:15px}
+ .nc .tg{bottom:6px;inset-inline-start:6px;font-size:11px;padding:1px 8px}
+ .nc em{display:none}
+ .nc b{font-size:14px;line-height:1.35;padding-inline:3px}
+ .nc p{font-size:11.5px;line-height:1.5;padding:5px 3px 0;gap:4px}
+ .nc p i{width:16px;height:16px;font-size:10px;margin-top:1px}
+ .nc:hover{translate:none;rotate:none}
+}
 </style>
 </head>
 <body>
@@ -332,7 +348,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 
 
 <section class="need"><div class="wrap"><div class="pan rv">
-  <h2 class="big"><small>اختاروا اللي يشبهكم</small>وين يضيع عليكم العميل؟</h2>
+  <h2 class="big">وين يضيع عميلكم؟</h2>
   <div class="in4"><a class="nc" href="#services"><div class="pic"><img src="videos/khotwa-1.jpg" alt="" loading="lazy"><span class="tg">محتوى</span><em>خطوة خير</em></div><b>يشوف المنشور… ويكمّل تمرير</b><p><i aria-hidden="true">✓</i>محتوى يوقفه من أول ثانيتين، ويقول له وش يسوي بعدها.</p></a><a class="nc" href="#services"><div class="pic"><img src="work/mubarak-11.jpg" alt="" loading="lazy"><span class="tg">هوية</span><em>مجمع مبارك الطبي</em></div><b>يشوفكم… وما يتذكركم</b><p><i aria-hidden="true">✓</i>هوية واحدة في كل منشور، تنعرفون فيها من أول نظرة.</p></a><a class="nc" href="#services"><div class="pic"><img src="sites/truegamers.jpg" alt="" loading="lazy"><span class="tg">موقع</span><em>ترو جيمرز</em></div><b>يدخل الموقع… وما يلقى وين يضغط</b><p><i aria-hidden="true">✓</i>موقع كل صفحة فيه توصل لزر حجز أو تواصل.</p></a><a class="nc" href="#services"><div class="pic"><img src="work/glory-03.jpg" alt="" loading="lazy"><span class="tg">متجر</span><em>مجد الجمال</em></div><b>يحب المنتج… وما يكمّل الطلب</b><p><i aria-hidden="true">✓</i>صور منتجات تبيع، وخطوات طلب أقصر.</p></a></div>
 </div></div></section>
 
@@ -349,7 +365,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 </section>
 
 <section class="ease">
-  <h2 class="big rv">مع بنتو<br><mark>كله من مكان واحد</mark></h2>
+  <h2 class="big rv">معانا<br><mark>كله من مكان واحد</mark></h2>
   <svg class="sky" id="sky" viewBox="0 0 1280 330" aria-hidden="true">
     <circle cx="190" cy="330" r="200" fill="#C8A24A"/>
     <g style="--i:0"><rect x="60" y="130" width="250" height="220" rx="20" fill="#0B3D3F"/><path fill="#F6F2ED" d="M78 172h214v180H78z"/><circle cx="84" cy="151" r="7" fill="#CFA2A2"/><circle cx="106" cy="151" r="7" fill="#C8A24A"/><rect x="170" y="196" width="104" height="18" rx="9" fill="#0B3D3F"/><rect x="200" y="226" width="74" height="10" rx="5" fill="#D9D2CB"/><rect x="186" y="256" width="88" height="32" rx="16" fill="#CFA2A2"/><circle cx="124" cy="240" r="32" fill="#2F6B6E"/></g>
@@ -360,7 +376,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 </section>
 
 <section class="svc" id="services"><div class="wrap">
-  <h2 class="big rv">خدمات بنتو</h2>
+  <h2 class="big rv">خدماتنا</h2>
   <div class="sv">
     <article class="sc" style="--i:0"><div class="pic"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#CFA2A2" d="M0 0h200v200H0z"/><rect x="38" y="40" width="124" height="112" rx="14" fill="#fff"/><path fill="#062B2C" d="M38 64V54a14 14 0 0 1 14-14h96a14 14 0 0 1 14 14v10z"/><rect x="62" y="32" width="8" height="18" rx="4" fill="#C8A24A"/><rect x="130" y="32" width="8" height="18" rx="4" fill="#C8A24A"/><rect x="50" y="74" width="30" height="30" rx="7" fill="#0B3D3F"/><rect x="85" y="74" width="30" height="30" rx="7" fill="#C8A24A"/><rect x="120" y="74" width="30" height="30" rx="7" fill="#2F6B6E"/><rect x="50" y="109" width="30" height="30" rx="7" fill="#F6F2ED"/><rect x="85" y="109" width="30" height="30" rx="7" fill="#C8A24A"/><rect x="120" y="109" width="30" height="30" rx="7" fill="#0B3D3F"/><path d="m92 124 6 6 11-12" transform="translate(-35 0)" fill="none" stroke="#062B2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>المحتوى</h3><ul><li><b>تصميم المحتوى</b>منشورات وكاروسيل وستوري وحملات مواسم، بهوية علامتكم.</li><li><b>كتابة المحتوى</b>أفكار الشهر والكابشن، وكل منشور له هدف واحد.</li></ul></div></article>
     <article class="sc" style="--i:1"><div class="pic"><img src="images/host.jpg" alt="مقدمة بنتو" loading="lazy" style="object-position:50% 14%"></div><div><h3>الفيديو والموشن</h3><ul><li><b>سكربتات الفيديو</b>ريلز وتيك توك تمسك المشاهد من أول ثانيتين.</li><li><b>الموشن جرافيك</b>حركة تشرح الفكرة بسرعة وتوقف التمرير.</li></ul></div></article>
@@ -386,7 +402,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
     <a class="site rv" href="https://manrela.net/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">manrela.net</em></span><span class="shot"><img src="sites/manrela.jpg" width="1040" height="650" alt="واجهة موقع مانريلا" loading="lazy"></span><span class="cap"><span><b>مانريلا</b>موقع علامة مجوهرات سعودية</span><i aria-hidden="true">↖</i></span></a>
     <a class="site rv" href="https://truegamers-makka.netlify.app/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">truegamers-makka.netlify.app</em></span><span class="shot"><img src="sites/truegamers.jpg" width="1040" height="650" alt="واجهة موقع ترو جيمرز مكة" loading="lazy"></span><span class="cap"><span><b>ترو جيمرز مكة</b>موقع مركز ألعاب، ينتهي بالحجز</span><i aria-hidden="true">↖</i></span></a>
     <a class="site rv" href="https://ramq.sa/landing/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">ramq.sa/landing</em></span><span class="shot"><img src="sites/ramq.jpg" width="1040" height="650" alt="واجهة موقع رمّاق" loading="lazy"></span><span class="cap"><span><b>رمّاق</b>صفحة هبوط لشركة تسويق</span><i aria-hidden="true">↖</i></span></a>
-    <a class="site rv" href="https://bintodesign.net/v" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">bintodesign.net/v</em></span><span class="shot"><img src="sites/sawtak.jpg" width="1040" height="650" alt="واجهة موقع صوتك" loading="lazy"></span><span class="cap"><span><b>صوتك</b>صفحة تفاعلية من بنتو لخدمة لينكدإن</span><i aria-hidden="true">↖</i></span></a>
+    <a class="site rv" href="https://bintodesign.net/v" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">bintodesign.net/v</em></span><span class="shot"><img src="sites/sawtak.jpg" width="1040" height="650" alt="واجهة موقع صوتك" loading="lazy"></span><span class="cap"><span><b>صوتك</b>صفحة تفاعلية صمّمناها لخدمة لينكدإن</span><i aria-hidden="true">↖</i></span></a>
   </div>
 </div></section>
 
@@ -436,7 +452,7 @@ all('.tg button').forEach(b=>b.onclick=()=>steps(b.dataset.k));steps('content');
 let at=0;const ring=$('ring');
 function lay(){const im=[...ring.children],n=im.length,w=ring.clientHeight*.8;im.forEach((e,i)=>{let d=((i-at)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d),x=a?-Math.sign(d)*w*(1.02+(a-1)*.72):0;
   e.style.transform=`translateX(calc(-50% + ${x}px)) translateZ(${-a*90}px) rotateY(${-d*27}deg)`;e.style.opacity=a>2?0:1;e.style.zIndex=9-a;e.setAttribute('aria-hidden',a>0)})}
-function work(i,now){const w=W[i];at=0;$('ws').textContent=w[2];ring.innerHTML=w[3].map(n=>`<img draggable="false" src="work/${w[0]}-${String(n).padStart(2,'0')}.jpg" alt="تصميم من أعمال بنتو لـ${w[1]}" decoding="sync" loading="${now?"eager":"lazy"}">`).join('');[...ring.children].forEach(e=>{e.onload=()=>e.classList.toggle('sq',e.naturalWidth>e.naturalHeight*.95);if(e.complete&&e.naturalWidth)e.onload()});lay();all('#wt button').forEach((b,j)=>b.setAttribute('aria-selected',j===i))}
+function work(i,now){const w=W[i];at=0;$('ws').textContent=w[2];ring.innerHTML=w[3].map(n=>`<img draggable="false" src="work/${w[0]}-${String(n).padStart(2,'0')}.jpg" alt="تصميم من أعمالنا لـ${w[1]}" decoding="sync" loading="${now?"eager":"lazy"}">`).join('');[...ring.children].forEach(e=>{e.onload=()=>e.classList.toggle('sq',e.naturalWidth>e.naturalHeight*.95);if(e.complete&&e.naturalWidth)e.onload()});lay();all('#wt button').forEach((b,j)=>b.setAttribute('aria-selected',j===i))}
 $('wt').innerHTML=W.map(w=>`<button role="tab" aria-controls="ring">${w[1]}</button>`).join('');all('#wt button').forEach((b,i)=>b.onclick=()=>{work(i,1);const t=$('wt');t.scrollBy({left:b.getBoundingClientRect().left+b.offsetWidth/2-innerWidth/2,behavior:'smooth'})});work(0);
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();[...ring.children].forEach(x=>x.loading='eager')}},{rootMargin:'900px 0px'}).observe(ring);
 const mv=d=>{at+=d;lay()};$('nx').onclick=()=>mv(1);$('pv').onclick=()=>mv(-1);addEventListener('resize',lay);
