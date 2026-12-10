@@ -366,6 +366,13 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 .vd:first-child,.vd:last-child{margin:0}
 .vd figcaption{transition:opacity .4s}.vd:not(.on) figcaption{opacity:0}
 .vd:not(.on) i{opacity:0}
+/* الحملات الممولة: الخدمة الخامسة */
+.sc:nth-child(5){background:var(--gold);border-color:var(--gold)}
+.sc:nth-child(5) :is(h3,b,li){color:var(--night)}
+.sc:nth-child(5) li::before{background:var(--night)}
+@media(min-width:1101px){.sv{grid-template-columns:repeat(5,1fr);gap:14px}.sc .pic{height:150px}.sc h3{font-size:clamp(20px,1.6vw,24px)}}
+@media(max-width:1100px) and (min-width:701px){.sc:nth-child(5){grid-column:1/-1;grid-template-columns:38% 1fr;align-items:center}}
+@media(max-width:700px){.sv .sc[data-p="4"]{z-index:0;translate:0 28px;scale:.9;opacity:0}}
 </style>
 </head>
 <body>
@@ -431,8 +438,9 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
     <article class="sc" style="--i:1"><div class="pic"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0B3D3F" d="M0 0h200v200H0z"/><rect x="68" y="30" width="64" height="124" rx="13" fill="#062B2C" stroke="#F6F2ED" stroke-width="3"/><rect x="74" y="38" width="52" height="108" rx="8" fill="#CFA2A2"/><circle cx="100" cy="80" r="17" fill="#F6F2ED"/><path d="m94 71 15 9-15 9z" fill="#0B3D3F"/><rect x="80" y="110" width="40" height="5" rx="2.5" fill="#F6F2ED"/><rect x="80" y="110" width="22" height="5" rx="2.5" fill="#C8A24A"/><rect x="80" y="122" width="30" height="7" rx="3.5" fill="#062B2C"/><rect x="80" y="133" width="20" height="5" rx="2.5" fill="#F6F2ED"/><g fill="none" stroke="#C8A24A" stroke-width="5" stroke-linecap="round"><path d="M50 62h-16M54 84H28M50 106h-16"/></g><g fill="#C8A24A"><path d="M156 52l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g><circle cx="160" cy="112" r="9" fill="#2F6B6E"/><circle cx="150" cy="138" r="5" fill="#CFA2A2"/></svg></div><div><h3>الفيديو والموشن</h3><ul><li><b>سكربتات الفيديو</b>ريلز وتيك توك تمسك المشاهد من أول ثانيتين.</li><li><b>الموشن جرافيك</b>حركة تشرح الفكرة بسرعة وتوقف التمرير.</li></ul></div></article>
     <article class="sc" style="--i:2"><div class="pic"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="36" y="46" width="128" height="96" rx="12" fill="#F6F2ED"/><path fill="#062B2C" d="M36 66v-8a12 12 0 0 1 12-12h104a12 12 0 0 1 12 12v8z"/><rect x="92" y="80" width="58" height="10" rx="5" fill="#0B3D3F"/><rect x="104" y="112" width="46" height="18" rx="9" fill="#CFA2A2"/><circle cx="66" cy="102" r="16" fill="#2F6B6E"/></svg></div><div><h3>المواقع والمتاجر</h3><ul><li><b>تصميم المواقع</b>موقع واضح يوصل الزائر للتواصل بضغطة.</li><li><b>صفحات الهبوط</b>صفحة وحدة لعرض أو حملة، كل شي فيها يقود لزر واحد.</li><li><b>إدارة المتاجر الإلكترونية</b>منتجات وعروض واضحة، والطريق للطلب قصير.</li></ul></div></article>
     <article class="sc" style="--i:3"><div class="pic"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#2F6B6E" d="M0 0h200v200H0z"/><rect x="40" y="44" width="120" height="112" rx="14" fill="#F6F2ED"/><path fill="#C8A24A" d="M40 82V58a14 14 0 0 1 14-14h92a14 14 0 0 1 14 14v24z"/><circle cx="130" cy="84" r="20" fill="#F6F2ED"/><circle cx="130" cy="84" r="16" fill="#0B3D3F"/><circle cx="130" cy="79" r="5.5" fill="#CFA2A2"/><path d="M120 94a10 9 0 0 1 20 0z" fill="#CFA2A2"/><rect x="88" y="110" width="58" height="9" rx="4.5" fill="#0B3D3F"/><rect x="104" y="125" width="42" height="7" rx="3.5" fill="#D9D2CB"/><circle cx="60" cy="138" r="8" fill="#0B3D3F"/><circle cx="76" cy="138" r="8" fill="#CFA2A2"/><circle cx="92" cy="138" r="8" fill="#C8A24A"/></svg></div><div><h3>الهوية ولينكدإن</h3><ul><li><b>الهوية البصرية</b>ألوان وخط ثابتين، تمشي عليهم كل تصاميمكم.</li><li><b>كتابة لينكدإن للمدراء</b>حضور مهني بصوتكم، بدون ما تكتبون بأنفسكم.</li></ul></div></article>
+    <article class="sc" style="--i:4"><div class="pic"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0B3D3F" d="M0 0h200v200H0z"/><g transform="translate(108 104) scale(.78) translate(-100 -104)"><path fill="#F6F2ED" d="M52 92h20l52-30v86l-52-30H52a10 10 0 0 1-10-10v-6a10 10 0 0 1 10-10z"/><path fill="#CFA2A2" d="M60 118h16l8 30a7 7 0 0 1-7 9h-4a7 7 0 0 1-7-6z"/><rect x="122" y="58" width="12" height="94" rx="6" fill="#C8A24A"/><g fill="none" stroke="#C8A24A" stroke-width="5" stroke-linecap="round"><path d="M148 88q10 17 0 34"/><path d="M160 76q19 29 0 58"/></g></g><rect x="22" y="122" width="8" height="14" rx="2.5" fill="#2F6B6E"/><rect x="34" y="114" width="8" height="22" rx="2.5" fill="#CFA2A2"/><rect x="46" y="104" width="8" height="32" rx="2.5" fill="#C8A24A"/></svg></div><div><h3>الحملات الممولة</h3><ul><li><b>إعلانات السوشال وقوقل</b>حملات على إنستقرام وتيك توك وسناب وقوقل، توصل للناس اللي يدورون عليكم.</li><li><b>الاستهداف والمتابعة</b>نختار الجمهور والميزانية، ونتابع الأداء ونعدّل أول بأول.</li></ul></div>
   </div>
-  <div class="svd" id="svd" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="svd" id="svd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </div></section>
 
 <section class="work" id="work"><div class="wrap">
@@ -524,7 +532,7 @@ all('.vd button').forEach((b,i)=>b.onclick=()=>{const v=document.createElement('
   v.onplay=()=>{all('.vd video').forEach(o=>o!==v&&o.pause());document.body.classList.add('playing')};v.onpause=v.onended=()=>{if(![...all('.vd video')].some(o=>!o.paused))document.body.classList.remove('playing')};
   new IntersectionObserver(e=>{if(!e[0].isIntersecting)v.pause()}).observe(v);b.replaceWith(v);v.focus({preventScroll:true});v.play().catch(()=>{})});
 // النموذج
-const Q=[['وش نوع نشاطكم؟',['مطعم أو كافيه','متجر','عيادة أو مركز','شركة خدمات','غيره']],['وش تحتاجون؟',['محتوى سوشال','موقع أو صفحة هبوط','متجر','لينكدإن','ما أدري، أبغى رأيكم']]];
+const Q=[['وش نوع نشاطكم؟',['مطعم أو كافيه','متجر','عيادة أو مركز','شركة خدمات','غيره']],['وش تحتاجون؟',['محتوى سوشال','موقع أو صفحة هبوط','متجر','حملات ممولة','لينكدإن','ما أدري، أبغى رأيكم']]];
 const pick=[];
 function form(focus){const k=pick.length;
   if(k<2)$('form').innerHTML=`<h3 tabindex="-1">${Q[k][0]}</h3><div class="op">${Q[k][1].map(o=>`<button type="button">${o}</button>`).join('')}</div>`;
