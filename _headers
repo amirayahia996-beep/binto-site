@@ -22,3 +22,11 @@
   X-Robots-Tag: noindex, nofollow
 /feed/*
   X-Robots-Tag: noindex, nofollow
+/packages
+  X-Robots-Tag: noindex, nofollow
+/packages.html
+  X-Robots-Tag: noindex, nofollow
+/build-package
+  X-Robots-Tag: noindex, nofollow
+/build-package.html
+  X-Robots-Tag: noindex, nofollow

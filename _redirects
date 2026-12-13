@@ -5,7 +5,9 @@
 /v/         /sawtak                    200
 /p          /linkedin-packages         200
 /p/         /linkedin-packages         200
-/ip         /instagram-packages        200
-/ip/        /instagram-packages        200
+/ip         /packages                  302
+/ip/        /packages                  302
 /new        /                          301
 /new.html   /                          301
+/instagram-packages       /packages  302
+/instagram-packages.html  /packages  302
