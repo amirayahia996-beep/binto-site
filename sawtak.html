@@ -1,362 +1,142 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صوتك — حضورك المهني على لينكدإن بصوتك أنت</title>
+<meta name="description" content="نستمع إلى أفكارك، ونحوّل خبراتك وآراءك إلى منشورات احترافية على لينكدإن بالعربية والإنجليزية، مكتوبة بأسلوبك.">
 <meta name="robots" content="noindex, nofollow">
-<title>صوتك</title>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-868R70M59M"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-868R70M59M');</script>
-<meta name="description" content="منشورات لينكدإن بأسلوبك. المطلوب منك جواب بس، والمنشور علينا.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Binto design">
-<meta property="og:locale" content="ar_SA">
-<meta property="og:title" content="نفس الخبر، بصوت مختلف — Binto design">
-<meta property="og:description" content="منشورات لينكدإن بأسلوبك. المطلوب منك جواب بس، والمنشور علينا.">
-<meta property="og:url" content="https://bintodesign.net/v">
-<meta property="og:image" content="https://bintodesign.net/images/og-sawtak.jpg">
+<meta property="og:title" content="صوتك — حضورك المهني على لينكدإن بصوتك أنت">
+<meta property="og:description" content="أنت تتحدث عن خبرتك، ونحن نتولى صياغة حضورك. منشورات بالعربية والإنجليزية، وهوية مهنية وبانر ضمن كل باقة.">
+<meta property="og:image" content="https://bintodesign.net/images/og-sawtak-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="نفس الخبر، بصوت مختلف — Binto design">
+<meta property="og:image:alt" content="صوتك من بنتو: رسالة صوتية تتحول إلى منشور على لينكدإن">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bintodesign.net/sawtak">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://bintodesign.net/images/og-sawtak.jpg">
-<link rel="icon" href="/images/favicon.png">
-<style>
-@font-face{font-family:"Tajawal";src:url("/fonts/Tajawal-Medium.ttf");font-weight:500}
-@font-face{font-family:"Tajawal";src:url("/fonts/Tajawal-Bold.ttf");font-weight:700}
-@font-face{font-family:"Tajawal";src:url("/fonts/Tajawal-ExtraBold.ttf");font-weight:800}
-:root{--night:#062B2C;--teal:#0B3D3F;--teal2:#2F6B6E;--gold:#C8A24A;--rose:#CFA2A2;--sand:#F6F2ED;--ink:#1F2328;--line:#D9D2CB;
---soft:rgba(246,242,237,.72);--f:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--v:0;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--night);color:var(--sand)}
-body{font-family:var(--f);font-size:17px;line-height:1.7;overflow-x:hidden}
-h1,h2,h3,p{margin:0}
-button,input{font:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1080px;margin-inline:auto}
-
-/* ===== المسرح: جدار منشورات متشابهة ===== */
-.stage{position:relative;min-height:100svh;display:grid;align-content:center;gap:22px;padding-block:28px 40px;overflow:hidden;isolation:isolate}
-.wall{position:absolute;inset:-40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;z-index:-1;
- opacity:calc(1 - var(--v) * .92);filter:blur(calc(var(--v) * 4px));transition:opacity .2s,filter .2s;animation:feed 60s linear infinite}
-@keyframes feed{to{transform:translateY(-50%)}}
-.mini{background:var(--teal);border:1px solid var(--teal2);border-radius:14px;padding:14px;display:grid;gap:10px;opacity:.55}
-.mini .h{display:flex;gap:8px;align-items:center}
-.mini .h i{width:30px;height:30px;border-radius:50%;background:var(--teal2);flex:none}
-.mini .h b{display:block;height:8px;width:70px;border-radius:4px;background:var(--teal2)}
-.mini p{font-size:14px;line-height:1.6;color:var(--soft)}
-.veil{position:absolute;inset:0;background:var(--night);opacity:.55;z-index:-1}
-
-.head{display:grid;gap:10px;justify-items:center;text-align:center}
-.tag{background:var(--rose);color:var(--night);font-weight:700;font-size:14px;padding:4px 14px;border-radius:6px}
-.head h1{display:grid;gap:2px;position:relative;cursor:pointer;outline:none}
-.head h1 .w1,.head h1 .w2,.head h1 .w3,.head h1 .w4{display:inline-block}
-.intro.go .w1{animation:inR .6s var(--ease) both}
-.intro.go .w2{animation:inR .6s .15s var(--ease) both}
-.intro.go .w3{animation:drop .7s .55s cubic-bezier(.3,1.6,.5,1) both}
-.intro.go .w4{animation:drop .7s .75s cubic-bezier(.3,1.6,.5,1) both}
-.intro.go .m::before{animation:bar .8s 1.2s var(--ease) both}
-@keyframes inR{from{opacity:0;transform:translateX(30px);filter:blur(6px)}}
-@keyframes drop{from{opacity:0;transform:translateY(-40px) scale(.8)}}
-#diff{transform-origin:center bottom;transform:scaleY(calc(1 + var(--amp,0)))}
-.eq{display:flex;gap:5px;justify-content:center;align-items:flex-end;height:26px;margin-top:6px}
-.eq i{display:block;width:6px;border-radius:3px;background:var(--gold);height:4px;transition:height .12s}
-.head .l{font-size:min(54px,9.4vw);font-weight:500;white-space:nowrap}
-.head .b{font-size:min(52px,9vw);font-weight:800;white-space:nowrap;line-height:1.15}
-.m{position:relative;display:inline-block;z-index:0}
-.m::before{content:"";position:absolute;inset:52% -6px 12% -6px;background:var(--gold);z-index:-1;transform-origin:right;animation:bar .9s .4s var(--ease) both}
-@keyframes bar{from{transform:scaleX(0)}}
-.counter{font-size:15px;color:var(--soft);min-height:1.7em}
-.counter b{color:var(--gold);font-variant-numeric:tabular-nums}
-
-/* البطاقة */
-.card{justify-self:center;width:min(560px,100%);background:var(--sand);color:var(--ink);border-radius:14px;padding:20px;display:grid;gap:12px;position:relative;
- border:3px solid color-mix(in srgb,var(--gold) calc(var(--v)*100%),var(--line));transform:scale(calc(.97 + var(--v)*.03));transition:transform .2s}
-.card .ex{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;color:var(--teal2);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
-.who{display:flex;gap:12px;align-items:center}
-.av{width:48px;height:48px;border-radius:50%;background:var(--teal);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
-.who b{display:block;font-size:16px;color:var(--teal)}
-.who small{display:block;font-size:13px;color:var(--teal2);line-height:1.4}
-.txt{font-size:clamp(17px,2.1vw,19px);line-height:1.85;min-height:7.6em}
-.txt .old{color:var(--teal2);text-decoration:line-through;text-decoration-color:var(--gold);text-decoration-thickness:2px}
-.txt .new{color:var(--ink);font-weight:500}
-.wave{display:flex;align-items:center;gap:4px;height:34px}
-.wave i{display:block;width:5px;border-radius:3px;background:var(--gold);height:4px;transition:height .25s var(--ease)}
-.card .bar{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:10px;color:var(--teal2);font-size:14px;font-weight:700}
-
-/* السحّاب */
-.knob{justify-self:center;width:min(560px,100%);display:grid;gap:8px}
-.ends{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--soft)}
-.ends span:last-child{color:var(--gold)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent;cursor:grab;direction:rtl}
-input[type=range]:active{cursor:grabbing}
-input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:999px;background:linear-gradient(to left,var(--gold) calc(var(--v)*100%),var(--teal2) calc(var(--v)*100%))}
-input[type=range]::-moz-range-track{height:12px;border-radius:999px;background:var(--teal2)}
-input[type=range]::-moz-range-progress{height:12px;border-radius:999px;background:var(--gold)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;margin-top:-20px;border-radius:50%;background:var(--gold);border:4px solid var(--night);
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='%23062B2C' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
-input[type=range]::-moz-range-thumb{width:46px;height:46px;border-radius:50%;background:var(--gold);border:4px solid var(--night)}
-.rail{position:relative}
-.ring{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:3px solid var(--gold);pointer-events:none;animation:ping 1.5s var(--ease) infinite}
-.ring::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--gold);animation:ping 1.5s .5s var(--ease) infinite}
-@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
-.knob.used .ring{display:none}
-.hint{text-align:center;font-size:15px;color:var(--soft);transition:opacity .4s}
-.hint b{color:var(--gold)}
-
-.done{justify-self:center;margin-top:-8px;text-align:center;display:grid;gap:12px;justify-items:center;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;pointer-events:none}
-.done.on{opacity:1;transform:none;pointer-events:auto}
-.done p{font-size:clamp(20px,2.6vw,26px);font-weight:800}
-.down{color:var(--soft);font-size:15px;text-decoration:none;border-bottom:1px solid var(--teal2)}
-
-/* بعد المسرح */
-.sec{display:grid;gap:18px;padding-block:56px 0}
-.sec h2{font-size:clamp(24px,3.4vw,32px);font-weight:800}
-.flow{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:center}
-@media (max-width:820px){.flow{grid-template-columns:1fr}}
-.phone{background:var(--teal);border:1px solid var(--teal2);border-radius:22px;padding:14px;display:grid;gap:10px;min-height:430px;align-content:start}
-.ph-top{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--teal2);padding-bottom:10px}
-.ph-dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
-.ph-top small{font-size:15px;font-weight:700;color:var(--sand)}
-.msgs{display:grid;gap:10px;align-content:start}
-.msg{max-width:86%;border-radius:14px;padding:9px 12px;font-size:15px;line-height:1.6;animation:pop .45s var(--ease) both}
-.msg.in{justify-self:start;background:var(--sand);color:var(--ink);border-start-start-radius:4px}
-.msg.out{justify-self:end;background:var(--gold);color:var(--night);border-start-end-radius:4px}
-.msg.post{background:var(--sand);color:var(--ink);border:2px solid var(--gold)}
-.msg.post small{display:block;color:var(--teal2);font-size:12px;font-weight:700}
-.vn{display:flex;align-items:center;gap:8px}
-.vn .pl{width:26px;height:26px;border-radius:50%;background:var(--night);display:grid;place-items:center;flex:none}
-.vn .bars{display:flex;gap:2px;align-items:center;height:22px}
-.vn .bars i{display:block;width:3px;border-radius:2px;background:var(--night);animation:vb 1s ease-in-out infinite}
-@keyframes vb{0%,100%{height:5px}50%{height:20px}}
-.typing{display:flex;gap:4px;padding:12px 14px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--teal2);animation:bl 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes bl{50%{opacity:.25}}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
-.ok{display:inline-flex;gap:6px;align-items:center;margin-top:6px;background:var(--teal);color:var(--sand);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
-.again{justify-self:start;background:none;border:1px solid var(--teal2);color:var(--soft);border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer}
-.steps{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:14px;--p:0}
-.steps::before,.steps::after{content:"";position:absolute;right:27px;top:28px;bottom:28px;width:4px;border-radius:2px;background:var(--teal2)}
-.steps::after{background:var(--gold);bottom:auto;height:calc((100% - 56px) * var(--p));transition:height .6s var(--ease)}
-.st{position:relative;z-index:1;display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;width:100%;text-align:right;background:transparent;border:0;color:inherit;padding:0;cursor:pointer;font:inherit}
-.st .node{width:58px;height:58px;border-radius:50%;background:var(--night);border:3px solid var(--teal2);display:grid;place-items:center;transition:background .35s,border-color .35s,transform .35s var(--ease)}
-.st .node svg{width:26px;height:26px;stroke:var(--soft);transition:stroke .35s}
-.st .box{border:1px solid var(--teal2);border-radius:14px;padding:12px 16px;background:var(--teal);display:grid;gap:2px;transition:border-color .35s,background .35s,opacity .35s;opacity:.6}
-.st .box small{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.02em}
-.st .box b{font-size:17px}
-.st .box p{font-size:14px;color:var(--soft);max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
-.st:hover .box{opacity:.9}
-.st.past .node{background:var(--teal2);border-color:var(--gold)}
-.st.past .node svg{stroke:var(--gold)}
-.st.past .box{opacity:.85}
-.st.on .node{background:var(--gold);border-color:var(--gold);transform:scale(1.08)}
-.st.on .node svg{stroke:var(--night)}
-.st.on .box{opacity:1;border-color:var(--gold);background:var(--night)}
-.st.on .box p{max-height:4em}
-.st.on .node{animation:glow 1.6s ease-in-out infinite}
-@keyframes glow{50%{transform:scale(1.14)}}
-.cap{display:none}
-@media (max-width:820px){
- .stepwrap{order:-1}
- .steps{grid-template-columns:repeat(4,1fr);gap:4px}
- .steps::before,.steps::after{right:12.5%;left:12.5%;top:27px;bottom:auto;height:4px;width:auto}
- .steps::after{left:auto;width:calc(75% * var(--p));height:4px;transition:width .6s var(--ease)}
- .st{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px}
- .st .box{border:0;background:none;padding:0;opacity:.6}
- .st.on .box{background:none}
- .st .box small{display:none}
- .st .box b{font-size:13px;line-height:1.35}
- .st .box p{display:none}
- .cap{display:block;margin-top:12px;border:1px solid var(--gold);border-radius:14px;padding:10px 14px;background:var(--teal);font-size:15px;min-height:3.4em}
- .cap b{color:var(--gold)}
-}
-.end{margin-block:56px;border:1px solid var(--teal2);border-radius:14px;padding:clamp(24px,5vw,44px);display:grid;gap:16px;justify-items:center;text-align:center;background:var(--teal)}
-.end h2{font-size:clamp(26px,4vw,40px);font-weight:800}
-.end p{color:var(--soft);max-width:44ch}
-.cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--night);text-decoration:none;font-weight:800;font-size:18px;border-radius:999px;padding:14px 28px;transition:transform .25s var(--ease)}
-.cta:hover{transform:translateY(-2px)}
-.chatcta{display:flex;align-items:flex-end;gap:10px;text-decoration:none;width:min(460px,100%);direction:rtl}
-.bub{flex:1;background:var(--sand);color:var(--ink);border-radius:14px;border-start-end-radius:4px;padding:12px 14px 8px;text-align:right;font-size:16px;line-height:1.6;min-height:74px;display:grid;align-content:space-between;transition:transform .25s var(--ease)}
-.bub small{justify-self:start;font-size:11px;color:var(--teal2);opacity:0;transition:opacity .3s}
-.chatcta.sent .bub small{opacity:1}
-.caret2{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-.chatcta.sent .caret2{display:none}
-.send{width:58px;height:58px;flex:none;border-radius:50%;background:var(--gold);display:grid;place-items:center;transform:scale(.6);opacity:.4;transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .3s}
-.chatcta.ready .send{transform:scale(1);opacity:1;animation:sendp 1.6s ease-in-out infinite}
-@keyframes sendp{50%{transform:scale(1.1)}}
-.chatcta:hover .bub{transform:translateY(-3px)}
-.chatcta:active .send{transform:scale(.9)}
-.tapnote{font-size:13px;color:var(--soft)}
-.links a{color:var(--soft);font-size:15px;text-underline-offset:4px}
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
-</style>
+<meta name="theme-color" content="#062B2C">
+<link rel="icon" href="images/favicon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-868R70M59M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-868R70M59M');</script>
+<link rel="preload" href="fonts/Tajawal-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/packages.css">
+<link rel="stylesheet" href="css/sawtak.css">
 </head>
-<body>
+<body class="sk">
+<header class="nav">
+  <a class="brand" href="/"><img src="images/logo-sm.webp" width="200" height="176" alt="بنتو: الصفحة الرئيسية"></a>
+  <button class="mn" id="mn" type="button" aria-label="قائمة الأقسام" aria-expanded="false" aria-controls="links"><i></i></button>
+  <nav id="links" aria-label="أقسام الصفحة"><a href="#try">جرّبها</a><a href="#how">آلية العمل</a><a href="#id">الهوية</a><a href="#plans">الباقات</a><a href="#faq">الأسئلة</a></nav>
+  <a class="go" href="#plans">اختر باقتك</a>
+</header>
+<div class="bot" id="bot" aria-hidden="true" hidden><span class="say" id="say"></span><span class="bd"><img src="images/bbot.webp" width="440" height="558" alt=""></span></div>
 
-<section class="stage pad" id="stage" aria-labelledby="h">
-  <div class="wall" id="wall" aria-hidden="true"></div>
-  <div class="veil" aria-hidden="true"></div>
-
-  <div class="head">
-    <span class="tag">منشورات لينكدإن بأسلوبك</span>
-    <h1 id="h" class="intro" tabindex="0" aria-label="نفس الخبر، بصوت مختلف"><span class="l"><span class="w1">نفـــس</span> <span class="w2">الخبـــر،</span></span><span class="b"><span class="w3">بصوت</span> <span class="m w4" id="diff">مختلف</span></span><span class="eq" id="eq" aria-hidden="true"></span></h1>
-    <p class="counter" id="counter">كلمات مكررة في المنشور: <b id="cnt">0</b></p>
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1><span>صوتك على لينكدإن</span>حضورك المهني… بصوتك أنت.</h1>
+    <div class="s0" data-slot="تكلّم، وأنا أسمعك!"></div>
+    <div class="wv" id="wv" aria-hidden="true"></div>
+    <p class="lead">لديك خبرة تستحق أن تُروى، وأفكار تستحق أن تصل. نستمع إلى أفكارك، ونحوّل خبراتك وتجاربك وآراءك إلى منشورات احترافية على لينكدإن، مكتوبة بأسلوبك وتعكس شخصيتك المهنية.</p>
+    <div class="two"><a class="btn" href="#plans">ابدأ ببناء حضورك</a><a class="btn line" href="#try">شاهد كيف يتحول كلامك</a></div>
   </div>
-
-  <article class="card" aria-live="polite">
-    <span class="ex" id="ex">المنشور المعتاد</span>
-    <div class="who"><span class="av" id="av">م</span><div><b id="nm">اسم الحساب</b><small id="rl">مدير تسويق</small></div></div>
-    <p class="txt" id="txt"></p>
-    <div class="wave" id="wave" aria-hidden="true"></div>
-    <div class="bar" aria-hidden="true"><span>أعجبني</span><span>تعليق</span><span>إعادة نشر</span></div>
-  </article>
-
-  <div class="knob" id="knob">
-    <div class="rail"><span class="ring" id="ring" aria-hidden="true"></span>
-    <input type="range" id="vol" min="0" max="100" value="0" step="1" aria-label="من المنشور المعتاد إلى نفس الخبر بأسلوبك"></div>
-    <div class="ends"><span>المعتاد</span><span>بأسلوبك</span></div>
-  </div>
-  <p class="hint" id="hint">سحب المايك لليسار <b>يرفع الصوت</b> ←</p>
-  <div class="done" id="done">
-    <p>نفس الخبر. الأول يمرّ، والثاني يوقّف القارئ.</p>
-    <a class="down" href="#how">وش المطلوب؟ ↓</a>
-  </div>
-
-
 </section>
 
-<div class="wrap pad">
-  <section class="sec rv" id="how">
-    <h2>المطلوب منك جواب بس، <span class="m">والمنشور علينا</span></h2>
-    <div class="flow">
-      <div class="phone" aria-live="polite">
-        <div class="ph-top"><span class="ph-dot" aria-hidden="true"></span><small id="ph-st">متصل</small></div>
-        <div class="msgs" id="msgs"></div>
-      </div>
-      <div class="stepwrap"><ol class="steps" id="steps">
-        <li><button class="st" data-s="0" aria-label="توصلك 3 أسئلة"><span class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="box"><small>الخطوة ١</small><b>توصلك 3 أسئلة</b><p>كل أسبوع 3 أسئلة قصيرة على الواتساب عن شغلك ومواقفك.</p></span></button></li>
-        <li><button class="st" data-s="1" aria-label="ترد بصوتك أو بالكتابة"><span class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="box"><small>الخطوة ٢</small><b>ترد بصوتك أو بالكتابة</b><p>رسالة صوتية أو نص، في الوقت اللي يناسبك.</p></span></button></li>
-        <li><button class="st" data-s="2" aria-label="نكتب المنشور ونصممه"><span class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="box"><small>الخطوة ٣</small><b>نكتب المنشور ونصممه</b><p>نحوّل ردك لمنشور بأسلوبك، مع تصميم جاهز.</p></span></button></li>
-        <li><button class="st" data-s="3" aria-label="توافق وينزل"><span class="node"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span class="box"><small>الخطوة ٤</small><b>توافق وينزل</b><p>يوصلك المنشور قبل نشره للموافقة أو التعديل.</p></span></button></li>
-      </ol><p class="cap" id="cap" aria-live="polite"></p></div>
+<section class="try" id="try"><div class="wrap">
+  <h2 class="big"><small>ماذا يمكن أن نتحدث عنه؟</small>اختر موضوعًا، وشاهد كلامك يصير منشورًا.</h2>
+  <div class="tps" id="tps" role="radiogroup" aria-label="الموضوع"></div>
+  <div class="stage">
+    <div class="talk">
+      <p class="lbl">نسألك</p><p class="q" id="tq"></p>
+      <p class="lbl">ترد بصوتك</p>
+      <button class="vn" id="vn" type="button" aria-label="أعد تشغيل المثال"><i class="pl" aria-hidden="true"></i><span class="bars" id="vb" aria-hidden="true"></span><b id="vt" aria-hidden="true">0:24</b></button>
+      <p class="a" id="ta"></p>
     </div>
-    <button class="again" id="replay" hidden>إعادة المحادثة ↻</button>
-  </section>
+    <div class="arrow" aria-hidden="true">←</div>
+    <article class="post">
+      <div class="who"><span class="av" aria-hidden="true"></span><p><b>اسمك هنا</b><small>مسماك الوظيفي</small></p>
+        <div class="lang" id="lang" role="radiogroup" aria-label="لغة المنشور"><button type="button" role="radio" data-l="ar">عربي</button><button type="button" role="radio" data-l="en" lang="en">English</button></div></div>
+      <div class="body" id="tp"></div>
+      <p class="ex">مثال توضيحي. منشوراتك تُكتب من كلامك أنت.</p>
+    </article>
+  </div>
+</div></section>
 
-  <section class="end rv" id="end">
-    <h2>جاهزين لأول منشور بصوتكم؟</h2>
-    <p>ضغطة وحدة، والرسالة جاهزة على الواتساب.</p>
-    <a class="chatcta" id="chatcta" href="https://wa.me/966534189330?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%AE%D8%B7%D8%A9%20%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%20%D9%81%D9%8A%20%D9%84%D9%8A%D9%86%D9%83%D8%AF%D8%A5%D9%86%20%D9%88%D9%83%D8%AA%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%A8%D8%B5%D9%88%D8%AA%D9%8A.%20%D9%88%D8%B4%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89%D8%9F" target="_blank" rel="noopener" aria-label="إرسال طلب خطة لينكدإن على الواتساب">
-      <span class="bub" id="bub"><span class="typed" id="typed"></span><span class="caret2" aria-hidden="true"></span><small>الآن ✓✓</small></span>
-      <span class="send" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z" fill="#062B2C"/></svg></span>
-    </a>
-    <span class="tapnote">الضغط على الرسالة يفتح الواتساب</span>
-  </section>
-</div>
+<section class="why" id="why"><div class="wrap">
+  <div><h2>خبرتك أكبر من أن تبقى في الاجتماعات.</h2>
+    <p>كل يوم تتخذ قرارات، وتواجه تحديات، وتكوّن آراء تستحق المشاركة. لكن عندما لا تجد الوقت لصياغة هذه الأفكار، تظل حبيسة يومك العملي. نساعدك على تحويل ما تعرفه وتعيشه في عملك إلى محتوى مهني يعبّر عنك، ويمنح جمهورك فرصة للتعرف إلى طريقة تفكيرك.</p></div>
+  <div><h3>لمن صُممت خدمة صوتك؟</h3>
+    <ul class="for"><li><b>المدراء والقيادات التنفيذية</b><span>لمشاركة رؤيتهم وخبراتهم.</span></li><li><b>أصحاب المشاريع ورواد الأعمال</b><span>لبناء صوت مهني واضح.</span></li><li><b>المستشارون والخبراء والمتخصصون</b><span>لإيصال معرفتهم وتجاربهم.</span></li></ul></div>
+</div></section>
 
-<script>
-document.documentElement.classList.add('js');
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let touched=false;
-const $=id=>document.getElementById(id);
-const CLICHE=['يسعدني أن أعلن عن انضمامي لفريق متميز في رحلة جديدة نحو التميز.','بكل فخر نحتفل بإنجاز جديد يعكس رؤيتنا الطموحة.','شغوف بتقديم حلول متكاملة تحقق قيمة مضافة لعملائنا الكرام.','نسعى دائماً نحو الريادة في بيئة عمل محفزة.','شكراً لشركاء النجاح على مسيرة حافلة بالإنجازات.','نؤمن بأن النجاح رحلة وليس وجهة.'];
-const WORDS=['يسعدني','انضمامي','أتطلع','المليئة','بالتحديات','دعمني','الجديدة','بمنصب','أعلن','بكل','فخر','شغوف','التميز','الريادة','متميز','متكاملة','مضافة','الكرام','رحلة','الطموحة','شركاء','نسعى','دائماً','إنجاز','حافلة','وجهة','محفزة','النجاح','أفضل','الخدمات','سعينا','إطار','نحو','قيمة'];
-const R=[
- {av:'م',role:'مدير تسويق',
-  plain:'يسعدني أن أعلن عن انضمامي إلى فريق متميز بمنصب مدير التسويق. أتطلع لهذه الرحلة الجديدة المليئة بالتحديات، وشكراً لكل من دعمني.',
-  voice:'قبل ثلاث سنوات رفضوا طلبي في نفس الشركة. اليوم أبدأ فيها مدير تسويق. اللي تغيّر مو الشركة، أنا تغيّرت: اشتغلت على نفسي، وتعلّمت التسويق الرقمي، وبنيت مشاريع تثبت شغلي. واللي انرفض اليوم، الباب ما تسكّر.'},
- {av:'م',role:'صاحب متجر إلكتروني',
-  plain:'بكل فخر نحتفل بمرور عام على انطلاقتنا، بفضل الله ثم بفضل عملائنا الكرام. نسعى دائماً نحو الريادة وتقديم قيمة مضافة.',
-  voice:'أكثر سؤال وصلنا هالسنة: وش الفرق بين المقاسين؟ فصوّرنا القطعة على ثلاث مقاسات وحطيناها في صفحة المنتج. من بعدها صار السؤال نادر.'},
- {av:'ر',role:'مدير مبيعات',
-  plain:'شغوف بتحقيق الأهداف وبناء علاقات طويلة الأمد مع العملاء، وأؤمن بأن النجاح رحلة وليس وجهة.',
-  voice:'خسرت صفقة كبيرة لأني رديت على الإيميل بعد يومين. من بعدها عندي قاعدة وحدة: أي عميل يسأل، يوصله رد خلال ساعة، حتى لو كان الرد «أشيك وأرجع لك».'}
-];
+<section class="vs" id="vs"><div class="wrap">
+  <h2 class="big"><small>الفرق</small>لا نكتب منشورات تشبه الجميع… نكتب منشورات تشبهك.</h2>
+  <div class="seg" id="ws" role="radiogroup" aria-label="المقارنة"><button type="button" role="radio" data-i="0">يشبه الجميع</button><button type="button" role="radio" data-i="1">يشبهك</button></div>
+  <div class="wipe" id="wipe" aria-live="polite">
+    <p class="w0"><u>يسعدني أن أشارككم</u> أهمية التواصل الفعّال في بيئة العمل، فهو <u>مفتاح النجاح والتميز</u> لكل فريق <u>طموح</u> <u>يسعى إلى الريادة</u>.</p>
+    <p class="w1">اكتشفت أن فريقي لا يقرأ رسائلي الطويلة.<br>صرت أكتب سطرًا واحدًا: ما القرار، ومن ينفذه، ومتى.<br>وتوقفت الأسئلة.</p>
+  </div>
+  <p class="lead">الهدف ليس أن تبدو كصانع محتوى، بل أن تظهر كخبير يتحدث من واقع تجربته.</p>
+</div></section>
 
-/* جدار المنشورات */
-const wall=$('wall');
-const card=t=>'<div class="mini"><div class="h"><i></i><b></b></div><p>'+t+'</p></div>';
-let cards='';for(let i=0;i<40;i++)cards+=card(CLICHE[i%CLICHE.length]);wall.innerHTML=cards;
+<section class="next" id="how"><div class="wrap">
+  <h2 class="big"><small>آلية العمل</small>كيف نحوّل أفكارك إلى محتوى؟</h2>
+  <ol><li><b>نسألك</b><span>نرسل أسئلة مخصصة تكشف أفكارك وتجاربك وآراءك المهنية.</span></li><li><b>تشاركنا أفكارك</b><span>برسالة صوتية، أو كتابة، أو جلسة حوارية مباشرة.</span></li><li><b>نصوغ صوتك</b><span>نحوّل إجاباتك إلى منشورات تحافظ على أسلوبك ومعنى كلامك.</span></li><li><b>تراجع وتوافق</b><span>لا يُعتمد أي منشور باسمك قبل موافقتك.</span></li></ol>
+</div></section>
 
-/* الموجة */
-const wv=$('wave');for(let i=0;i<34;i++){const b=document.createElement('i');wv.appendChild(b)}
-const bars=[...wv.children];
+<section class="idn" id="id"><div class="wrap">
+  <div><h2 class="big"><small>ضمن كل باقة</small>هوية مهنية رقمية تميّز حضورك.</h2>
+    <p>نظام بصري مخصص لحضورك الشخصي على لينكدإن، ننفذه عند بداية الاشتراك.</p>
+    <ul class="chk"><li>لوحة ألوان تناسب شخصيتك ومجالك.</li><li>خطوط عربية وإنجليزية للاستخدام الرقمي.</li><li>أسلوب بصري وعناصر رسومية وأيقونات.</li><li>بانر لينكدإن يعبّر عن تخصصك وقيمتك المهنية.</li><li>قوالب للمنشورات المصممة والكاروسيل.</li></ul></div>
+  <div class="mock" id="mock" data-p="0">
+    <div class="pals" id="pals" role="radiogroup" aria-label="جرّب أسلوبًا"></div>
+    <div class="prof"><div class="ban"><b>جملة تعرّف بك<br>وبما تقدمه</b></div><span class="pic" aria-hidden="true"></span><p><b>اسمك هنا</b><small>مسماك الوظيفي ومجالك</small></p></div>
+    <div class="tpl" aria-hidden="true"><div><b>فكرة<br>من خبرتك</b></div><div><b>1</b><i></i><i></i></div><div><b>2</b><i></i><i></i></div></div>
+  </div>
+</div></section>
 
-let cur=0,v=0;
-function render(){
- const r=R[cur],P=r.plain.split(' '),V=r.voice.split(' ');
- const k=Math.round(v*V.length), cut=Math.round(v*P.length);
- const oldPart=P.slice(cut).join(' '), newPart=V.slice(0,k).join(' ');
- $('txt').innerHTML=(newPart?'<span class="new">'+newPart+'</span>'+(oldPart?' ':''):'')+(oldPart?'<span class="old">'+oldPart+'</span>':'');
- // عداد الكلمات المكررة المتبقية
- const left=P.slice(cut).filter(w=>WORDS.some(c=>w.includes(c))).length;
- $('cnt').textContent=left;
- document.documentElement.style.setProperty('--v',v);
- bars.forEach((b,i)=>{b.style.height=(4+Math.abs(Math.sin(i*.55+v*6))*28*v)+'px'});
- $('done').classList.toggle('on',v>=.98);
- $('ex').textContent=v<.5?'المنشور المعتاد':'نفس الخبر بأسلوبك';
- $('hint').style.opacity=(touched&&v>0.05)?0:1;
- const W=vol.clientWidth;$('ring').style.right=(v*(W-52))+'px';
-}
-const vol=$('vol');
-const hh=$('h');function intro(){hh.classList.remove('go');void hh.offsetWidth;hh.classList.add('go')}
-intro();hh.addEventListener('click',intro);hh.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();intro()}});
-const eq=$('eq');for(let i=0;i<13;i++)eq.appendChild(document.createElement('i'));const eqb=[...eq.children];
-(function beat(t){const a=.25+v*.75;eqb.forEach((b,i)=>{b.style.height=(4+Math.abs(Math.sin(t/220+i*.7))*22*a)+'px'});
- document.documentElement.style.setProperty('--amp',(Math.sin(t/180)*.04*(0.3+v)).toFixed(3));if(!reduce)requestAnimationFrame(beat)})(0);
-vol.addEventListener('input',()=>{v=vol.value/100;render()});
-render();
+<section class="plans" id="plans"><div class="wrap">
+  <h2 class="big"><small>الباقات الشهرية</small>اختر حجم حضورك على لينكدإن.</h2>
+  <p class="lead">كل منشور يُسلَّم بالعربية والإنجليزية ويُحسب منشورًا واحدًا. والهوية المهنية والبانر مشمولان في كل الباقات.</p>
+  <div class="seg" id="seg" role="radiogroup" aria-label="مدة الاشتراك"></div>
+  <div class="doors" id="doors" role="radiogroup" aria-label="اختيار الباقة"></div>
+  <div class="floor">
+    <div class="board" id="pb"></div>
+    <div class="info"><div class="s1" id="s1" data-slot=""></div>
+      <h3 id="pn" aria-live="polite"></h3><p class="fit" id="pf"></p><p class="cost" id="pc" aria-live="polite"></p><ul class="chk" id="ph"></ul>
+      <div class="act"><a class="btn" id="pw" data-where="plan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.800 6.800 0 0 1-3.400-3c-.3-.4.200-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3A3 3 0 0 0 6.600 10a5.200 5.200 0 0 0 1.100 2.700 11.800 11.800 0 0 0 4.500 4c1.700.7 2.300.8 3.200.6a2.700 2.700 0 0 0 1.800-1.200 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.8-.7Z"/></svg><span></span></a></div>
+    </div>
+  </div>
+  <p class="lead vat" id="vat"></p>
+</div></section>
 
-/* المايك يحاول يتحرك لين أحد يلمسه */
-['pointerdown','keydown','touchstart'].forEach(ev=>vol.addEventListener(ev,()=>{touched=true;$('knob').classList.add('used')},{passive:true}));
-function tease(){if(touched||reduce)return;const t0=performance.now();
- (function go(t){if(touched)return;const p=Math.min(1,(t-t0)/1400);const s=Math.sin(p*Math.PI);v=.16*s;vol.value=v*100;render();
-  if(p<1)requestAnimationFrame(go);else{v=0;vol.value=0;render();setTimeout(tease,1300)}})(t0)}
-setTimeout(tease,1200);
+<section class="cmp" id="cmp"><div class="wrap">
+  <h2 class="big"><small>قارن بينها</small>ما الفرق بين الباقات؟</h2>
+  <table id="ct"></table>
+</div></section>
 
-/* محادثة الواتساب */
-const msgs=$('msgs'),steps=[...document.querySelectorAll('#steps .st')];
-const VB='<span class="vn"><span class="pl"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#C8A24A"/></svg></span><span class="bars">'+Array.from({length:16},(_,i)=>'<i style="animation-delay:'+(i*.06)+'s"></i>').join('')+'</span><b style="font-size:13px">0:24</b></span>';
-const SCRIPT=[
- {s:0,cls:'in',html:'سؤال الأسبوع ١ من ٣: وش أكثر سؤال يتكرر عليكم من العملاء هالأسبوع؟'},
- {s:1,cls:'out',html:VB},
- {s:2,cls:'in post',html:'<small>المنشور جاهز للاعتماد</small>أكثر سؤال وصلنا هالأسبوع كان واحد… فقررنا نجاوبه مرة وحدة للكل.'},
- {s:3,cls:'out',html:'تمام، معتمد ✓'},
- {s:3,cls:'in',html:'تم. ينزل المنشور بكرة ٩ الصبح.<br><span class="ok">✓ معتمد</span>'}
-];
-let chatRun=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const ol=$('steps');
-function mark(s,finished){const c=$('cap'),cur=steps[Math.min(s,3)];c.innerHTML='<b>الخطوة '+'١٢٣٤'[Math.min(s,3)]+':</b> '+cur.querySelector('p').textContent;steps.forEach((l,i)=>{l.classList.toggle('on',!finished&&i===s);l.classList.toggle('past',finished?true:i<s)});ol.style.setProperty('--p',finished?1:s/3)}
-function addMsg(m){const d=document.createElement('div');d.className='msg '+m.cls;d.innerHTML=m.html;msgs.appendChild(d)}
-async function playChat(from=0){const id=++chatRun;msgs.innerHTML='';$('replay').hidden=true;
- SCRIPT.filter(m=>m.s<from).forEach(addMsg);
- for(const m of SCRIPT.filter(m=>m.s>=from)){if(id!==chatRun)return;mark(m.s,false);
-  const ty=document.createElement('div');ty.className='msg '+(m.cls.includes('out')?'out':'in')+' typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);
-  $('ph-st').textContent='يكتب…';await wait(reduce?0:1100);if(id!==chatRun)return;ty.remove();
-  addMsg(m);$('ph-st').textContent='متصل';await wait(reduce?0:1300)}
- mark(3,true);$('replay').hidden=false}
-$('replay').addEventListener('click',()=>playChat(0));
-steps.forEach((b,i)=>b.addEventListener('click',()=>playChat(i)));
-const MSG='السلام عليكم، أبغى خطة لإدارة حسابي في لينكدإن وكتابة المحتوى بأسلوبي.';
-let typedRun=0;async function typeMsg(){const id=++typedRun;const t=$('typed'),c=$('chatcta');c.classList.remove('ready','sent');t.textContent='';
- if(reduce){t.textContent=MSG;c.classList.add('ready');return}
- for(let i=0;i<MSG.length;i++){if(id!==typedRun)return;t.textContent=MSG.slice(0,i+1);await wait(32)}c.classList.add('ready')}
-$('chatcta').addEventListener('click',()=>$('chatcta').classList.add('sent'));
-if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){typeMsg();io2.unobserve(en.target)}}),{threshold:.5});io2.observe($('end'))}else typeMsg();
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');if(en.target.id==='how')playChat(0);io.unobserve(en.target)}}),{threshold:.25});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}else{document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));playChat(0)}
-</script>
-<script>
-/* تتبّع: كل ضغطة على رابط واتساب تُسجَّل بمكانها في الصفحة */
-document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a||!window.gtag)return;
- const box=a.closest('article,section,.bar,.end');gtag('event','whatsapp_click',{page:location.pathname,where:(a.id||(box&&(box.id||box.className))||'page').toString().slice(0,40),label:a.textContent.trim().slice(0,40)})},true);
-</script>
-<script>
-/* صوتك: تسجيل أول استخدام للسحّاب ووصوله للنهاية */
-(function(){const r=document.getElementById('vol');if(!r)return;let s=0,d=0;r.addEventListener('input',()=>{if(!window.gtag)return;
- if(!s){s=1;gtag('event','voice_slider_start',{page:location.pathname})}if(!d&&r.value>=98){d=1;gtag('event','voice_slider_done',{page:location.pathname})}})})();
-</script>
+<section class="terms" id="faq"><div class="wrap">
+  <h2 class="big"><small>الأسئلة الشائعة</small>قبل أن تبدأ.</h2>
+  <div class="fold">
+    <details><summary><b>هل أحتاج إلى كتابة المنشورات بنفسي؟</b></summary><p>لا. شاركنا أفكارك بالصوت أو الكتابة أو عبر جلسة حوارية، ونحن نتولى صياغتها.</p></details>
+    <details><summary><b>هل يجب أن أظهر أمام الكاميرا؟</b></summary><p>لا. يمكنك إرسال رسالة صوتية أو الإجابة كتابةً، ولا يتطلب الأمر الظهور أمام الكاميرا.</p></details>
+    <details><summary><b>هل ستكون المنشورات بأسلوب الذكاء الاصطناعي؟</b></summary><p>نعتمد على أفكارك وتجاربك الفعلية، ونحررها بأسلوب يعكس شخصيتك. التقنية أداة مساعدة وليست بديلًا عن صوتك وخبرتك.</p></details>
+    <details><summary><b>هل تتولون النشر على حسابي؟</b></summary><p>الأصل أن نسلّمك المنشورات جاهزة للنشر. ويمكن إضافة الجدولة عند الاتفاق، بأداة مرتبطة بحسابك وبصلاحيات تمنحها أنت، دون مشاركة كلمة المرور. اشتراك الأداة، إن لزم، يكون باسمك وعلى نفقتك.</p></details>
+    <details><summary><b>هل تضمنون زيادة المتابعين أو التفاعل؟</b></summary><p>نركز على جودة المحتوى واتساقه وبناء حضور مهني يعكس خبرتك. لا نضمن أرقامًا محددة للوصول أو التفاعل.</p></details>
+    <details><summary><b>هل تُسجَّل الجلسات الحوارية؟</b></summary><p>لا نسجل أي جلسة إلا بعد موافقتك الصريحة، ونوضح لك قبلها الغرض من التسجيل ومن يصل إليه ومدة حفظه وطريقة حذفه. وإذا لم توافق، نكتفي بالملاحظات أثناء الجلسة.</p></details>
+    <details><summary><b>ما الذي لا تشمله الباقات؟</b></summary><p>التصوير، وإنتاج الفيديو، وإدارة الإعلانات، والرد على الرسائل والتعليقات، والتفاعل نيابة عنك، وخدمات العلاقات العامة.</p></details>
+    <details><summary><b>كيف يتم السداد ومتى نبدأ؟</b></summary><p>يُسدد الاشتراك الشهري كاملًا مقدمًا قبل بداية دورتك، ونبدأ العمل بعد توقيع الاتفاق واستلام الدفعة. وعند الاشتراك لثلاثة أشهر متتالية وسداد قيمتها كاملة مقدمًا، تحصل على خصم 15%. وتأخر المعلومات أو الاعتماد يعدّل جدول التسليم.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap"><p class="p">ابدأ بصوتك… ودعنا نتولى الباقي.</p><p class="fs">خبرتك تستحق أن يسمعها الآخرون. لا تحتاج إلى وقت إضافي لتصبح حاضرًا على لينكدإن، تحتاج فقط إلى طريقة تساعدك على مشاركة ما لديك.</p><a class="btn" data-where="footer" data-wa="السلام عليكم، أبغى أبدأ ببناء حضوري على لينكدإن مع خدمة صوتك." target="_blank" rel="noopener">ابدأ الآن</a>
+  <div class="fb"><a class="brand" href="/"><img src="images/logo-sm.webp" width="200" height="176" alt="بنتو: الصفحة الرئيسية"></a><span>عمل حر موثّق بوثيقة العمل الحر<br>رقم الوثيقة: <bdi dir="ltr" class="nb">FL-444310296</bdi></span></div>
+</div></footer>
+
+<div class="bar" id="bar" role="region" aria-label="الباقة المختارة"><p><b id="bn"></b><span id="bp"></span></p><a class="btn" id="bw" data-where="bar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.800 6.800 0 0 1-3.400-3c-.3-.4.200-.4.700-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3A3 3 0 0 0 6.600 10a5.200 5.200 0 0 0 1.100 2.700 11.800 11.800 0 0 0 4.500 4c1.700.7 2.300.8 3.200.6a2.700 2.700 0 0 0 1.800-1.200 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.8-.7Z"/></svg>اطلبها</a></div>
+<script src="js/sawtak.js"></script>
 </body>
 </html>
