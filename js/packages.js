@@ -51,10 +51,10 @@ paint=()=>{const p=D.plans[cur],t=three(p.price),q=S.term!==1;
   [...$('pick').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));
   $('mon').innerHTML=Array.from({length:M},(_,i)=>`<div style="--i:${i}"><span>الشهر ${i+1}</span><b>${num(t.month)}</b></div>`).join('')+`<p><s>${num(t.base)}</s><b>${num(t.total)} ريال</b><span>توفّر ${num(t.save)} ريال</span></p>`;
   $('q3w').href=wa(`السلام عليكم، أبغى أشترك في ${p.name} لمدة ${M} أشهر بخصم ${pct(D.term.off)} (الإجمالي ${num(t.total)} ريال).`);
-  $('ep').hidden=!D.early.off;$('ep').innerHTML=`<b>تفضّل الاشتراك الشهري؟</b> سدّد قبل بداية دورة العمل بخمسة أيام على الأقل ووفر ${pct(D.early.off)}: ${p.name} بـ <b>${num(early(p.price))} ريال</b> بدل <s>${num(p.price)}</s>. الخصم لدورة شهرية واحدة، ولا يجمع مع خصم الثلاثة أشهر.`;
+  $('ep').hidden=!D.early.off;$('ep').innerHTML=`<h3>تفضّل الاشتراك الشهري؟</h3><p class="eo">سدّد مبكرًا ووفر ${pct(D.early.off)}</p><p class="ec"><span>${p.name}</span><b>${num(early(p.price))} ريال</b><s>${num(p.price)}</s></p><ul><li>سدّد قبل بداية اشتراكك بخمسة أيام أو أكثر.</li><li>الخصم لشهر واحد.</li><li>لا يُجمع مع خصم الثلاثة أشهر.</li></ul>`;
   compare(q)};
 // جدول المقارنة: العمود المختار مميّز، والضغط على اسم الباقة يختارها
-const ROWS=[['التصاميم',p=>p.design],['الكاروسيل',p=>`${p.carousel}<small>حتى ${p.slides} شرائح</small>`],['الفيديو',p=>`${p.video}<small>${p.motion?'أو موشن':'قصير'}</small>`],['الستوري',p=>p.story],['المنصات',p=>p.platforms],['تكييف لكل منصة',p=>p.platforms>1?'<span class="yes" role="img" aria-label="موجود">✓</span>':'<span role="img" aria-label="غير موجود">—</span>'],['الخطة',p=>p.planning],['التقرير',p=>p.report]];
+const ROWS=[['التصاميم',p=>p.design],['الكاروسيل',p=>`${p.carousel}<small>حتى ${p.slides} شرائح</small>`],['الفيديو',p=>`${p.video}<small>${p.motion?'أو موشن':'قصير'}</small>`],['الستوري',p=>p.story],['المنصات',p=>p.platforms],['النشر والجدولة',p=>p.post?'<span class="yes" role="img" aria-label="موجود">✓</span>':'<span role="img" aria-label="غير موجود">—</span>'],['تكييف لكل منصة',p=>p.platforms>1?'<span class="yes" role="img" aria-label="موجود">✓</span>':'<span role="img" aria-label="غير موجود">—</span>'],['الخطة',p=>p.planning],['التقرير',p=>p.report]];
 const compare=q=>{const on=k=>k===cur?' class="on"':'';
   $('ct').innerHTML=`<caption class="vh">مقارنة الباقات الثلاث</caption><thead><tr><td></td>${D.plans.map((p,k)=>`<th scope="col"${on(k)}><button type="button" data-i="${k}" aria-pressed="${k===cur}" aria-label="اختيار ${p.name}">${p.pick?`<em>${p.pick}</em>`:''}<b>${p.name.replace('باقة ','')}</b><span>${num(q?three(p.price).month:p.price)}</span></button></th>`).join('')}</tr></thead><tbody>${ROWS.map(r=>`<tr><th scope="row">${r[0]}</th>${D.plans.map((p,k)=>`<td${on(k)}>${r[1](p)}</td>`).join('')}</tr>`).join('')}</tbody>`};
 $('ct').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i,1);$('ct').querySelector(`[data-i="${cur}"]`).focus({preventScroll:true})}};
@@ -69,7 +69,7 @@ $('ct').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i,1
 doors.onclick=e=>{const b=e.target.closest('.door');if(b)show(+b.dataset.i,1)};
 doors.onkeydown=e=>{const d={ArrowLeft:1,ArrowDown:1,ArrowRight:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();show((cur+d+D.plans.length)%D.plans.length,1);doors.children[cur].focus()}};
 // التعديل على باقة جاهزة: تنتقل كمياتها إلى صفحة التصميم
-$('pe').onclick=()=>{const p=D.plans[cur];Object.assign(S,{design:p.design,carousel:p.carousel,slides:p.slides,montage:p.video,motion:0,shoot:0,story:p.story,step:0,done:false,back:false});save();ev('plan_edit',{label:p.id});location.href='build-package.html#build'};
+$('pe').onclick=()=>{const p=D.plans[cur];Object.assign(S,{design:p.design,carousel:p.carousel,slides:p.slides,montage:p.video,motion:0,shoot:0,story:p.story,extra:[...S.extra.filter(x=>x!=='post'),...(p.post?['post']:[])],step:0,done:false,back:false});save();ev('plan_edit',{label:p.id});location.href='build-package.html#build'};
 $('vat').textContent=D.vatNote;start=()=>show(1);
 }
 
@@ -84,7 +84,7 @@ const quote=s=>{
   if(!std)return{type:'ask',custom};
   const need=[[s.design,u.design],[s.carousel*s.slides,u.slide],[s.montage,u.montage],[s.motion,u.motion],[s.story,u.story],[Math.max(0,n-1),u.platform],...extras(s).map(x=>[1,D.extra[x]])].filter(x=>x[0]);
   if(need.every(x=>x[1]!=null)){const net=Math.max(D.minOrder,need.reduce((a,x)=>a+x[0]*x[1],0)),vat=Math.round(net*D.vat);return{type:'sum',price:net+vat,vat,custom}}
-  const p=D.plans.find(p=>s.design<=p.design&&s.carousel<=p.carousel&&(!s.carousel||s.slides<=p.slides)&&s.montage+s.motion<=p.video&&(!s.motion||p.motion)&&s.story<=p.story&&n<=p.platforms);
+  const p=D.plans.find(p=>s.design<=p.design&&s.carousel<=p.carousel&&(!s.carousel||s.slides<=p.slides)&&s.montage+s.motion<=p.video&&(!s.motion||p.motion)&&s.story<=p.story&&n<=p.platforms&&(p.post||!s.extra.includes('post')));
   return p?{type:'plan',plan:p,price:p.price,custom}:{type:'ask',std,custom}};
 
 // رحلة بي بوت
@@ -137,7 +137,7 @@ $('edit').onclick=()=>{S.done=false;go(END)};
 // النتيجة والإرسال
 const rows=()=>[['المنصات',S.plat.join('، ')],['التصاميم',S.design&&say('design',S.design)],['الكاروسيل',S.carousel&&Q[3].a()],['الفيديو',vids()],['الستوري',S.story&&say('story',S.story)],['الإضافات',exn()]].filter(r=>r[1]);
 const title=r=>r.type==='plan'?r.plan.name:r.type==='sum'?'باقة على مقاسك':r.std?'باقة التميز بلس':'باقة خاصة';
-const result=()=>{const r=quote(S);$('rs').textContent=`جمعت لك الخدمات والكميات والمنصات اللي اخترتها، مع تفاصيل الباقة${r.price?' والسعر النهائي':''}.`;
+const result=()=>{const r=quote(S),nt=$('note');if(nt.value!==(S.note||''))nt.value=S.note||'';$('rs').textContent=`جمعت لك الخدمات والكميات والمنصات اللي اخترتها، مع تفاصيل الباقة${r.price?' والسعر النهائي':''}.`;
   const p=$('rp');p.className='pr'+(r.price?'':' q');segs.forEach(g=>g.hidden=!r.price);const t3=r.price&&three(r.price),q3=S.term!==1;p.innerHTML=r.price?`<small>${title(r)}</small>${num(q3?t3.month:r.price)}<small>ريال / شهر${q3?`، الإجمالي ${num(t3.total)} بدل <s>${num(t3.base)}</s>`:''}</small>`:`<small>${title(r)}</small>سعرها يوصلك بعد المراجعة`;
   let t;
   if(r.type==='plan'){const q=r.plan,more=[['design',q.design-S.design],['carousel',q.carousel-S.carousel],['video',q.video-S.montage-S.motion],['story',q.story-S.story]].filter(x=>x[1]>0).map(x=>say(...x));
@@ -146,7 +146,8 @@ const result=()=>{const r=quote(S);$('rs').textContent=`جمعت لك الخدم
   else t=r.std?'اختياراتك أكبر من الباقات الجاهزة، نراجعها ونرسل لك سعر واضح.':'هذي الخدمات تختلف تكلفتها حسب المتطلبات، نراجعها ونرسل لك السعر.';
   if(r.price&&r.custom.length)t+=` وهذي لها عرض سعر منفصل: ${r.custom.join('، ')}.`;
   $('rw').textContent=t;$('rl').innerHTML=rows().map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('');
-  $('send').dataset.label=title(r);$('send').href=wa(['السلام عليكم، صمّمت باقة مع بي بوت وأبغى أطلبها.','',`المشروع: ${S.biz} (${S.kind})`,...rows().map(x=>`${x[0]}: ${x[1]}`),'',`الباقة: ${title(r)}`,r.price?`السعر المعروض: ${deal(r.price)}${r.vat?'':' (لا يشمل الضريبة)'}`:'السعر: يحتاج عرض سعر',...(r.price&&r.custom.length?[`بعرض سعر منفصل: ${r.custom.join('، ')}`]:[])].join('\n'))};
+  $('send').dataset.label=title(r);$('send').href=wa(['السلام عليكم، صمّمت باقة وأبغى أطلبها.','',`المشروع: ${S.biz} (${S.kind})`,...rows().map(x=>`${x[0]}: ${x[1]}`),'',`الباقة: ${title(r)}`,r.price?`السعر المعروض: ${deal(r.price)}${r.vat?'':' (لا يشمل الضريبة)'}`:'السعر: يحتاج عرض سعر',...(r.price&&r.custom.length?[`بعرض سعر منفصل: ${r.custom.join('، ')}`]:[]),...(S.note&&S.note.trim()?['',`استفساري: ${S.note.trim()}`]:[])].join('\n'))};
+$('note').oninput=e=>{S.note=e.target.value;save();result()};
 
 paint=()=>{if(S.done)result()};start=()=>draw();
 }

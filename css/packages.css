@@ -199,7 +199,6 @@ s{opacity:.75}
 @media(max-width:700px){.save{padding:56px 0}.own{padding-top:56px}.q3,.early{border-radius:32px}.seg button{padding:4px 16px}.days{gap:5px}.days b{padding:4px 11px}
   .door b{font-size:16px}.door[aria-checked=true] i{margin-top:22px}}
 .hero h1{text-wrap:balance}.door i{margin-top:30px}
-.ep{font-size:18px}.ep b{font-size:1.7em}
 @media(min-width:861px){.days i{height:84px}.hero h1{font-size:clamp(30px,4vw,52px)}}
 @media(max-width:700px){.door i{margin-top:24px}}
 /* شريط الطلب، المقارنة، الأعمال، الخطوات */
@@ -222,7 +221,6 @@ s{opacity:.75}
 .cmp thead .on button{background:var(--gold);color:var(--night)}.cmp tbody .on{background:var(--sand)}.cmp tbody tr:last-child .on{border-radius:0 0 22px 22px}
 .see{text-align:center;margin-top:22px;color:var(--teal);text-wrap:balance}.see a{display:inline-block;font-weight:800;padding-block:9px;text-underline-offset:5px}
 .save .wrap{grid-template-columns:1fr;max-width:900px}
-.ep{color:var(--teal);text-align:center;font-size:17px;max-width:720px;margin-inline:auto;text-wrap:balance}.ep b{font-size:1em}
 .next{padding:80px 0 0}.next ol{list-style:none;padding:0;counter-reset:n;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
 .next li{counter-increment:n;background:var(--sand);color:var(--teal);border-radius:34px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;line-height:1.5}
 .next li::before{content:counter(n);grid-row:1/3;width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;font-weight:800;font-size:22px}
@@ -262,3 +260,11 @@ s{opacity:.75}
 }
 /* نهاية صفحة التصميم: القوس يطلع من لون القسم نفسه */
 .build{padding-bottom:180px}main:has(.build)+.foot{position:relative;margin-top:-90px}
+/* خصم السداد المبكر: كل معلومة في سطر */
+.ep{background:#fff;color:var(--teal);border-radius:44px;padding:clamp(22px,3.4vw,40px);text-align:center;font-size:18px;line-height:1.5;max-width:none;margin:0}.ep[hidden]{display:none}
+.ep h3{font-size:clamp(21px,2.3vw,28px);font-weight:800;line-height:1.3}.ep .eo{color:var(--goldd);font-weight:800;font-size:19px;margin-top:4px}
+.ep .ec{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 12px;margin:14px 0}.ep .ec span{flex-basis:100%;font-weight:700}.ep .ec b{font-size:34px;font-weight:800;line-height:1.25}.ep .ec s{font-size:19px}
+.ep ul{border-top:1px solid var(--line);max-width:430px;margin:0 auto}.ep li{padding:10px 0;border-bottom:1px solid var(--line)}.ep li:last-child{border:0;padding-bottom:0}
+@media(max-width:700px){.ep{border-radius:32px}.ep li{font-size:17px}}
+/* استفسار العميل مع الطلب */
+.nt{display:block;width:100%;text-align:start;margin:16px 0 4px}.nt b{display:block;font-size:19px;font-weight:800;line-height:1.4}.nt span{display:block;font-size:16px;font-weight:500}.nt textarea{min-height:92px;resize:vertical;line-height:1.6}.nt textarea:focus{border-color:var(--night)}.nt textarea::placeholder{color:#5F666A;opacity:1}
