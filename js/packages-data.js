@@ -6,10 +6,10 @@ window.BINTO = {
   term: { months: 3, off: 0.15 },
   early: { days: 5, off: 0.05 },
   plans: [
-    { id: 'start', name: 'باقة البداية', price: 1200, design: 4, carousel: 1, slides: 5, video: 1, motion: false, story: 6, platforms: 1, post: false, planning: 'مبسطة', report: 'مختصر',
+    { id: 'start', name: 'باقة البداية', price: 1200, design: 4, carousel: 1, slides: 5, video: 1, motion: false, story: 6, platforms: 1, post: false, planning: 'مبسطة', report: '',
       fit: 'للمشاريع التي تحتاج إلى حضور منتظم ومحتوى أساسي واضح.',
       say: 'بداية مرتّبة!',
-      has: ['كتابة المحتوى والكابشن', 'خطة محتوى مبسطة', 'تقرير مختصر', 'نسلّمك المحتوى جاهزًا، والنشر عليك'] },
+      has: ['كتابة المحتوى والكابشن', 'خطة محتوى مبسطة', 'نسلّمك المحتوى جاهزًا، والنشر عليك'] },
     { id: 'grow', name: 'باقة النمو', price: 1900, design: 6, carousel: 2, slides: 6, video: 3, motion: true, story: 10, platforms: 2, post: true, planning: 'شهرية', report: 'أداء', pick: 'نرشّحها',
       fit: 'للمشاريع التي ترغب في تنويع محتواها وتنشيط حضورها على أكثر من منصة.',
       say: 'هنا يبدأ الحماس!',

@@ -54,7 +54,7 @@ paint=()=>{const p=D.plans[cur],t=three(p.price),q=S.term!==1;
   $('ep').hidden=!D.early.off;$('ep').innerHTML=`<h3>تفضّل الاشتراك الشهري؟</h3><p class="eo">سدّد مبكرًا ووفر ${pct(D.early.off)}</p><p class="ec"><span>${p.name}</span><b>${num(early(p.price))} ريال</b><s>${num(p.price)}</s></p><ul><li>سدّد قبل بداية اشتراكك بخمسة أيام أو أكثر.</li><li>الخصم لشهر واحد.</li><li>لا يُجمع مع خصم الثلاثة أشهر.</li></ul>`;
   compare(q)};
 // جدول المقارنة: العمود المختار مميّز، والضغط على اسم الباقة يختارها
-const ROWS=[['التصاميم',p=>p.design],['الكاروسيل',p=>`${p.carousel}<small>حتى ${p.slides} شرائح</small>`],['الفيديو',p=>`${p.video}<small>${p.motion?'أو موشن':'قصير'}</small>`],['الستوري',p=>p.story],['المنصات',p=>p.platforms],['النشر والجدولة',p=>p.post?'<span class="yes" role="img" aria-label="موجود">✓</span>':'<span role="img" aria-label="غير موجود">—</span>'],['تكييف لكل منصة',p=>p.platforms>1?'<span class="yes" role="img" aria-label="موجود">✓</span>':'<span role="img" aria-label="غير موجود">—</span>'],['الخطة',p=>p.planning],['التقرير',p=>p.report]];
+const ROWS=[['التصاميم',p=>p.design],['الكاروسيل',p=>`${p.carousel}<small>حتى ${p.slides} شرائح</small>`],['الفيديو',p=>`${p.video}<small>${p.motion?'أو موشن':'قصير'}</small>`],['الستوري',p=>p.story],['المنصات',p=>p.platforms],['النشر والجدولة',p=>p.post?'<span class="yes" role="img" aria-label="موجود">✓</span>':'<span role="img" aria-label="غير موجود">—</span>'],['تكييف لكل منصة',p=>p.platforms>1?'<span class="yes" role="img" aria-label="موجود">✓</span>':'<span role="img" aria-label="غير موجود">—</span>'],['الخطة',p=>p.planning],['التقرير',p=>p.report||'<span role="img" aria-label="غير موجود">—</span>']];
 const compare=q=>{const on=k=>k===cur?' class="on"':'';
   $('ct').innerHTML=`<caption class="vh">مقارنة الباقات الثلاث</caption><thead><tr><td></td>${D.plans.map((p,k)=>`<th scope="col"${on(k)}><button type="button" data-i="${k}" aria-pressed="${k===cur}" aria-label="اختيار ${p.name}">${p.pick?`<em>${p.pick}</em>`:''}<b>${p.name.replace('باقة ','')}</b><span>${num(q?three(p.price).month:p.price)}</span></button></th>`).join('')}</tr></thead><tbody>${ROWS.map(r=>`<tr><th scope="row">${r[0]}</th>${D.plans.map((p,k)=>`<td${on(k)}>${r[1](p)}</td>`).join('')}</tr>`).join('')}</tbody>`};
 $('ct').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i,1);$('ct').querySelector(`[data-i="${cur}"]`).focus({preventScroll:true})}};
@@ -69,7 +69,7 @@ $('ct').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i,1
 doors.onclick=e=>{const b=e.target.closest('.door');if(b)show(+b.dataset.i,1)};
 doors.onkeydown=e=>{const d={ArrowLeft:1,ArrowDown:1,ArrowRight:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();show((cur+d+D.plans.length)%D.plans.length,1);doors.children[cur].focus()}};
 // التعديل على باقة جاهزة: تنتقل كمياتها إلى صفحة التصميم
-$('pe').onclick=()=>{const p=D.plans[cur];Object.assign(S,{design:p.design,carousel:p.carousel,slides:p.slides,montage:p.video,motion:0,shoot:0,story:p.story,extra:[...S.extra.filter(x=>x!=='post'),...(p.post?['post']:[])],step:0,done:false,back:false});save();ev('plan_edit',{label:p.id});location.href='build-package.html#build'};
+$('pe').onclick=()=>{const p=D.plans[cur];Object.assign(S,{design:p.design,carousel:p.carousel,slides:p.slides,montage:p.video,motion:0,shoot:0,story:p.story,extra:[...S.extra.filter(x=>x!=='post'&&x!=='report'),...(p.post?['post']:[]),...(p.report?['report']:[])],step:0,done:false,back:false});save();ev('plan_edit',{label:p.id});location.href='build-package.html#build'};
 $('vat').textContent=D.vatNote;start=()=>show(1);
 }
 
@@ -84,7 +84,7 @@ const quote=s=>{
   if(!std)return{type:'ask',custom};
   const need=[[s.design,u.design],[s.carousel*s.slides,u.slide],[s.montage,u.montage],[s.motion,u.motion],[s.story,u.story],[Math.max(0,n-1),u.platform],...extras(s).map(x=>[1,D.extra[x]])].filter(x=>x[0]);
   if(need.every(x=>x[1]!=null)){const net=Math.max(D.minOrder,need.reduce((a,x)=>a+x[0]*x[1],0)),vat=Math.round(net*D.vat);return{type:'sum',price:net+vat,vat,custom}}
-  const p=D.plans.find(p=>s.design<=p.design&&s.carousel<=p.carousel&&(!s.carousel||s.slides<=p.slides)&&s.montage+s.motion<=p.video&&(!s.motion||p.motion)&&s.story<=p.story&&n<=p.platforms&&(p.post||!s.extra.includes('post')));
+  const p=D.plans.find(p=>s.design<=p.design&&s.carousel<=p.carousel&&(!s.carousel||s.slides<=p.slides)&&s.montage+s.motion<=p.video&&(!s.motion||p.motion)&&s.story<=p.story&&n<=p.platforms&&(p.post||!s.extra.includes('post'))&&(p.report||!s.extra.includes('report')));
   return p?{type:'plan',plan:p,price:p.price,custom}:{type:'ask',std,custom}};
 
 // رحلة بي بوت
