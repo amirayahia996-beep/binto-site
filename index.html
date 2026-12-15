@@ -203,7 +203,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 .sg{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
 .site{background:#fff;border-radius:32px;padding:14px;text-decoration:none;display:block}
 .site .bar{align-items:center;padding:2px 8px 12px}.bar em{font-style:normal;font-size:14px;color:var(--teal2);margin-inline-start:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.shot{display:block;border-radius:20px;overflow:hidden;background:var(--night)}
+.shot{display:block;border-radius:20px;overflow:hidden;background:var(--night)}.shot.lt{background:#fff;border:2px solid #E6DFD5}
 .shot img{width:100%;height:auto;transition:scale .7s var(--ease)}.site:hover .shot img{scale:1.05}
 .cap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 10px 6px}
 .cap b{display:block;font-size:24px;line-height:1.3;font-weight:800;color:var(--teal)}
@@ -614,7 +614,7 @@ main .big small,main .need .big small,.box h2 small,.fq small{font-size:32px}
     <a class="site rv" href="https://manrela.net/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">manrela.net</em></span><span class="shot"><img src="sites/manrela.jpg" width="1040" height="650" alt="واجهة موقع مانريلا" loading="lazy"></span><span class="cap"><span><b>مانريلا</b>موقع علامة مجوهرات سعودية</span><i aria-hidden="true">↖</i></span></a>
     <a class="site rv" href="https://truegamers-makka.netlify.app/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">truegamers-makka.netlify.app</em></span><span class="shot"><img src="sites/truegamers.jpg" width="1040" height="650" alt="واجهة موقع ترو جيمرز مكة" loading="lazy"></span><span class="cap"><span><b>ترو جيمرز مكة</b>موقع مركز ألعاب، ينتهي بالحجز</span><i aria-hidden="true">↖</i></span></a>
     <a class="site rv" href="https://ramq.sa/landing/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">ramq.sa/landing</em></span><span class="shot"><img src="sites/ramq.jpg" width="1040" height="650" alt="واجهة موقع رمّاق" loading="lazy"></span><span class="cap"><span><b>رمّاق</b>صفحة هبوط لشركة تسويق</span><i aria-hidden="true">↖</i></span></a>
-    <a class="site rv" href="https://bintodesign.net/v" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">bintodesign.net/v</em></span><span class="shot"><img src="sites/sawtak.jpg" width="1040" height="650" alt="واجهة موقع صوتك" loading="lazy"></span><span class="cap"><span><b>صوتك</b>صفحة تفاعلية صمّمناها لخدمة لينكدإن</span><i aria-hidden="true">↖</i></span></a>
+    <a class="site rv" href="https://bintodesign.net/v" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">bintodesign.net/v</em></span><span class="shot lt"><img src="sites/sawtak-2.jpg" width="1040" height="650" alt="واجهة موقع صوتك" loading="lazy"></span><span class="cap"><span><b>صوتك</b>صفحة تفاعلية صمّمناها لخدمة لينكدإن</span><i aria-hidden="true">↖</i></span></a>
   </div>
 </div></section>
 
@@ -672,7 +672,7 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();[...ring
 const mv=d=>{at+=d;lay()};$('nx').onclick=()=>mv(1);$('pv').onclick=()=>mv(-1);addEventListener('resize',lay);
 let px=null;ring.onpointerdown=e=>px=e.clientX;addEventListener('pointerup',e=>{if(px===null)return;const d=e.clientX-px;px=null;if(Math.abs(d)>40)mv(d>0?1:-1)});addEventListener('pointercancel',()=>px=null);
 // الفيديوهات: الملف، العميل، العنوان، مكان زر التشغيل (اختياري). ما يتحمّل الفيديو إلا بعد الضغط، ويشتغل واحد بس
-const V=[['tasbeeka-1','شواية تسبيكة','موشن لكومبو الصاج','68%'],['celine-1','Céline Beauty Clinics','الدكتور يتكلم عن الفيلر'],['khotwa-1','خطوة خير','كم تمشي في عمرتك؟','68%'],['mehwar-1','محور الأبطال','أول خطوة للبطل المائي'],['mehwar-2','محور الأبطال','أجواء المسبح'],['tg-1','ترو جيمرز','رحلة مدرسية لمركز الألعاب'],['riza-1','ريزا','مين قتل النبتة؟ · اليوم العالمي للتربة'],['riza-2','ريزا','٤ أشياء لحديقتك هالشتاء']];
+const V=[['tasbeeka-2','شواية تسبيكة','إعلان موشن لكومبو الصاج','68%'],['celine-1','Céline Beauty Clinics','الدكتور يتكلم عن الفيلر'],['khotwa-1','خطوة خير','كم تمشي في عمرتك؟','68%'],['mehwar-1','محور الأبطال','أول خطوة للبطل المائي'],['mehwar-2','محور الأبطال','أجواء المسبح'],['tg-1','ترو جيمرز','رحلة مدرسية لمركز الألعاب'],['riza-1','ريزا','مين قتل النبتة؟ · اليوم العالمي للتربة'],['riza-2','ريزا','٤ أشياء لحديقتك هالشتاء']];
 $('vr').innerHTML=V.map(v=>`<figure class="vd"><button type="button" aria-label="تشغيل فيديو ${v[1]}: ${v[2]}"><img src="videos/${v[0]}.jpg" width="540" height="960" alt="" loading="lazy"><i aria-hidden="true"${v[3]?` style="top:${v[3]}"`:''}></i></button><figcaption><b>${v[1]}</b>${v[2]}</figcaption></figure>`).join('');
 // الفيديوهات بنفس نظام البوستات: الأول في النص، والباقي يمين ويسار، بالأسهم والسحب
 {const vr=$('vr'),F=[...vr.children];let at=0;
