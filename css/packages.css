@@ -268,3 +268,6 @@ s{opacity:.75}
 @media(max-width:700px){.ep{border-radius:32px}.ep li{font-size:17px}}
 /* استفسار العميل مع الطلب */
 .nt{display:block;width:100%;text-align:start;margin:16px 0 4px}.nt b{display:block;font-size:19px;font-weight:800;line-height:1.4}.nt span{display:block;font-size:16px;font-weight:500}.nt textarea{min-height:92px;resize:vertical;line-height:1.6}.nt textarea:focus{border-color:var(--night)}.nt textarea::placeholder{color:#5F666A;opacity:1}
+/* Terms + Privacy links in the footer */
+.law{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:center}.law a{text-decoration:none;font-weight:500;padding:10px 0}.law a:hover{color:var(--gold)}
+@media(max-width:700px){.fb{flex-wrap:wrap}.law{order:3;width:100%}}
