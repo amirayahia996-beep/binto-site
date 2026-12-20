@@ -271,3 +271,4 @@ s{opacity:.75}
 /* Terms + Privacy links in the footer */
 .law{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:center}.law a{text-decoration:none;font-weight:500;padding:10px 0}.law a:hover{color:var(--gold)}
 @media(max-width:700px){.fb{flex-wrap:wrap}.law{order:3;width:100%}}
+.nav .lang{display:grid;place-items:center;background:none;min-height:44px;padding:0 12px;margin-inline-end:6px;font-weight:700;font-size:16px;line-height:1;text-decoration:none;color:var(--sand);white-space:nowrap}.nav .lang:hover{color:var(--gold)}

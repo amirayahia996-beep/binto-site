@@ -1,0 +1,13 @@
+/* English (LTR) pages: packages and build-package. Loaded after packages.css. */
+.nav{padding:6px 6px 6px 16px}
+.bar{padding:7px 7px 7px 24px}
+/* builder: mirror the chat bubbles, progress fill and counters */
+.prog i{transform-origin:0 50%}
+.me{border-radius:22px 22px 6px 22px}
+.bub{border-radius:26px 26px 26px 6px}
+.cnt{flex-direction:row-reverse}
+.lang{font-family:Tajawal,system-ui,sans-serif;font-weight:700;font-size:15px;text-decoration:none;color:var(--sand);padding:10px 12px;margin-inline:4px 6px;white-space:nowrap;border-radius:99px}
+.lang:hover{color:var(--gold)}
+.big,.hero h1{letter-spacing:-.01em}
+@media(max-width:860px){.s1{left:auto;right:26px}}
+@media(max-width:700px){.lang{padding:8px 8px;margin-inline:2px 4px}.bar{padding-inline-start:20px}}

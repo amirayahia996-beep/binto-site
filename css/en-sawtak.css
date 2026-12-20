@@ -1,0 +1,22 @@
+/* English Sawtak page (/en/sawtak): left-to-right fixes on top of packages.css and sawtak.css */
+
+/* Floating bar: mirror the padding, and add the language link */
+.nav{padding:6px 6px 6px 16px}
+.nav .lang{display:grid;place-items:center;min-height:44px;padding:0 12px;margin-inline-end:6px;background:none;border-radius:999px;font-weight:700;font-size:16px;line-height:1;text-decoration:none;color:var(--sand);white-space:nowrap}
+.nav .lang:hover{color:var(--gold)}
+
+/* Talk → post arrow: points right on wide screens, down on phones */
+@media(max-width:860px){.arrow{rotate:90deg}}
+
+/* Banner circles sit away from the text, which now starts on the left */
+.ban{background:radial-gradient(circle at 88% 110%,var(--b) 92px,transparent 93px),radial-gradient(circle at 70% -10%,var(--c) 44px,transparent 45px),var(--a)}
+.pals button{padding:3px 18px 3px 16px}
+
+/* Plan details: the robot slot moves to the right on phones */
+@media(max-width:860px){.s1{left:auto;right:26px}}
+
+/* Latin text reads better a little tighter */
+.en .big,.en h1,.en .door b{letter-spacing:-.01em}
+
+/* Phones: the longer English style names need a little less padding so every swatch shows */
+@media(max-width:700px){.en .pals{gap:4px}.en .pals button{padding:3px 8px;gap:4px;font-size:14px}}
