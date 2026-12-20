@@ -1,7 +1,7 @@
 /* English text for the packages pages. Loads after /js/packages-data.js:
    prices, quantities and discounts stay in that file; only the words change here. */
 (()=>{const D=window.BINTO;if(!D)return;
-D.vatNote='Prices exclude VAT.';
+D.vatNote='Prices are final. No VAT is added.';
 const T={
   start:{name:'Starter Plan',planning:'Simple',report:'',
     fit:'For businesses that need a steady presence and clear core content.',

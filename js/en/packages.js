@@ -148,7 +148,7 @@ const result=()=>{const r=quote(S),nt=$('note');if(nt.value!==(S.note||''))nt.va
   else t=r.std?'Your choices go beyond our ready plans. We’ll review them and send you a clear price.':'The cost of these services depends on your needs. We’ll review them and send you the price.';
   if(r.price&&r.custom.length)t+=` Quoted separately: ${r.custom.join(', ')}.`;
   $('rw').textContent=t;$('rl').innerHTML=rows().map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('');
-  $('send').dataset.label=title(r);$('send').href=wa(['Hello, I built a plan and would like to order it.','',`Business: ${S.biz} (${S.kind})`,...rows().map(x=>`${x[0]}: ${x[1]}`),'',`Plan: ${title(r)}`,r.price?`Price shown: ${deal(r.price)}${r.vat?'':' (excluding VAT)'}`:'Price: needs a quote',...(r.price&&r.custom.length?[`Quoted separately: ${r.custom.join(', ')}`]:[]),...(S.note&&S.note.trim()?['',`My question: ${S.note.trim()}`]:[])].join('\n'))};
+  $('send').dataset.label=title(r);$('send').href=wa(['Hello, I built a plan and would like to order it.','',`Business: ${S.biz} (${S.kind})`,...rows().map(x=>`${x[0]}: ${x[1]}`),'',`Plan: ${title(r)}`,r.price?`Price shown: ${deal(r.price)}${r.vat?'':' (final price)'}`:'Price: needs a quote',...(r.price&&r.custom.length?[`Quoted separately: ${r.custom.join(', ')}`]:[]),...(S.note&&S.note.trim()?['',`My question: ${S.note.trim()}`]:[])].join('\n'))};
 $('note').oninput=e=>{S.note=e.target.value;save();result()};
 
 paint=()=>{if(S.done)result()};start=()=>draw();

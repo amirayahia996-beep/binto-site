@@ -146,7 +146,7 @@ const result=()=>{const r=quote(S),nt=$('note');if(nt.value!==(S.note||''))nt.va
   else t=r.std?'اختياراتك أكبر من الباقات الجاهزة، نراجعها ونرسل لك سعر واضح.':'هذي الخدمات تختلف تكلفتها حسب المتطلبات، نراجعها ونرسل لك السعر.';
   if(r.price&&r.custom.length)t+=` وهذي لها عرض سعر منفصل: ${r.custom.join('، ')}.`;
   $('rw').textContent=t;$('rl').innerHTML=rows().map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('');
-  $('send').dataset.label=title(r);$('send').href=wa(['السلام عليكم، صمّمت باقة وأبغى أطلبها.','',`المشروع: ${S.biz} (${S.kind})`,...rows().map(x=>`${x[0]}: ${x[1]}`),'',`الباقة: ${title(r)}`,r.price?`السعر المعروض: ${deal(r.price)}${r.vat?'':' (لا يشمل الضريبة)'}`:'السعر: يحتاج عرض سعر',...(r.price&&r.custom.length?[`بعرض سعر منفصل: ${r.custom.join('، ')}`]:[]),...(S.note&&S.note.trim()?['',`استفساري: ${S.note.trim()}`]:[])].join('\n'))};
+  $('send').dataset.label=title(r);$('send').href=wa(['السلام عليكم، صمّمت باقة وأبغى أطلبها.','',`المشروع: ${S.biz} (${S.kind})`,...rows().map(x=>`${x[0]}: ${x[1]}`),'',`الباقة: ${title(r)}`,r.price?`السعر المعروض: ${deal(r.price)}${r.vat?'':' (سعر نهائي)'}`:'السعر: يحتاج عرض سعر',...(r.price&&r.custom.length?[`بعرض سعر منفصل: ${r.custom.join('، ')}`]:[]),...(S.note&&S.note.trim()?['',`استفساري: ${S.note.trim()}`]:[])].join('\n'))};
 $('note').oninput=e=>{S.note=e.target.value;save();result()};
 
 paint=()=>{if(S.done)result()};start=()=>draw();

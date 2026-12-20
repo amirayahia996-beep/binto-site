@@ -73,7 +73,7 @@ const paint=()=>{const p=PLANS[cur],t=three(p.price),q=term!==1;pickOne(seg,q?1:
  $('pc').innerHTML=q?`<b>SAR ${num(t.total)}</b> for three months instead of <s>${num(t.base)}</s>. You save ${num(t.save)}.`:`<b>SAR ${num(p.price)} per month</b>`;
  $('bp').textContent=q?`SAR ${num(t.total)} / ${M} months`:`SAR ${num(p.price)} / month`;
  $('pw').href=$('bw').href=wa(`Hello, I’d like the ${p.name} plan of the Sawtak service (${q?`${M} months with ${OFF*100}% off, total SAR ${num(t.total)}`:`SAR ${num(p.price)} per month`}).`);
- $('vat').textContent=(q?'15% off when you pay for three consecutive months in full upfront. ':'')+'Prices exclude VAT.';
+ $('vat').textContent=(q?'15% off when you pay for three consecutive months in full upfront. ':'')+'Prices are final. No VAT is added.';
  const on=k=>k===cur?' class="on"':'';
  $('ct').innerHTML=`<caption class="vh">Sawtak plans compared</caption><thead><tr><td></td>${PLANS.map((p,k)=>`<th scope="col"${on(k)}><button type="button" data-i="${k}" aria-pressed="${k===cur}" aria-label="Choose the ${p.name} plan"><b>${p.name}</b><span>${num(q?three(p.price).month:p.price)}</span></button></th>`).join('')}</tr></thead><tbody>${ROWS.map(r=>`<tr><th scope="row">${r[0]}</th>${PLANS.map((p,k)=>`<td${on(k)}>${cell(r[1](p),r[0])}</td>`).join('')}</tr>`).join('')}</tbody>`};
 const show=(i,user)=>{cur=i;const p=PLANS[i];pickOne(doors,i);board(p);$('pn').textContent=p.name+' plan';$('bn').textContent=p.name+' plan';$('pf').textContent=p.fit;

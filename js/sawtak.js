@@ -73,7 +73,7 @@ const paint=()=>{const p=PLANS[cur],t=three(p.price),q=term!==1;pickOne(seg,q?1:
  $('pc').innerHTML=q?`<b>${num(t.total)} ريال</b> لثلاثة أشهر بدل <s>${num(t.base)}</s>، توفّر ${num(t.save)}`:`<b>${num(p.price)} ريال شهريًا</b>`;
  $('bp').textContent=q?`${num(t.total)} ريال / ${M} أشهر`:`${num(p.price)} ريال / شهر`;
  $('pw').href=$('bw').href=wa(`السلام عليكم، أبغى باقة ${p.name} من خدمة صوتك (${q?`لمدة ${M} أشهر بخصم ${OFF*100}%، الإجمالي ${num(t.total)} ريال`:`${num(p.price)} ريال شهرياً`}).`);
- $('vat').textContent=(q?'خصم 15% عند سداد ثلاثة أشهر متتالية كاملة مقدمًا. ':'')+'السعر لا يشمل ضريبة القيمة المضافة.';
+ $('vat').textContent=(q?'خصم 15% عند سداد ثلاثة أشهر متتالية كاملة مقدمًا. ':'')+'الأسعار نهائية، ولا تُضاف عليها ضريبة.';
  const on=k=>k===cur?' class="on"':'';
  $('ct').innerHTML=`<caption class="vh">مقارنة باقات صوتك</caption><thead><tr><td></td>${PLANS.map((p,k)=>`<th scope="col"${on(k)}><button type="button" data-i="${k}" aria-pressed="${k===cur}" aria-label="اختيار باقة ${p.name}"><b>${p.name}</b><span>${num(q?three(p.price).month:p.price)}</span></button></th>`).join('')}</tr></thead><tbody>${ROWS.map(r=>`<tr><th scope="row">${r[0]}</th>${PLANS.map((p,k)=>`<td${on(k)}>${cell(r[1](p),r[0])}</td>`).join('')}</tr>`).join('')}</tbody>`};
 const show=(i,user)=>{cur=i;const p=PLANS[i];pickOne(doors,i);board(p);$('pn').textContent='باقة '+p.name;$('bn').textContent='باقة '+p.name;$('pf').textContent=p.fit;
