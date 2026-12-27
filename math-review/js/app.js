@@ -388,10 +388,23 @@
         <p class="fine">تغيير العدد لا يمسح أي إجابة.</p>
         <label class="chk"><input type="checkbox" id="snd" ${c.sound ? 'checked' : ''}> نغمة قصيرة عند الإجابة</label></section>
       <section><h2>ملاحظات على الملف الأصلي</h2><ul class="notes">${notes.map(q => `<li><b>${q.exam.short}، صفحة ${ar(q.page)}، ${q.section}، فقرة ${ar(q.num)}:</b> ${html(q.note)}</li>`).join('')}</ul></section>
-      <section><h2>الحفظ</h2><p>التقدم محفوظ في هذا المتصفح على هذا الجهاز فقط. لا ينتقل إلى جهاز آخر، ويُمسح إذا مُسحت بيانات المتصفح.</p><button class="btn danger" id="reset">امسح كل التقدم</button></section></main>`, 'page');
+      <section><h2>الحفظ</h2><p>التقدم محفوظ في هذا المتصفح على هذا الجهاز فقط. لا ينتقل إلى جهاز آخر، ويُمسح إذا مُسحت بيانات المتصفح.</p><p>على iPad: افتح الموقع في Safari، ثم «مشاركة»، ثم «إضافة إلى الشاشة الرئيسية»، وافتحه من الأيقونة دائمًا.</p>
+        <label for="code">نسخة احتياطية: رمز التقدم</label><textarea id="code" dir="ltr" rows="3" readonly>${S.exportCode()}</textarea>
+        <div class="tags"><button class="btn plain" id="copy">انسخ الرمز</button></div>
+        <label for="incode">استرجاع التقدم من رمز محفوظ</label><textarea id="incode" dir="ltr" rows="3" autocomplete="off" spellcheck="false"></textarea>
+        <button class="btn plain" id="restore">استرجع التقدم</button><p id="cmsg" class="fine" role="status"></p>
+        <button class="btn danger" id="reset">امسح كل التقدم</button></section></main>`, 'page');
     on('#back', home); on('#try', () => read([{ text: `مرحبًا. خمسة وثلاثين تقسيم سبعة، كم يساوي؟` }]));
     const sel = (id, f) => { const e = $(id); e && e.addEventListener('change', () => { f(e); S.save(); applyVoice(); }); };
     sel('#voice', e => c.voice = e.value); sel('#rate', e => c.rate = +e.value); sel('#size', e => c.size = +e.value); sel('#snd', e => c.sound = e.checked); sel('#rd', e => { c.speak = e.checked; S.save(); applyVoice(); parents(); $('#rd').focus(); });
+    on('#copy', () => {
+      const t = $('#code'), done = () => { $('#cmsg').textContent = 'نُسخ الرمز. احفظه في الملاحظات.'; }, old = () => { t.focus(); t.select(); try { document.execCommand('copy') ? done() : 0; } catch (e) { $('#cmsg').textContent = 'انسخ الرمز المحدد يدويًا.'; } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(done, old); else old();
+    });
+    on('#restore', () => {
+      const v = $('#incode').value.trim(); if (!v) { $('#cmsg').textContent = 'الصق الرمز أولًا.'; return; }
+      dialog('استرجاع التقدم؟', '<p>سيحل التقدم المحفوظ في الرمز محل التقدم الحالي.</p>', [{ t: 'نعم، استرجع', main: 1, fn: () => { const n = S.importCode(v); if (n < 0) $('#cmsg').textContent = 'الرمز غير صحيح أو ناقص. لم يتغير شيء.'; else home(); } }, { t: 'لا' }]);
+    });
     on('#reset', () => dialog('مسح كل التقدم؟', '<p>ستُحذف كل الإجابات والأخطاء المسجلة. لا يمكن التراجع.</p>', [{ t: 'نعم، امسح', main: 1, fn: () => { S.reset(); home(); } }, { t: 'لا' }]));
   }
   function applyVoice() { document.documentElement.classList.toggle('noread', !S.data.settings.speak); Speech.config({ voice: S.data.settings.voice, rate: S.data.settings.rate }); }
