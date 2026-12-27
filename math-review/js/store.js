@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const KEY = 'math-review.v1';
-  const fresh = () => ({ v: 1, answers: {}, review: {}, extra: {}, settings: { size: 20, rate: 0.85, voice: '', sound: true, read: false } });
+  const fresh = () => ({ v: 1, answers: {}, review: {}, extra: {}, settings: { size: 20, rate: 0.85, voice: '', sound: true, speak: true } });
   let ok = true, data = fresh();
   try {
     const raw = root.localStorage.getItem(KEY);

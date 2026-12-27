@@ -379,8 +379,8 @@
     const c = S.data.settings, vs = Speech.voices(), st = Speech.status(), v = Speech.current(), notes = D.questions.filter(q => q.note);
     const line = { ready: `الصوت العربي متوفر: ${v ? esc(v.name) : ''}`, none: 'لا يوجد صوت عربي على هذا الجهاز، فزر القراءة لن يعمل.', unsupported: 'هذا المتصفح لا يدعم القراءة الصوتية.', unknown: 'لم يعلن المتصفح أصواته بعد. اضغط «جرّب الصوت» للتأكد.' }[st];
     show(`${back('لولي الأمر')}<main class="wrap parents">
-      <section><h2>القراءة الصوتية</h2><label class="chk"><input type="checkbox" id="rd" ${c.read ? 'checked' : ''}> إظهار أزرار القراءة</label>
-        <p class="fine">القراءة بصوت الجهاز نفسه، ونطقه للعربية قد لا يكون صحيحًا. اسمع الصوت بنفسك قبل أن يستخدمه الطفل.</p>${c.read ? `<p class="vstat ${st}">${line}</p>${st === 'ready' ? '' : `<p>${voiceHelp()}</p>`}
+      <section><h2>القراءة الصوتية</h2><label class="chk"><input type="checkbox" id="rd" ${c.speak ? 'checked' : ''}> إظهار أزرار القراءة</label>
+        <p class="fine">القراءة بصوت الجهاز نفسه، ونطقه للعربية قد لا يكون صحيحًا. اسمع الصوت بنفسك قبل أن يستخدمه الطفل.</p>${c.speak ? `<p class="vstat ${st}">${line}</p>${st === 'ready' ? '' : `<p>${voiceHelp()}</p>`}
         ${vs.length > 1 ? `<label for="voice">الصوت</label><select id="voice">${vs.map(x => `<option value="${esc(x.voiceURI)}" ${x === v ? 'selected' : ''}>${esc(x.name)} (${esc(x.lang)})</option>`).join('')}</select>` : ''}
         <label for="rate">سرعة القراءة</label><select id="rate">${[[.7, 'بطيئة'], [.85, 'هادئة'], [1, 'عادية']].map(([x, n]) => `<option value="${x}" ${x === c.rate ? 'selected' : ''}>${n}</option>`).join('')}</select>
         <button class="btn main" id="try">${ic('speaker')} جرّب الصوت</button>` : ''}</section>
@@ -391,10 +391,10 @@
       <section><h2>الحفظ</h2><p>التقدم محفوظ في هذا المتصفح على هذا الجهاز فقط. لا ينتقل إلى جهاز آخر، ويُمسح إذا مُسحت بيانات المتصفح.</p><button class="btn danger" id="reset">امسح كل التقدم</button></section></main>`, 'page');
     on('#back', home); on('#try', () => read([{ text: `مرحبًا. خمسة وثلاثين تقسيم سبعة، كم يساوي؟` }]));
     const sel = (id, f) => { const e = $(id); e && e.addEventListener('change', () => { f(e); S.save(); applyVoice(); }); };
-    sel('#voice', e => c.voice = e.value); sel('#rate', e => c.rate = +e.value); sel('#size', e => c.size = +e.value); sel('#snd', e => c.sound = e.checked); sel('#rd', e => { c.read = e.checked; S.save(); applyVoice(); parents(); $('#rd').focus(); });
+    sel('#voice', e => c.voice = e.value); sel('#rate', e => c.rate = +e.value); sel('#size', e => c.size = +e.value); sel('#snd', e => c.sound = e.checked); sel('#rd', e => { c.speak = e.checked; S.save(); applyVoice(); parents(); $('#rd').focus(); });
     on('#reset', () => dialog('مسح كل التقدم؟', '<p>ستُحذف كل الإجابات والأخطاء المسجلة. لا يمكن التراجع.</p>', [{ t: 'نعم، امسح', main: 1, fn: () => { S.reset(); home(); } }, { t: 'لا' }]));
   }
-  function applyVoice() { document.documentElement.classList.toggle('noread', !S.data.settings.read); Speech.config({ voice: S.data.settings.voice, rate: S.data.settings.rate }); }
+  function applyVoice() { document.documentElement.classList.toggle('noread', !S.data.settings.speak); Speech.config({ voice: S.data.settings.voice, rate: S.data.settings.rate }); }
   applyVoice();
   let vs0 = Speech.status(); Speech.onChange(() => { const s = Speech.status(); if (s !== vs0) { vs0 = s; if ($('.vstat')) parents(); } });
   home();
