@@ -1,7 +1,7 @@
 /* الواجهة: الشاشات والتصحيح والتلميحات والتقارير. لا توجد أسئلة هنا؛ الأسئلة في مجلد data/ */
 (function () {
   'use strict';
-  const { ar, html, speech, esc } = Fmt, D = MathData, S = Store, NAME = 'محمد';
+  const { ar, html, speech, esc } = Fmt, D = MathData, S = Store;
   const app = document.getElementById('app'), $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -11,9 +11,9 @@
   const batchName = i => ORD[i] ? `الدفعة ${ORD[i]}` : `الدفعة ${ar(i + 1)}`;
   const plural = (n, one, two, few, many) => n === 0 ? `0 ${many}` : n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`;
   const nQ = n => ar(plural(n, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالًا'));
-  const PRAISE = [`أحسنت يا ${NAME}!`, 'إجابة صحيحة، ممتاز!', `رائع يا ${NAME}!`, 'صحيح! عمل جميل.', 'ممتاز، فكّرت جيدًا!'];
-  const PRAISE2 = ['أحسنت! حاولت مرة ثانية ونجحت.', 'صحيح! المحاولة تصنع الفرق.', `بطل يا ${NAME}! لم تستسلم.`];
-  const RETRY = ['أنت قريب، حاول مرة ثانية.', 'فكّر بهدوء، عندك فرصة ثانية.', 'محاولة جيدة. اقرأ التلميح وحاول مرة ثانية.'];
+  const PRAISE = ['أحسنت!', 'إجابة صحيحة، ممتاز!', 'رائع!', 'صحيح! عمل جميل.', 'ممتاز، فكّرت جيدًا!'];
+  const PRAISE2 = ['أحسنت! حاولت مرة ثانية ونجحت.', 'صحيح! المحاولة تصنع الفرق.', 'رائع! الإصرار يوصل إلى الحل.'];
+  const RETRY = ['اقتربت من الحل، حاول مرة ثانية.', 'فكّر بهدوء، عندك فرصة ثانية.', 'محاولة جيدة. اقرأ التلميح وحاول مرة ثانية.'];
   const LEARN = ['لا بأس، نتعلّمها معًا. هذا هو الحل:', 'هذا السؤال يحتاج تدريبًا. انظر كيف نحلّه:'];
 
   D.exams.forEach(e => { e.title = ar(e.title); e.short = ar(e.short); });
@@ -86,9 +86,9 @@
     show(`
       <header class="hero">
         ${heroArt(done / all)}
-        <div class="herotext"><h1>رحلة ${NAME} في الرياضيات</h1>
+        <div class="herotext"><h1>رحلة الرياضيات للصف الثالث</h1>
         <p>${done ? `حللت ${ar(done)} من ${ar(all)} سؤالًا` : `${ar(all)} سؤالًا في ${ar(B.length)} دفعة. خطوة خطوة.`}</p>
-        ${next >= 0 ? `<button class="btn main big" id="go">${started ? 'أكمل' : done ? 'ابدأ' : 'هيا نبدأ'} ${batchName(next)}</button>` : `<p class="fin">أنهيت كل الأسئلة. مبارك يا ${NAME}!</p>`}</div>
+        ${next >= 0 ? `<button class="btn main big" id="go">${started ? 'أكمل' : done ? 'ابدأ' : 'هيا نبدأ'} ${batchName(next)}</button>` : `<p class="fin">أنهيت كل الأسئلة. مبارك!</p>`}</div>
       </header>
       <main class="wrap">
         <nav class="menu" aria-label="الأقسام">
@@ -320,7 +320,7 @@
     const practise = st.weak.filter(k => st.wrong.concat(st.second).some(q => q.skill === k));
     show(`${back('نتيجة ' + s.title)}
       <main class="wrap report">
-        <p class="cheer">${st.pc >= 90 ? `ممتاز يا ${NAME}! نتيجة رائعة.` : st.pc >= 70 ? `أحسنت يا ${NAME}! تقدّم جميل.` : `أكملت المهمة يا ${NAME}. كل سؤال تراجعه يجعلك أقوى.`}</p>
+        <p class="cheer">${st.pc >= 90 ? 'ممتاز! نتيجة رائعة.' : st.pc >= 70 ? 'أحسنت! تقدّم جميل.' : `أكملت المهمة. كل سؤال تراجعه يجعلك أقوى.`}</p>
         ${extra ? '<p class="src extra center">أسئلة تدريب إضافية من التطبيق، لا تُحسب في تقدّم أسئلة الملف</p>' : ''}
         ${numbers(st)}
         <div class="acts">
@@ -379,21 +379,22 @@
     const c = S.data.settings, vs = Speech.voices(), st = Speech.status(), v = Speech.current(), notes = D.questions.filter(q => q.note);
     const line = { ready: `الصوت العربي متوفر: ${v ? esc(v.name) : ''}`, none: 'لا يوجد صوت عربي على هذا الجهاز، فزر القراءة لن يعمل.', unsupported: 'هذا المتصفح لا يدعم القراءة الصوتية.', unknown: 'لم يعلن المتصفح أصواته بعد. اضغط «جرّب الصوت» للتأكد.' }[st];
     show(`${back('لولي الأمر')}<main class="wrap parents">
-      <section><h2>القراءة الصوتية</h2><p class="vstat ${st}">${line}</p>${st === 'ready' ? '' : `<p>${voiceHelp()}</p>`}
+      <section><h2>القراءة الصوتية</h2><label class="chk"><input type="checkbox" id="rd" ${c.read ? 'checked' : ''}> إظهار أزرار القراءة</label>
+        <p class="fine">القراءة بصوت الجهاز نفسه، ونطقه للعربية قد لا يكون صحيحًا. اسمع الصوت بنفسك قبل أن يستخدمه الطفل.</p>${c.read ? `<p class="vstat ${st}">${line}</p>${st === 'ready' ? '' : `<p>${voiceHelp()}</p>`}
         ${vs.length > 1 ? `<label for="voice">الصوت</label><select id="voice">${vs.map(x => `<option value="${esc(x.voiceURI)}" ${x === v ? 'selected' : ''}>${esc(x.name)} (${esc(x.lang)})</option>`).join('')}</select>` : ''}
         <label for="rate">سرعة القراءة</label><select id="rate">${[[.7, 'بطيئة'], [.85, 'هادئة'], [1, 'عادية']].map(([x, n]) => `<option value="${x}" ${x === c.rate ? 'selected' : ''}>${n}</option>`).join('')}</select>
-        <button class="btn main" id="try">${ic('speaker')} جرّب الصوت</button></section>
+        <button class="btn main" id="try">${ic('speaker')} جرّب الصوت</button>` : ''}</section>
       <section><h2>الدفعات والأصوات</h2><label for="size">عدد الأسئلة في الدفعة</label><select id="size">${[10, 15, 20].map(n => `<option value="${n}" ${n === c.size ? 'selected' : ''}>${ar(n)} ${n === 10 ? 'أسئلة' : 'سؤالًا'}</option>`).join('')}</select>
         <p class="fine">تغيير العدد لا يمسح أي إجابة.</p>
         <label class="chk"><input type="checkbox" id="snd" ${c.sound ? 'checked' : ''}> نغمة قصيرة عند الإجابة</label></section>
       <section><h2>ملاحظات على الملف الأصلي</h2><ul class="notes">${notes.map(q => `<li><b>${q.exam.short}، صفحة ${ar(q.page)}، ${q.section}، فقرة ${ar(q.num)}:</b> ${html(q.note)}</li>`).join('')}</ul></section>
       <section><h2>الحفظ</h2><p>التقدم محفوظ في هذا المتصفح على هذا الجهاز فقط. لا ينتقل إلى جهاز آخر، ويُمسح إذا مُسحت بيانات المتصفح.</p><button class="btn danger" id="reset">امسح كل التقدم</button></section></main>`, 'page');
-    on('#back', home); on('#try', () => read([{ text: `مرحبًا يا ${NAME}. خمسة وثلاثون تقسيم سبعة، كم يساوي؟` }]));
+    on('#back', home); on('#try', () => read([{ text: `مرحبًا. خمسة وثلاثين تقسيم سبعة، كم يساوي؟` }]));
     const sel = (id, f) => { const e = $(id); e && e.addEventListener('change', () => { f(e); S.save(); applyVoice(); }); };
-    sel('#voice', e => c.voice = e.value); sel('#rate', e => c.rate = +e.value); sel('#size', e => c.size = +e.value); sel('#snd', e => c.sound = e.checked);
+    sel('#voice', e => c.voice = e.value); sel('#rate', e => c.rate = +e.value); sel('#size', e => c.size = +e.value); sel('#snd', e => c.sound = e.checked); sel('#rd', e => { c.read = e.checked; S.save(); applyVoice(); parents(); $('#rd').focus(); });
     on('#reset', () => dialog('مسح كل التقدم؟', '<p>ستُحذف كل الإجابات والأخطاء المسجلة. لا يمكن التراجع.</p>', [{ t: 'نعم، امسح', main: 1, fn: () => { S.reset(); home(); } }, { t: 'لا' }]));
   }
-  function applyVoice() { Speech.config({ voice: S.data.settings.voice, rate: S.data.settings.rate }); }
+  function applyVoice() { document.documentElement.classList.toggle('noread', !S.data.settings.read); Speech.config({ voice: S.data.settings.voice, rate: S.data.settings.rate }); }
   applyVoice();
   let vs0 = Speech.status(); Speech.onChange(() => { const s = Speech.status(); if (s !== vs0) { vs0 = s; if ($('.vstat')) parents(); } });
   home();
