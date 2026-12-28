@@ -204,7 +204,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 
 
 .sites{background:var(--sand);padding-block:90px}.sites .big{text-align:center}
-.sg{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.sg{--g:26px;display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin-top:40px}.site:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - var(--g)/2)}
 .site{background:#fff;border-radius:32px;padding:14px;text-decoration:none;display:block}
 .site .bar{align-items:center;padding:2px 8px 12px}.bar em{font-style:normal;font-size:14px;color:var(--teal2);margin-inline-start:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .shot{display:block;border-radius:20px;overflow:hidden;background:var(--night)}.shot.lt{background:#fff;border:2px solid #E6DFD5}
@@ -342,7 +342,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 
 @media(max-width:700px){
  .sites{padding-block:60px}
- .sg{grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+ .sg{--g:10px;grid-template-columns:1fr 1fr;gap:var(--g);margin-top:26px}
  .site{border-radius:20px;padding:6px}
  .site .bar{padding:0 4px 6px}.site .bar em{display:none}
  .shot{border-radius:14px}
@@ -626,6 +626,7 @@ html{overflow-x:clip}
   <h2 class="big rv"><small>Websites &amp; landing pages</small>Don’t just look. Try them yourself!</h2>
   <p class="wl2 vl sl rv">Explore websites and landing pages we designed to combine appealing design, ease of use and a complete digital experience.</p>
   <div class="sg">
+    <a class="site rv" href="https://sweet-masters.sweetmasters.workers.dev/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">sweet-masters.sweetmasters.workers.dev</em></span><span class="shot"><img src="/sites/sweetmasters.jpg" width="1040" height="650" alt="Sweet Masters website" loading="lazy"></span><span class="cap"><span><b>Sweet Masters</b>Dessert website that ends in a ready WhatsApp order</span><i aria-hidden="true">↗</i></span></a>
     <a class="site rv" href="https://manrela.net/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">manrela.net</em></span><span class="shot"><img src="/sites/manrela.jpg" width="1040" height="650" alt="Manrela website" loading="lazy"></span><span class="cap"><span><b>Manrela</b>Website for a Saudi jewellery brand</span><i aria-hidden="true">↗</i></span></a>
     <a class="site rv" href="https://truegamers-makka.netlify.app/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">truegamers-makka.netlify.app</em></span><span class="shot"><img src="/sites/truegamers.jpg" width="1040" height="650" alt="True Gamers Makkah website" loading="lazy"></span><span class="cap"><span><b>True Gamers Makkah</b>Gaming centre website that ends in a booking</span><i aria-hidden="true">↗</i></span></a>
     <a class="site rv" href="https://tasbeekah.netlify.app/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">tasbeekah.netlify.app</em></span><span class="shot"><img src="/sites/tasbeeka-1.jpg" width="1040" height="650" alt="Tasbeekah Grill website" loading="lazy"></span><span class="cap"><span><b>Tasbeekah Grill</b>Interactive menu with prices and calories</span><i aria-hidden="true">↗</i></span></a>
@@ -681,7 +682,7 @@ $('wt').innerHTML=W.map(w=>`<button role="tab" aria-controls="ring">${w[1]}</but
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();[...ring.children].forEach(x=>x.loading='eager')}},{rootMargin:'900px 0px'}).observe(ring);
 const mv=d=>{at+=d;lay()};$('nx').onclick=()=>mv(1);$('pv').onclick=()=>mv(-1);addEventListener('resize',lay);
 let px=null;ring.onpointerdown=e=>px=e.clientX;addEventListener('pointerup',e=>{if(px===null)return;const d=e.clientX-px;px=null;if(Math.abs(d)>40)mv(d>0?-1:1)});addEventListener('pointercancel',()=>px=null);
-const V=[['tasbeeka-2','Tasbeekah Grill','Motion ad for the Saj combo','68%'],['celine-1','Céline Beauty Clinics','The doctor talks about fillers'],['khotwa-1','Khotwa Khair','How far do you walk during Umrah?','68%'],['mehwar-1','Mehwar Al Abtal','A young swimmer’s first step'],['mehwar-2','Mehwar Al Abtal','At the pool'],['tg-1','True Gamers','A school trip to the gaming centre'],['riza-1','Riza','Who killed the plant? · World Soil Day'],['riza-2','Riza','4 things for your garden this winter']];
+const V=[['tasbeeka-2','Tasbeekah Grill','Motion ad for the Saj combo','68%'],['sweet-1','Sweet Masters','Ad for the dessert ordering website','78%'],['ketli-1','Ketli','Story ad for Ketli tea','68%'],['celine-1','Céline Beauty Clinics','The doctor talks about fillers'],['khotwa-1','Khotwa Khair','How far do you walk during Umrah?','68%'],['mehwar-1','Mehwar Al Abtal','A young swimmer’s first step'],['mehwar-2','Mehwar Al Abtal','At the pool'],['tg-1','True Gamers','A school trip to the gaming centre'],['riza-1','Riza','Who killed the plant? · World Soil Day'],['riza-2','Riza','4 things for your garden this winter']];
 $('vr').innerHTML=V.map(v=>`<figure class="vd"><button type="button" aria-label="Play video ${v[1]}: ${v[2]}"><img src="/videos/${v[0]}.jpg" width="540" height="960" alt="" loading="lazy"><i aria-hidden="true"${v[3]?` style="top:${v[3]}"`:''}></i></button><figcaption><b>${v[1]}</b>${v[2]}</figcaption></figure>`).join('');
 {const vr=$('vr'),F=[...vr.children];let at=0;
  const lay=()=>{const n=F.length,w=F[0].offsetWidth;vr.style.height=F[0].offsetHeight+'px';

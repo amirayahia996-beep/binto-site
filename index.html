@@ -203,7 +203,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 
 /* المواقع */
 .sites{background:var(--sand);padding-block:90px}.sites .big{text-align:center}
-.sg{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.sg{--g:26px;display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin-top:40px}.site:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - var(--g)/2)}
 .site{background:#fff;border-radius:32px;padding:14px;text-decoration:none;display:block}
 .site .bar{align-items:center;padding:2px 8px 12px}.bar em{font-style:normal;font-size:14px;color:var(--teal2);margin-inline-start:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .shot{display:block;border-radius:20px;overflow:hidden;background:var(--night)}.shot.lt{background:#fff;border:2px solid #E6DFD5}
@@ -341,7 +341,7 @@ img,svg{max-width:100%;display:block}a{color:inherit}ul{padding:0;list-style:non
 /* المواقع على الجوال: 2×2 */
 @media(max-width:700px){
  .sites{padding-block:60px}
- .sg{grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+ .sg{--g:10px;grid-template-columns:1fr 1fr;gap:var(--g);margin-top:26px}
  .site{border-radius:20px;padding:6px}
  .site .bar{padding:0 4px 6px}.site .bar em{display:none}
  .shot{border-radius:14px}
@@ -619,6 +619,7 @@ main .big small,main .need .big small,.box h2 small,.fq small{font-size:32px}
   <h2 class="big rv"><small>مواقع وصفحات هبوط</small>لا تكتفوا بالمشاهدة.. جرّبوها بأنفسكم!</h2>
   <p class="wl2 vl sl rv">استكشفوا نماذج من مواقعنا وصفحات الهبوط التي صممناها لتجمع بين جاذبية التصميم وسهولة الاستخدام وتجربة رقمية متكاملة.</p>
   <div class="sg">
+    <a class="site rv" href="https://sweet-masters.sweetmasters.workers.dev/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">sweet-masters.sweetmasters.workers.dev</em></span><span class="shot"><img src="sites/sweetmasters.jpg" width="1040" height="650" alt="واجهة موقع سويت ماسترز" loading="lazy"></span><span class="cap"><span><b>سويت ماسترز</b>موقع حلا، ينتهي بطلب جاهز على الواتساب</span><i aria-hidden="true">↖</i></span></a>
     <a class="site rv" href="https://manrela.net/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">manrela.net</em></span><span class="shot"><img src="sites/manrela.jpg" width="1040" height="650" alt="واجهة موقع مانريلا" loading="lazy"></span><span class="cap"><span><b>مانريلا</b>موقع علامة مجوهرات سعودية</span><i aria-hidden="true">↖</i></span></a>
     <a class="site rv" href="https://truegamers-makka.netlify.app/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">truegamers-makka.netlify.app</em></span><span class="shot"><img src="sites/truegamers.jpg" width="1040" height="650" alt="واجهة موقع ترو جيمرز مكة" loading="lazy"></span><span class="cap"><span><b>ترو جيمرز مكة</b>موقع مركز ألعاب، ينتهي بالحجز</span><i aria-hidden="true">↖</i></span></a>
     <a class="site rv" href="https://tasbeekah.netlify.app/" target="_blank" rel="noopener"><span class="bar" aria-hidden="true"><i></i><i></i><i></i><em dir="ltr">tasbeekah.netlify.app</em></span><span class="shot"><img src="sites/tasbeeka-1.jpg" width="1040" height="650" alt="واجهة موقع شواية تسبيكة" loading="lazy"></span><span class="cap"><span><b>شواية تسبيكة</b>منيو تفاعلي بالأسعار والسعرات</span><i aria-hidden="true">↖</i></span></a>
@@ -680,7 +681,7 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();[...ring
 const mv=d=>{at+=d;lay()};$('nx').onclick=()=>mv(1);$('pv').onclick=()=>mv(-1);addEventListener('resize',lay);
 let px=null;ring.onpointerdown=e=>px=e.clientX;addEventListener('pointerup',e=>{if(px===null)return;const d=e.clientX-px;px=null;if(Math.abs(d)>40)mv(d>0?1:-1)});addEventListener('pointercancel',()=>px=null);
 // الفيديوهات: الملف، العميل، العنوان، مكان زر التشغيل (اختياري). ما يتحمّل الفيديو إلا بعد الضغط، ويشتغل واحد بس
-const V=[['tasbeeka-2','شواية تسبيكة','إعلان موشن لكومبو الصاج','68%'],['celine-1','Céline Beauty Clinics','الدكتور يتكلم عن الفيلر'],['khotwa-1','خطوة خير','كم تمشي في عمرتك؟','68%'],['mehwar-1','محور الأبطال','أول خطوة للبطل المائي'],['mehwar-2','محور الأبطال','أجواء المسبح'],['tg-1','ترو جيمرز','رحلة مدرسية لمركز الألعاب'],['riza-1','ريزا','مين قتل النبتة؟ · اليوم العالمي للتربة'],['riza-2','ريزا','٤ أشياء لحديقتك هالشتاء']];
+const V=[['tasbeeka-2','شواية تسبيكة','إعلان موشن لكومبو الصاج','68%'],['sweet-1','سويت ماسترز','إعلان موقع الحلا والطلب منه','78%'],['ketli-1','كتلي','إعلان ستوري لشاي كتلي','68%'],['celine-1','Céline Beauty Clinics','الدكتور يتكلم عن الفيلر'],['khotwa-1','خطوة خير','كم تمشي في عمرتك؟','68%'],['mehwar-1','محور الأبطال','أول خطوة للبطل المائي'],['mehwar-2','محور الأبطال','أجواء المسبح'],['tg-1','ترو جيمرز','رحلة مدرسية لمركز الألعاب'],['riza-1','ريزا','مين قتل النبتة؟ · اليوم العالمي للتربة'],['riza-2','ريزا','٤ أشياء لحديقتك هالشتاء']];
 $('vr').innerHTML=V.map(v=>`<figure class="vd"><button type="button" aria-label="تشغيل فيديو ${v[1]}: ${v[2]}"><img src="videos/${v[0]}.jpg" width="540" height="960" alt="" loading="lazy"><i aria-hidden="true"${v[3]?` style="top:${v[3]}"`:''}></i></button><figcaption><b>${v[1]}</b>${v[2]}</figcaption></figure>`).join('');
 // الفيديوهات بنفس نظام البوستات: الأول في النص، والباقي يمين ويسار، بالأسهم والسحب
 {const vr=$('vr'),F=[...vr.children];let at=0;
