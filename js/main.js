@@ -11,33 +11,6 @@
   });
 })();
 
-// عداد العرض — نهاية العرض: 31 ديسمبر 2026، 11:59:59 مساءً بتوقيت الرياض
-(function () {
-  var END = Date.parse('2026-12-31T23:59:59+03:00');
-  var timer = document.getElementById('offer-timer');
-  var over = document.getElementById('offer-over');
-  if (!timer) return;
-  var el = {
-    d: timer.querySelector('[data-unit="d"]'),
-    h: timer.querySelector('[data-unit="h"]'),
-    m: timer.querySelector('[data-unit="m"]'),
-    s: timer.querySelector('[data-unit="s"]')
-  };
-  function pad(n) { return n < 10 ? '0' + n : String(n); }
-  function tick() {
-    var left = Math.max(0, END - Date.now());
-    if (left === 0) { timer.hidden = true; over.hidden = false; clearInterval(id); return; }
-    var sec = Math.floor(left / 1000);
-    el.d.textContent = Math.floor(sec / 86400);
-    el.h.textContent = pad(Math.floor(sec % 86400 / 3600));
-    el.m.textContent = pad(Math.floor(sec % 3600 / 60));
-    el.s.textContent = pad(sec % 60);
-    el.s.classList.remove('tick'); void el.s.offsetWidth; el.s.classList.add('tick');
-  }
-  var id = setInterval(tick, 1000);
-  tick();
-})();
-
 // قياس النقرات: يرسل حدث لكل نقرة على الواتساب أو الإنستقرام أو زر باقة (يشتغل لما يكون Google Analytics مفعّل)
 (function () {
   function track(name, params) {
