@@ -16,42 +16,44 @@ const board=(el,title,d,plats,live)=>{
     return `<div class="row"><p><b>${n}</b>${L[k]}</p><div class="tiles">${n?Array.from({length:Math.min(n,cap)},(_,i)=>`<i class="t ${k}" style="--i:${i-keep}${i<keep?';animation:none':''}"></i>`).join('')+(n>cap?`<span class="more">+${n-cap}</span>`:''):'<span class="none">None yet</span>'}</div></div>`}).join('')+`<div class="plats">${plats.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`};
 
 // Visitor choices: kept in this browser tab and shared by the two English pages
-const blank={step:0,biz:'',kind:'',plat:[],design:0,carousel:0,slides:5,montage:0,motion:0,shoot:0,story:0,extra:['copy','plan'],custom:[],done:false,back:false};
+const blank={step:0,biz:'',kind:'',plat:[],design:0,carousel:0,slides:5,montage:0,motion:0,shoot:0,story:0,extra:['copy','plan'],custom:[],pub:0,done:false,back:false};
 let S={...blank};try{S={...S,...JSON.parse(sessionStorage.getItem(KEY)||'{}')}}catch{}S.slides=5;
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let start=()=>{},paint=()=>{};
 
 // Price engine: the piece price drops as the count grows; numbers come from packages-data.js
 const tier=(t,n)=>t.reduce((p,x)=>n>=x[0]?x[1]:p,0);
-const pieces=s=>{const u=D.unit,k=s.design+s.story;return s.motion&&u.motion==null?null:k*tier(u.piece,k)+s.carousel*u.carousel+s.montage*tier(u.video,s.montage)+s.motion*(u.motion||0)+(s.post?s.n*u.post:0)};
+const pieces=s=>{const u=D.unit,k=s.design+s.story;return s.motion&&u.motion==null?null:k*tier(u.piece,k)+s.carousel*u.carousel+s.montage*tier(u.video,s.montage)+s.motion*(u.motion||0)};
+const pub=n=>n?D.unit.post[0]+D.unit.post[1]*(n-1):0;
 const deal=p=>`SAR ${num(p)} per month`;
 
 // Plan picker (packages page)
 if($('doors')){
-let cur=1;const doors=$('doors'),PL=['No publishing','Publishing on 1 platform','Publishing on 2 platforms','Publishing on 3 platforms'];
+let cur=1;const doors=$('doors'),PN=['None','1 platform','2 platforms','3 platforms'],PL=['No publishing','Publishing on 1 platform','Publishing on 2 platforms','Publishing on 3 platforms'];
 doors.innerHTML=D.plans.map((p,i)=>`<button class="door" type="button" role="radio" data-i="${i}">${p.pick?`<em>${p.pick}</em>`:''}<i aria-hidden="true"></i><b>${p.name}</b><strong></strong><span></span></button>`).join('');
 const show=(i,user)=>{cur=i;const p=D.plans[i];
   [...doors.children].forEach((b,k)=>{b.setAttribute('aria-checked',k===i);b.tabIndex=k===i?0:-1});
-  board($('pb'),'Your month',p,[PL[p.post?p.platforms:0],`Carousels up to ${p.slides} slides`,p.motion?'Video up to 30 sec or motion':'Video up to 30 sec']);
+  board($('pb'),'Your month',p,['Writing + Excel file',`Carousels up to ${p.slides} slides`,p.motion?'Video up to 30 sec or motion':'Video up to 30 sec']);
   $('pn').textContent=p.name;$('pf').textContent=p.fit;$('ph').innerHTML=p.has.map(h=>`<li>${h}</li>`).join('');
   $('pw').lastElementChild.textContent='Order the '+p.name;$('bn').textContent=p.name;$('bw').dataset.label=p.id;$('pw').dataset.label=p.id;paint();
   $('s1').dataset.slot=p.say;if(user){hop();place();ev('plan_view',{label:p.id})}};
-paint=()=>{const p=D.plans[cur],by=pieces({...p,montage:p.video,motion:0,n:p.platforms});
+paint=()=>{const p=D.plans[cur],by=pieces({...p,montage:p.video,motion:0}),n=S.pub,t=p.price+pub(n);
   [...doors.children].forEach((b,k)=>{b.querySelector('strong').textContent=num(D.plans[k].price);b.querySelector('span').textContent='SAR / month'});
-  $('pc').innerHTML=`<b>SAR ${num(p.price)} per month</b><br>Ordered by piece: SAR ${num(by)}. You save ${num(by-p.price)}`;
-  $('bp').textContent=`SAR ${num(p.price)} / month`;
-  $('pw').href=$('bw').href=wa(`Hello, I'd like the ${p.name} (${deal(p.price)}).`);
+  $('pub').innerHTML=PN.map((x,i)=>`<button type="button" role="radio" data-n="${i}" aria-checked="${i===n}" tabindex="${i===n?0:-1}">${x}${i?`<small><bdi dir="ltr">+${pub(i)}</bdi></small>`:''}</button>`).join('');
+  $('pc').innerHTML=`<b>SAR ${num(t)} per month</b>`+(n?`<br>${num(p.price)} for the plan + ${pub(n)} for publishing and report`:`<br>You save SAR ${num(by-p.price)} compared with ordering by piece`);
+  $('bp').textContent=`SAR ${num(t)} / month${n?' with publishing':''}`;
+  $('pw').href=$('bw').href=wa(`Hello, I'd like the ${p.name} ${n?`with ${PL[n].toLowerCase()}`:'without publishing'} (${deal(t)}).`);
   compare()};
 // Comparison table: the chosen column is highlighted; clicking a plan name selects it
 const YES='<span class="yes" role="img" aria-label="Included">✓</span>',NO='<span role="img" aria-label="Not included">—</span>';
-const ROWS=[['Designs',p=>p.design],['Stories',p=>p.story],['Carousels',p=>`${p.carousel}<small>up to ${p.slides} slides</small>`],['Videos',p=>`${p.video}<small>up to 30 sec</small>`],['Writing and Excel file',p=>YES],['Publishing and scheduling',p=>p.post?`${p.platforms}<small>platforms</small>`:'<small>No publishing</small>'],['Report',p=>p.report||NO],['Revision rounds',p=>p.rounds]];
+const ROWS=[['Designs',p=>p.design],['Stories',p=>p.story],['Carousels',p=>`${p.carousel}<small>up to ${p.slides} slides</small>`],['Videos',p=>`${p.video}<small>up to 30 sec</small>`],['Writing and Excel file',p=>YES],['Publishing and scheduling',p=>`<small>Add from ${pub(1)}</small>`],['Revision rounds',p=>p.rounds]];
 const compare=()=>{const on=k=>k===cur?' class="on"':'';
   $('ct').innerHTML=`<caption class="vh">Comparison of the three plans</caption><thead><tr><td></td>${D.plans.map((p,k)=>`<th scope="col"${on(k)}><button type="button" data-i="${k}" aria-pressed="${k===cur}" aria-label="Choose the ${p.name}">${p.pick?`<em>${p.pick}</em>`:''}<b>${p.name.replace(' Plan','')}</b><span>${num(p.price)}</span></button></th>`).join('')}</tr></thead><tbody>${ROWS.map(r=>`<tr><th scope="row">${r[0]}</th>${D.plans.map((p,k)=>`<td${on(k)}>${r[1](p)}</td>`).join('')}</tr>`).join('')}</tbody>`};
 $('ct').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i,1);$('ct').querySelector(`[data-i="${cur}"]`).focus({preventScroll:true})}};
 // Piece prices
 {const r=(t,i)=>t[i+1]?`${t[i][0]}–${t[i+1][0]-1}`:`${t[i][0]}+`,u=D.unit,v=u.video;
  $('mon').innerHTML=u.piece.map((x,i)=>`<div style="--i:${i}"><span>${r(u.piece,i)} pieces</span><b>${x[1]}</b><span>SAR each</span></div>`).join('');
- $('pl').innerHTML=[['Carousel','Up to 5 slides',`SAR ${u.carousel}`],['Video','Up to 30 seconds, from your material, no filming',`SAR ${v[0][1]}<small>${v[1][0]} or more: ${v[1][1]} each</small>`],['Publishing, scheduling and report','Per platform, per month',`SAR ${u.post}`]].map(x=>`<li><p><b>${x[0]}</b><span>${x[1]}</span></p><strong>${x[2]}</strong></li>`).join('')}
+ $('pl').innerHTML=[['Carousel','Up to 5 slides',`SAR ${u.carousel}`],['Video','Up to 30 seconds, from your material, no filming',`SAR ${v[0][1]}<small>${v[1][0]} or more: ${v[1][1]} each</small>`],['Publishing, scheduling and report','A monthly add-on for any plan or order',`SAR ${u.post[0]}<small>Each extra platform: ${u.post[1]}</small>`]].map(x=>`<li><p><b>${x[0]}</b><span>${x[1]}</span></p><strong>${x[2]}</strong></li>`).join('')}
 // Order bar: appears after the plans, hides while another order button is visible
 {const see=e=>{const r=e.getBoundingClientRect();return r.top<innerHeight-20&&r.bottom>70},foot=document.querySelector('.foot');
  const bar=()=>{$('bar').classList.toggle('on',doors.getBoundingClientRect().top<innerHeight*.75&&!see($('pw'))&&!see(foot))};
@@ -60,24 +62,28 @@ $('ct').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i,1
 {const m=$('mn'),l=$('links'),set=o=>{l.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};
  m.onclick=()=>set(!l.classList.contains('open'));l.onclick=()=>set(false);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&l.classList.contains('open')){set(false);m.focus()}});document.addEventListener('click',e=>{if(!e.target.closest('.nav'))set(false)})}
+// Publishing add-on
+const setPub=n=>{S.pub=n;save();paint();ev('publishing',{label:String(n)})};
+$('pub').onclick=e=>{const b=e.target.closest('button');if(b){setPub(+b.dataset.n);$('pub').children[S.pub].focus({preventScroll:true})}};
+$('pub').onkeydown=e=>{const d={ArrowLeft:-1,ArrowDown:1,ArrowRight:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();setPub((S.pub+d+4)%4);$('pub').children[S.pub].focus()}};
 doors.onclick=e=>{const b=e.target.closest('.door');if(b)show(+b.dataset.i,1)};
 doors.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();show((cur+d+D.plans.length)%D.plans.length,1);doors.children[cur].focus()}};
 // Editing a ready plan: its quantities move to the builder
-$('pe').onclick=()=>{const p=D.plans[cur];Object.assign(S,{design:p.design,carousel:p.carousel,slides:p.slides,montage:p.video,motion:0,shoot:0,story:p.story,extra:[...S.extra.filter(x=>x!=='post'),...(p.post?['post']:[])],step:0,done:false,back:false});save();ev('plan_edit',{label:p.id});location.href='/en/build-package#build'};
+$('pe').onclick=()=>{const p=D.plans[cur];Object.assign(S,{design:p.design,carousel:p.carousel,slides:p.slides,montage:p.video,motion:0,shoot:0,story:p.story,extra:[...S.extra.filter(x=>x!=='post'),...(S.pub?['post']:[])],step:0,done:false,back:false});save();ev('plan_edit',{label:p.id});location.href='/en/build-package#build'};
 $('vat').textContent=D.vatNote;start=()=>show(Math.max(0,D.plans.findIndex(p=>p.id===(new URLSearchParams(location.search).get('plan')||'grow'))));
 }
 
 // Build your plan (second page)
 if($('lab')){
-const X=[['copy','Content and caption writing'],['plan','Excel file with content and posting dates'],['post',`Publishing, scheduling and report <span class="tag">SAR ${D.unit.post} per platform</span>`]];
+const X=[['copy','Content and caption writing'],['plan','Excel file with content and posting dates'],['post',`Publishing, scheduling and report <span class="tag">SAR ${D.unit.post[0]}, each extra platform ${D.unit.post[1]}</span>`]];
 const C=[['photo','Product or location photography'],['ads','Paid campaign management'],['inbox','Replying to messages and comments'],['brand','Visual identity or extended strategy']];
 const extras=s=>s.extra;
 const quote=s=>{
   const n=s.plat.length,post=s.extra.includes('post'),std=s.design+s.carousel+s.montage+s.motion+s.story,custom=[...(s.shoot?[say('shoot',s.shoot)]:[]),...C.filter(c=>s.custom.includes(c[0])).map(c=>c[1])];
   if(!std)return{type:'ask',custom};
-  const sum=pieces({...s,n,post}),p=D.plans.find(p=>s.design<=p.design&&s.carousel<=p.carousel&&s.montage+s.motion<=p.video&&(!s.motion||p.motion)&&s.story<=p.story&&(!post||p.post&&n<=p.platforms));
-  if(p&&(sum==null||p.price<=sum))return{type:'plan',plan:p,price:p.price,custom};
-  return sum==null?{type:'ask',std,custom}:{type:'sum',price:sum,custom}};
+  const add=post?pub(n):0,sum=pieces(s),p=D.plans.find(p=>s.design<=p.design&&s.carousel<=p.carousel&&s.montage+s.motion<=p.video&&(!s.motion||p.motion)&&s.story<=p.story);
+  if(p&&(sum==null||p.price<=sum))return{type:'plan',plan:p,price:p.price+add,add,custom};
+  return sum==null?{type:'ask',std,custom}:{type:'sum',price:sum+add,add,custom}};
 
 // Step-by-step builder
 const KINDS=['Restaurant or café','Online store','Clinic or centre','Service company','Something else'],PLATS=['Instagram','TikTok','Snapchat','X','Facebook','Another platform'];
@@ -135,6 +141,7 @@ const result=()=>{const r=quote(S),nt=$('note');if(nt.value!==(S.note||''))nt.va
     t=`The ${q.name} covers your choices`+(more.length?`, and adds: ${more.join(', ')}.`:' exactly.')+' '+D.vatNote}
   else if(r.type==='sum')t='Priced by piece, with writing and one round of revisions included. '+D.vatNote;
   else t=r.std?'Your choices include motion videos beyond the ready plans. We will review them and send you a clear price.':'The cost of these services depends on your needs. We’ll review them and send you the price.';
+  if(r.price&&r.add)t+=` The price includes SAR ${r.add} for publishing and the report.`;
   if(r.price&&r.custom.length)t+=` Quoted separately: ${r.custom.join(', ')}.`;
   $('rw').textContent=t;$('rl').innerHTML=rows().map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('');
   $('send').dataset.label=title(r);$('send').href=wa(['Hello, I built a plan and would like to order it.','',`Business: ${S.biz} (${S.kind})`,...rows().map(x=>`${x[0]}: ${x[1]}`),'',`Plan: ${title(r)}`,r.price?`Price shown: ${deal(r.price)} (final price)`:'Price: needs a quote',...(r.price&&r.custom.length?[`Quoted separately: ${r.custom.join(', ')}`]:[]),...(S.note&&S.note.trim()?['',`My question: ${S.note.trim()}`]:[])].join('\n'))};
