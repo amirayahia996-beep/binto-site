@@ -16,7 +16,7 @@ const board=(el,title,d,plats,live)=>{
     return `<div class="row"><p><b>${n}</b>${L[k]}</p><div class="tiles">${n?Array.from({length:Math.min(n,cap)},(_,i)=>`<i class="t ${k}" style="--i:${i-keep}${i<keep?';animation:none':''}"></i>`).join('')+(n>cap?`<span class="more">+${n-cap}</span>`:''):'<span class="none">None yet</span>'}</div></div>`}).join('')+`<div class="plats">${plats.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`};
 
 // Visitor choices: kept in this browser tab and shared by the two English pages
-const blank={step:0,biz:'',kind:'',plat:[],design:0,carousel:0,slides:5,montage:0,motion:0,shoot:0,story:0,extra:['copy','plan'],custom:[],pub:0,done:false,back:false};
+const blank={step:0,biz:'',kind:'',plat:[],design:0,carousel:0,slides:5,montage:0,motion:0,shoot:0,story:0,extra:['copy','plan'],custom:[],pub:0,term:1,done:false,back:false};
 let S={...blank};try{S={...S,...JSON.parse(sessionStorage.getItem(KEY)||'{}')}}catch{}S.slides=5;
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let start=()=>{},paint=()=>{};
@@ -24,6 +24,7 @@ let start=()=>{},paint=()=>{};
 // Price engine: the piece price drops as the count grows; numbers come from packages-data.js
 const tier=(t,n)=>t.reduce((p,x)=>n>=x[0]?x[1]:p,0);
 const pieces=s=>{const u=D.unit,k=s.design+s.story;return s.motion&&u.motion==null?null:k*tier(u.piece,k)+s.carousel*u.carousel+s.montage*tier(u.video,s.montage)+s.motion*(u.motion||0)};
+// 3-month offer: free platforms = plan position
 const pub=n=>n?D.unit.post[0]+D.unit.post[1]*(n-1):0;
 const deal=p=>`SAR ${num(p)} per month`;
 
@@ -43,6 +44,10 @@ paint=()=>{const p=D.plans[cur],n=S.pub,t=p.price+pub(n);
   $('pc').innerHTML=`<b>SAR ${num(t)} per month</b>`+(n?`<br>${num(p.price)} for the plan + ${pub(n)} for publishing and report`:'');
   $('bp').textContent=`SAR ${num(t)} / month${n?' with publishing':''}`;
   $('pw').href=$('bw').href=wa(`Hello, I'd like the ${p.name} ${n?`with ${PL[n].toLowerCase()}`:'without publishing'} (${deal(t)}).`);
+  const q=S.term===3,f=cur+1;$('pbx').hidden=q;
+  $('term').innerHTML=[[1,'Monthly'],[3,'3 months <em>Free publishing</em>']].map(([v,x])=>`<button type="button" role="radio" data-t="${v}" aria-checked="${S.term===v}" tabindex="${S.term===v?0:-1}">${x}</button>`).join('');
+  if(q){$('pc').innerHTML=`<b>SAR ${num(p.price*3)} for 3 months</b><br>Free publishing on ${PN[f]}, worth SAR ${num(pub(f)*3)}`;$('bp').textContent=`SAR ${num(p.price*3)} / 3 months`;
+    $('pw').href=$('bw').href=wa(`Hello, I'd like the ${p.name}, 3-month offer with free ${PL[f].toLowerCase()} (SAR ${num(p.price*3)} in total).`)}
   compare()};
 // Comparison table: the chosen column is highlighted; clicking a plan name selects it
 const YES='<span class="yes" role="img" aria-label="Included">✓</span>',NO='<span role="img" aria-label="Not included">—</span>';
@@ -62,6 +67,9 @@ $('ct').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i,1
 const setPub=n=>{S.pub=n;save();paint();ev('publishing',{label:String(n)})};
 $('pub').onclick=e=>{const b=e.target.closest('button');if(b){setPub(+b.dataset.n);$('pub').children[S.pub].focus({preventScroll:true})}};
 $('pub').onkeydown=e=>{const d={ArrowLeft:-1,ArrowDown:1,ArrowRight:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();setPub((S.pub+d+4)%4);$('pub').children[S.pub].focus()}};
+const setTerm=t=>{S.term=t;save();paint();$('term').querySelector(`[data-t="${t}"]`).focus({preventScroll:true});ev('term',{label:String(t)})};
+$('term').onclick=e=>{const b=e.target.closest('button');if(b)setTerm(+b.dataset.t)};
+$('term').onkeydown=e=>{if(/^Arrow/.test(e.key)){e.preventDefault();setTerm(S.term===3?1:3)}};
 doors.onclick=e=>{const b=e.target.closest('.door');if(b)show(+b.dataset.i,1)};
 doors.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();show((cur+d+D.plans.length)%D.plans.length,1);doors.children[cur].focus()}};
 // Editing a ready plan: its quantities move to the builder
