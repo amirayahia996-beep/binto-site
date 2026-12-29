@@ -36,10 +36,10 @@ const show=(i,user)=>{cur=i;const p=D.plans[i];
   $('pn').textContent=p.name;$('pf').textContent=p.fit;$('ph').innerHTML=p.has.map(h=>`<li>${h}</li>`).join('');
   $('pw').lastElementChild.textContent='اطلب '+p.name;$('bn').textContent=p.name;$('bw').dataset.label=p.id;$('pw').dataset.label=p.id;paint();
   $('s1').dataset.slot=p.say;if(user){hop();place();ev('plan_view',{label:p.id})}};
-paint=()=>{const p=D.plans[cur],by=pieces({...p,montage:p.video,motion:0}),n=S.pub,t=p.price+pub(n);
+paint=()=>{const p=D.plans[cur],n=S.pub,t=p.price+pub(n);
   [...doors.children].forEach((b,k)=>{b.querySelector('strong').textContent=num(D.plans[k].price);b.querySelector('span').textContent='ريال / شهر'});
   $('pub').innerHTML=PN.map((x,i)=>`<button type="button" role="radio" data-n="${i}" aria-checked="${i===n}" tabindex="${i===n?0:-1}">${x}${i?`<small><bdi dir="ltr">+${pub(i)}</bdi></small>`:''}</button>`).join('');
-  $('pc').innerHTML=`<b>${num(t)} ريال شهريًا</b>`+(n?`<br>${num(p.price)} للباقة + ${pub(n)} للنشر وتقرير الأداء`:`<br>توفّر ${num(by-p.price)} ريال عن طلبها بالقطعة`);
+  $('pc').innerHTML=`<b>${num(t)} ريال شهريًا</b>`+(n?`<br>${num(p.price)} للباقة + ${pub(n)} للنشر وتقرير الأداء`:'');
   $('bp').textContent=`${num(t)} ريال / شهر${n?' مع النشر':''}`;
   $('pw').href=$('bw').href=wa(`السلام عليكم، أبغى ${p.name}${n?` مع ${PL[n].replace('نشر','النشر')}`:' بدون نشر'} (${deal(t)}).`);
   compare()};
@@ -49,10 +49,6 @@ const ROWS=[['التصاميم',p=>p.design],['الستوري',p=>p.story],['ا�
 const compare=()=>{const on=k=>k===cur?' class="on"':'';
   $('ct').innerHTML=`<caption class="vh">مقارنة الباقات الثلاث</caption><thead><tr><td></td>${D.plans.map((p,k)=>`<th scope="col"${on(k)}><button type="button" data-i="${k}" aria-pressed="${k===cur}" aria-label="اختيار ${p.name}">${p.pick?`<em>${p.pick}</em>`:''}<b>${p.name.replace('باقة ','')}</b><span>${num(p.price)}</span></button></th>`).join('')}</tr></thead><tbody>${ROWS.map(r=>`<tr><th scope="row">${r[0]}</th>${D.plans.map((p,k)=>`<td${on(k)}>${r[1](p)}</td>`).join('')}</tr>`).join('')}</tbody>`};
 $('ct').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i,1);$('ct').querySelector(`[data-i="${cur}"]`).focus({preventScroll:true})}};
-// أسعار القطعة
-{const r=(t,i)=>t[i+1]?(t[i][0]===t[i+1][0]-1?`${t[i][0]}`:`${t[i][0]}–${t[i+1][0]-1}`):`${t[i][0]}+`,u=D.unit,v=u.video;
- $('mon').innerHTML=u.piece.map((x,i)=>`<div style="--i:${i}"><span>${u.piece[i+1]?`<bdi dir="ltr">${r(u.piece,i)}</bdi> ${i<2?'قطع':'قطعة'}`:`${x[0]} قطعة فأكثر`}</span><b>${x[1]}</b><span>ريال للقطعة</span></div>`).join('');
- $('pl').innerHTML=[['كاروسيل','حتى 5 شرائح',`${u.carousel} ريال`],['فيديو','حتى 30 ثانية، من موادك وبدون تصوير',`${v[0][1]} ريال<small>${v[1][0]} فأكثر: ${v[1][1]} للواحد</small>`],['النشر والجدولة وتقرير الأداء','إضافة شهرية على أي باقة أو طلب',`${u.post[0]} ريال<small>كل منصة إضافية: ${u.post[1]}</small>`]].map(x=>`<li><p><b>${x[0]}</b><span>${x[1]}</span></p><strong>${x[2]}</strong></li>`).join('')}
 // شريط الطلب: يظهر بعد الوصول للباقات، ويختفي إذا كان زر طلب ثاني ظاهر
 {const see=e=>{const r=e.getBoundingClientRect();return r.top<innerHeight-20&&r.bottom>70},foot=document.querySelector('.foot');
  const bar=()=>{$('bar').classList.toggle('on',doors.getBoundingClientRect().top<innerHeight*.75&&!see($('pw'))&&!see(foot))};
@@ -138,7 +134,7 @@ const result=()=>{const r=quote(S),nt=$('note');if(nt.value!==(S.note||''))nt.va
   let t;
   if(r.type==='plan'){const q=r.plan,more=[['design',q.design-S.design],['carousel',q.carousel-S.carousel],['video',q.video-S.montage-S.motion],['story',q.story-S.story]].filter(x=>x[1]>0).map(x=>say(...x));
     t=`${q.name} تغطي اختياراتك`+(more.length?`، وتزيدك: ${more.join('، ')}.`:' بالضبط.')+' '+D.vatNote}
-  else if(r.type==='sum')t='محسوبة بسعر القطعة، وتشمل الكتابة وجولة تعديل واحدة. '+D.vatNote;
+  else if(r.type==='sum')t='السعر حسب اختياراتك، ويشمل الكتابة وجولة تعديل واحدة. '+D.vatNote;
   else t=r.std?'اختياراتك فيها موشن بعدد خارج الباقات الجاهزة، نراجعها ونرسل لك سعر واضح.':'هذي الخدمات تختلف تكلفتها حسب المتطلبات، نراجعها ونرسل لك السعر.';
   if(r.price&&r.add)t+=` السعر شامل النشر وتقرير الأداء: ${r.add} ريال.`;
   if(r.price&&r.custom.length)t+=` وهذي لها عرض سعر منفصل: ${r.custom.join('، ')}.`;

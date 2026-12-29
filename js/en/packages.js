@@ -37,10 +37,10 @@ const show=(i,user)=>{cur=i;const p=D.plans[i];
   $('pn').textContent=p.name;$('pf').textContent=p.fit;$('ph').innerHTML=p.has.map(h=>`<li>${h}</li>`).join('');
   $('pw').lastElementChild.textContent='Order the '+p.name;$('bn').textContent=p.name;$('bw').dataset.label=p.id;$('pw').dataset.label=p.id;paint();
   $('s1').dataset.slot=p.say;if(user){hop();place();ev('plan_view',{label:p.id})}};
-paint=()=>{const p=D.plans[cur],by=pieces({...p,montage:p.video,motion:0}),n=S.pub,t=p.price+pub(n);
+paint=()=>{const p=D.plans[cur],n=S.pub,t=p.price+pub(n);
   [...doors.children].forEach((b,k)=>{b.querySelector('strong').textContent=num(D.plans[k].price);b.querySelector('span').textContent='SAR / month'});
   $('pub').innerHTML=PN.map((x,i)=>`<button type="button" role="radio" data-n="${i}" aria-checked="${i===n}" tabindex="${i===n?0:-1}">${x}${i?`<small><bdi dir="ltr">+${pub(i)}</bdi></small>`:''}</button>`).join('');
-  $('pc').innerHTML=`<b>SAR ${num(t)} per month</b>`+(n?`<br>${num(p.price)} for the plan + ${pub(n)} for publishing and report`:`<br>You save SAR ${num(by-p.price)} compared with ordering by piece`);
+  $('pc').innerHTML=`<b>SAR ${num(t)} per month</b>`+(n?`<br>${num(p.price)} for the plan + ${pub(n)} for publishing and report`:'');
   $('bp').textContent=`SAR ${num(t)} / month${n?' with publishing':''}`;
   $('pw').href=$('bw').href=wa(`Hello, I'd like the ${p.name} ${n?`with ${PL[n].toLowerCase()}`:'without publishing'} (${deal(t)}).`);
   compare()};
@@ -50,10 +50,6 @@ const ROWS=[['Designs',p=>p.design],['Stories',p=>p.story],['Carousels',p=>`${p.
 const compare=()=>{const on=k=>k===cur?' class="on"':'';
   $('ct').innerHTML=`<caption class="vh">Comparison of the three plans</caption><thead><tr><td></td>${D.plans.map((p,k)=>`<th scope="col"${on(k)}><button type="button" data-i="${k}" aria-pressed="${k===cur}" aria-label="Choose the ${p.name}">${p.pick?`<em>${p.pick}</em>`:''}<b>${p.name.replace(' Plan','')}</b><span>${num(p.price)}</span></button></th>`).join('')}</tr></thead><tbody>${ROWS.map(r=>`<tr><th scope="row">${r[0]}</th>${D.plans.map((p,k)=>`<td${on(k)}>${r[1](p)}</td>`).join('')}</tr>`).join('')}</tbody>`};
 $('ct').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i,1);$('ct').querySelector(`[data-i="${cur}"]`).focus({preventScroll:true})}};
-// Piece prices
-{const r=(t,i)=>t[i+1]?`${t[i][0]}–${t[i+1][0]-1}`:`${t[i][0]}+`,u=D.unit,v=u.video;
- $('mon').innerHTML=u.piece.map((x,i)=>`<div style="--i:${i}"><span>${r(u.piece,i)} pieces</span><b>${x[1]}</b><span>SAR each</span></div>`).join('');
- $('pl').innerHTML=[['Carousel','Up to 5 slides',`SAR ${u.carousel}`],['Video','Up to 30 seconds, from your material, no filming',`SAR ${v[0][1]}<small>${v[1][0]} or more: ${v[1][1]} each</small>`],['Publishing, scheduling and report','A monthly add-on for any plan or order',`SAR ${u.post[0]}<small>Each extra platform: ${u.post[1]}</small>`]].map(x=>`<li><p><b>${x[0]}</b><span>${x[1]}</span></p><strong>${x[2]}</strong></li>`).join('')}
 // Order bar: appears after the plans, hides while another order button is visible
 {const see=e=>{const r=e.getBoundingClientRect();return r.top<innerHeight-20&&r.bottom>70},foot=document.querySelector('.foot');
  const bar=()=>{$('bar').classList.toggle('on',doors.getBoundingClientRect().top<innerHeight*.75&&!see($('pw'))&&!see(foot))};
@@ -139,7 +135,7 @@ const result=()=>{const r=quote(S),nt=$('note');if(nt.value!==(S.note||''))nt.va
   let t;
   if(r.type==='plan'){const q=r.plan,more=[['design',q.design-S.design],['carousel',q.carousel-S.carousel],['video',q.video-S.montage-S.motion],['story',q.story-S.story]].filter(x=>x[1]>0).map(x=>say(...x));
     t=`The ${q.name} covers your choices`+(more.length?`, and adds: ${more.join(', ')}.`:' exactly.')+' '+D.vatNote}
-  else if(r.type==='sum')t='Priced by piece, with writing and one round of revisions included. '+D.vatNote;
+  else if(r.type==='sum')t='The price is based on your choices, with writing and one round of revisions included. '+D.vatNote;
   else t=r.std?'Your choices include motion videos beyond the ready plans. We will review them and send you a clear price.':'The cost of these services depends on your needs. We’ll review them and send you the price.';
   if(r.price&&r.add)t+=` The price includes SAR ${r.add} for publishing and the report.`;
   if(r.price&&r.custom.length)t+=` Quoted separately: ${r.custom.join(', ')}.`;
