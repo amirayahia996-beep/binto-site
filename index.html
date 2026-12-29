@@ -701,7 +701,7 @@ const Q=[['ما نوع نشاطكم؟',['مطعم أو كافيه','متجر إ�
 const pick=[];
 function form(focus){const k=pick.length;
   if(k<2)$('form').innerHTML=`<h3 tabindex="-1">${Q[k][0]}</h3><div class="op">${Q[k][1].map(o=>`<button type="button">${o}</button>`).join('')}</div>`;
-  else{const m=`السلام عليكم، أبغى استشارة مجانية. نوع النشاط: ${pick[0]}. الاحتياج: ${pick[1]}.`;$('form').innerHTML=`<h3 tabindex="-1">رسالتكم جاهزة!</h3><p class="plx">${pick.join(' · ')}</p><a class="btn" data-where="form" href="https://wa.me/966534189330?text=${encodeURIComponent(m)}">إرسال على الواتساب</a>`}
+  else{const m=`السلام عليكم، أبغى استشارة مجانية. نوع النشاط: ${pick[0]}. الاحتياج: ${pick[1]}.`;$('form').innerHTML=`<h3 tabindex="-1">رسالتكم جاهزة!</h3><p class="pk">${pick.join(' · ')}</p><a class="btn" data-where="form" href="https://wa.me/966534189330?text=${encodeURIComponent(m)}">إرسال على الواتساب</a>`}
   if(k)$('form').insertAdjacentHTML('beforeend','<button type="button" class="back">رجوع</button>');
   if(focus)$('form').querySelector('h3').focus({preventScroll:true})}
 $('form').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.className==='back'?pick.pop():pick.push(b.textContent);form(true)};form();

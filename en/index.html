@@ -700,7 +700,7 @@ const Q=[['What type of business do you have?',['Restaurant or café','Online st
 const pick=[];
 function form(focus){const k=pick.length;
   if(k<2)$('form').innerHTML=`<h3 tabindex="-1">${Q[k][0]}</h3><div class="op">${Q[k][1].map(o=>`<button type="button">${o}</button>`).join('')}</div>`;
-  else{const m=`Hello, I'd like a free consultation. Business type: ${pick[0]}. Need: ${pick[1]}.`;$('form').innerHTML=`<h3 tabindex="-1">Your message is ready!</h3><p class="plx">${pick.join(' · ')}</p><a class="btn" data-where="form" href="https://wa.me/966534189330?text=${encodeURIComponent(m)}">Send on WhatsApp</a>`}
+  else{const m=`Hello, I'd like a free consultation. Business type: ${pick[0]}. Need: ${pick[1]}.`;$('form').innerHTML=`<h3 tabindex="-1">Your message is ready!</h3><p class="pk">${pick.join(' · ')}</p><a class="btn" data-where="form" href="https://wa.me/966534189330?text=${encodeURIComponent(m)}">Send on WhatsApp</a>`}
   if(k)$('form').insertAdjacentHTML('beforeend','<button type="button" class="back">Back</button>');
   if(focus)$('form').querySelector('h3').focus({preventScroll:true})}
 $('form').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.className==='back'?pick.pop():pick.push(b.textContent);form(true)};form();
