@@ -6,6 +6,11 @@
 <meta name="claude:search" content="منيو إلكتروني تجريبي لمطعم تخيلي اسمه ريحة تنّور. يتغير لونه وأصنافه حسب الفطور والغداء والعشاء، وفيه بحث وأحجام وإضافات وسعرات وسلة طلب برقم الطاولة ونسخة إنجليزية. Demo restaurant QR menu with ordering.">
 <meta name="description" content="منيو إلكتروني تجريبي من Binto design: يتغير حسب الوقت، وفيه بحث وأحجام وسعرات وطلب من الطاولة بالعربي والإنجليزي.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="منيو ريحة تنّور">
+<meta property="og:description" content="منيو إلكتروني تجريبي لمطعم تخيلي، من تصميم Binto design.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bintodesign.net/tannoor/">
+<meta property="og:image" content="https://bintodesign.net/tannoor/og-menu.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&family=Kufam:wght@800;900&display=swap">
@@ -497,7 +502,7 @@ function applySheet(text){
 async function sync(){
  try{const c=new AbortController(),k=setTimeout(()=>c.abort(),8000);
   const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&_=${Date.now()}`,{signal:c.signal});clearTimeout(k);
-  if(!r.ok)throw 0;const x=await r.text();if(applySheet(x))try{localStorage.setItem('tannoor-sheet',x)}catch{}
+  if(!r.ok)throw 0;const x=await r.text();if(framed)return;if(applySheet(x))try{localStorage.setItem('tannoor-sheet',x)}catch{}
  }catch{/* offline or sheet not shared: keep the last prices */}}
 function openPanel(){show(`<h2>${t('panel')}</h2><p class="muted">${t('panelp')}</p>${I.filter(i=>i.t.includes(tm[0])).map(i=>`<div class="pl"><b>${i.n[n()]}</b><input type="number" inputmode="numeric" min="1" max="999" value="${i.s[0][2]}" data-p="${i.id}" aria-label="${t('price')} ${i.n[n()]}"><label><input type="checkbox" data-o="${i.id}" ${off.has(i.id)?'':'checked'}>${t('avail')}</label></div>`).join('')}<div class="act"><button class="qty" data-reset style="padding-inline:16px;font-size:14px">${t('reset')}</button><button class="go" data-see>${t('see')}</button></div>`)}
 function openTables(){show(`<h2>${t('pick')}</h2><p class="muted">${t('pickp')}</p><div class="tables">${Array.from({length:30},(_,k)=>`<button data-tb="${k+1}" aria-pressed="${k+1==table}">${k+1}</button>`).join('')}</div>`)}
@@ -529,8 +534,9 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest('.film,.copy,.of
 {let seen=calm;try{seen=seen||sessionStorage.getItem('tannoor-in');sessionStorage.setItem('tannoor-in',1)}catch{}
 const end=()=>{const i=$('intro');if(!i)return;if(!i.isConnected)return;open(()=>{i.remove();start()},innerWidth/2,innerHeight*.52)};
 if(seen){$('intro').remove();start()}else{$('intro').querySelectorAll('.dots path').forEach((p,k)=>{p.style.animationDelay=.35+k*.09+'s';p.style.setProperty('--a',(k-3)*260+'px')});$('intro').addEventListener('click',end);setTimeout(end,1900)}}
-// Demo only: the prices panel that frames this page sends its rows here.
-if(parent!==window)addEventListener('message',e=>{if(e.source===parent&&typeof e.data?.menuCsv=='string'){$('pan').hidden=true;applySheet(e.data.menuCsv)}});
+// The prices panel that frames this page sends its rows here. The trial panel's rows are the visitor's own, so the sheet must not replace them.
+let framed=false;
+if(parent!==window)addEventListener('message',e=>{if(e.source===parent&&typeof e.data?.menuCsv=='string'){$('pan').hidden=true;framed=!!e.data.demo;applySheet(e.data.menuCsv)}});
 if(SHEET){$('pan').hidden=true;try{const x=localStorage.getItem('tannoor-sheet');if(x)applySheet(x)}catch{}sync();setInterval(()=>document.hidden||sync(),60000);document.addEventListener('visibilitychange',()=>document.hidden||sync())}
 }
 </script>

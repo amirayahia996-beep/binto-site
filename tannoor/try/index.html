@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لوحة أسعار المنيو</title>
+<meta name="claude:search" content="لوحة على الجوال يعدّل منها صاحب المطعم أسعار المنيو الإلكتروني وسعراته ووصف أصنافه ويخفي الأصناف اللي خلصت، مع معاينة المنيو. نسخة تجريبية لمطعم تخيلي بألوان بنتو. Restaurant menu price editor, admin panel demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="جرّبوا لوحة تحكم المنيو">
+<meta property="og:description" content="غيّروا سعر أو أخفوا صنف، وشوفوه يتغير في المنيو. تجربة من Binto design.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bintodesign.net/tannoor/try/">
+<meta property="og:image" content="https://bintodesign.net/tannoor/og-panel.jpg">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--teal:#0b3d3f;--deep:#062b2c;--mid:#2f6b6e;--gold:#c8a24a;--gold2:#d9b153;--cream:#f6f2ed;--sand:#e7dccb;--rose:#cfa2a2;--ink:#0b2f31;--soft:#526b6b;--bad:#9c3b3b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:132px;background:var(--cream)}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 16px/1.5 Tajawal,Tahoma,sans-serif;color-scheme:light;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+button,input,a{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;min-height:44px}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--gold2);color:var(--deep);font-weight:800;border-radius:14px;padding:0 20px;min-height:50px}
+.line{border:1.500px solid currentColor;border-radius:14px;padding:0 18px;min-height:50px;font-weight:700}
+.link{text-decoration:underline;text-underline-offset:4px;font-weight:700;padding:0 6px}
+
+/* login */
+#login{min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:26px;padding:24px 16px;background:var(--teal);color:#fff;text-align:center}
+#login .mark{width:112px;height:112px;border-radius:28px;background:var(--cream);display:grid;place-items:center}
+#login .mark img{width:84px}
+#login h1{font-size:34px;font-weight:800;line-height:1.15}
+#login form{display:grid;gap:14px;width:min(320px,86vw)}
+#login label{font-size:17px;color:#d6e4e2}
+#pin{width:100%;height:64px;text-align:center;font-size:30px;font-weight:700;letter-spacing:.3em;direction:ltr;border:0;border-radius:16px;background:#fff;color:var(--ink)}
+#perr{color:#ffd3d0;min-height:24px}
+.hint{font-size:15px;color:#d6e4e2}
+
+/* panel */
+header{background:var(--teal);color:#fff}
+.top{display:flex;align-items:center;gap:12px;padding:16px;max-width:820px;margin:auto}
+.top div{flex:1}
+.top h1{font-size:25px;font-weight:800;line-height:1.2}
+.top p{font-size:15px;color:#d6e4e2}
+.top .line{min-height:44px;color:var(--gold2);display:inline-flex;align-items:center;text-decoration:none}
+.tools{position:sticky;top:0;margin-top:-1px;z-index:3;background:var(--teal);color:#fff;padding:0 0 12px}
+.tools>*{max-width:820px;margin:auto;padding-inline:16px}
+#q{width:100%;height:48px;border:0;border-radius:14px;padding:0 16px;background:#fff;color:var(--ink);font-size:17px}
+#cats{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+#cats button{flex:none;padding:0 15px;border-radius:22px;background:#ffffff1f;font-weight:700}
+#cats [aria-pressed=true]{background:var(--cream);color:var(--teal)}
+main{max-width:820px;margin:auto;padding:8px 16px 150px}
+h2{font-size:21px;font-weight:800;margin:24px 0 4px}
+.it{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding-block:14px;border-bottom:1px solid var(--sand)}
+.it>img{width:60px;height:60px;object-fit:contain}
+.it b{font-size:18px;font-weight:700;line-height:1.3}
+.it .st{font-size:14px;color:var(--soft)}
+.off .st{color:var(--bad);font-weight:700}
+.off>img{filter:grayscale(1);opacity:.5}
+.pr{grid-column:2/4;display:flex;gap:10px;margin-top:6px}
+.pr label{flex:0 1 170px;font-size:14px;color:var(--soft)}
+.fld{display:flex;align-items:center;background:#fff;border:1.500px solid #c9bda9;border-radius:12px;padding-inline-end:12px;margin-top:2px}
+.fld:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px #0b3d3f2e}
+.fld input{flex:1;width:100%;height:48px;border:0;background:none;outline:0;font-size:20px;font-weight:700;padding:0 12px;color:var(--ink)}
+.chg .fld{border-color:var(--gold);background:#fff6df}
+.err .fld{border-color:var(--bad);background:#fff0ee}
+.was{display:block;font-size:14px;color:#76591a}
+.err .was{color:var(--bad)}
+.sw{display:grid;place-items:center;width:64px}
+.sw input{appearance:none;margin:0;width:58px;height:34px;border-radius:17px;background:#b9ada0;position:relative;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.sw input:checked{background:var(--mid)}.sw input:checked::after{inset-inline-start:28px}
+.more{grid-column:1/4;display:flex;align-items:center;gap:10px;width:100%;padding:0;text-align:start;font-weight:700;color:var(--mid)}
+.more span{white-space:nowrap;color:var(--soft);font-weight:500;font-size:15px}
+.more::after{content:"";width:9px;height:9px;border:solid var(--mid);border-width:0 2.500px 2.500px 0;rotate:45deg;margin:-5px 0 0 6px;order:3}.more[aria-expanded=true]::after{rotate:225deg;margin-top:5px}
+.more b{flex:none;margin-inline-end:auto;font-size:16px!important}
+.det{grid-column:1/4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;background:#fffaf2;border:1px solid var(--sand);border-radius:16px;padding:14px}
+.det label{font-size:14px;color:var(--soft)}.det .full{grid-column:1/3}
+.det .fld input{font-size:17px}.det .en input,.det .en textarea{direction:ltr;text-align:left}
+.fld textarea,.fld select{flex:1;width:100%;border:0;background:none;outline:0;font:500 17px/1.5 Tajawal,Tahoma,sans-serif;color:var(--ink);padding:10px 12px;resize:vertical}
+.fld select{height:48px;padding-block:0}.fld:has(textarea,select){padding-inline-end:0}
+.det .chk{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;font-size:17px;color:var(--ink);min-height:44px;cursor:pointer}.chk input{width:24px;height:24px;accent-color:var(--teal);margin:0}.chk .was{flex-basis:100%}
+.tip{color:var(--soft);font-size:15px}
+.none{padding:40px 0;text-align:center;color:var(--soft)}
+.foot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding-top:26px;color:var(--soft);font-size:15px}
+#bar{position:fixed;inset:auto 0 0;z-index:4;background:var(--deep);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+#bar>div{max-width:788px;margin:auto;display:flex;gap:10px;align-items:center}
+#bar p{flex:1;font-weight:700;line-height:1.35}
+dialog{border:0;padding:0;color:var(--ink);background:var(--cream);width:100%;max-width:520px;margin:auto auto 0;border-radius:24px 24px 0 0;max-height:88dvh;overflow:auto}
+dialog::backdrop{background:#062b2cb3}
+#rev{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+#rev h2{margin:0 0 8px;font-size:24px}
+#rows>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--sand)}
+#rows s{color:var(--soft);font-weight:500}
+#rows small{flex-basis:100%;font-size:14px;color:var(--bad);font-weight:700}
+.act{display:flex;gap:10px;margin-top:18px}.act .btn{flex:1}
+#rerr{color:var(--bad);font-weight:700;margin-top:12px}
+#view{display:none}
+.showmenu #view{display:grid;grid-template-rows:auto 1fr;position:fixed;inset:0;z-index:9;background:var(--deep);color:#fff}
+.showmenu{overflow:hidden}
+#view div{display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
+#view iframe{width:100%;height:100%;border:0;background:#fff}
+@media(min-width:1080px){
+#app{display:grid;grid-template-columns:minmax(0,1fr) 430px}
+#view,.showmenu #view{display:grid;grid-template-rows:auto 1fr;position:sticky;inset:0 auto auto;height:100dvh;background:var(--deep);color:#fff;padding:14px 20px 20px;z-index:5}
+#view iframe{border-radius:30px;border:8px solid #000}
+#shut,#see{display:none!important}#bar{inset-inline-end:430px}
+dialog{margin:auto;border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section id="login">
+  <div class="mark"><img src="../panel/logo.webp" alt="Binto design"></div>
+  <div><h1 data-name></h1><p class="hint">لوحة أسعار المنيو</p></div>
+  <form id="lf"><label for="pin">الرقم السري</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12"><button class="btn" id="go">دخول</button><p id="perr" role="alert"></p></form>
+  <p class="hint" id="demo" hidden></p>
+</section>
+
+<div id="app" hidden>
+  <div>
+    <header><div class="top"><div><h1 data-name></h1><p id="sub"></p></div><button class="line" id="see">شوف المنيو</button></div></header>
+    <div class="tools"><div><input id="q" type="search" placeholder="ابحث عن صنف" aria-label="ابحث عن صنف" autocomplete="off"></div><div id="cats" role="group" aria-label="الأقسام"></div></div>
+    <main><div id="list"></div><div class="foot"><span id="note"></span><button class="link" id="out">خروج</button></div></main>
+    <div id="bar" hidden><div><p id="msg" role="status"></p><button class="line" id="undo"></button><button class="btn" id="save">مراجعة وحفظ</button></div></div>
+  </div>
+  <aside id="view" aria-label="معاينة المنيو"><div><b>المنيو الآن</b><button class="link" id="shut">رجوع للأسعار</button></div><iframe id="fr" title="المنيو"></iframe></aside>
+</div>
+<dialog id="dlg" aria-labelledby="rh"><div id="rev"><h2 id="rh">تأكيد التعديلات</h2><div id="rows"></div><p id="rerr" role="alert"></p><div class="act"><button class="line" id="back">رجوع</button><button class="btn" id="ok">حفظ في المنيو</button></div></div></dialog>
+
+<script src="config.js"></script>
+<script>
+{
+const C=window.PANEL,$=i=>document.getElementById(i),DEMO=!C.api,KEY='menu-panel:'+(C.api||'demo');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch{return d}};
+const put=(k,v)=>{try{v==null?localStorage.removeItem(KEY+k):localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}};
+// rows: as saved, fields below. draft: {id:{field:value}} holds only fields that differ (numbers and text as typed).
+let rows=[],draft={},token=get(':token',null),cat='all',last=null,note='';
+const opened=new Set(),second=f=>f=='p2'||f=='kcal2'||f=='caf2',item=id=>C.items[id]||['other',''],row=id=>rows.find(r=>r.id==id);
+// Accepts Arabic digits and decimal separators. Returns 0 when it is not a usable price.
+const num=v=>{const s=String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').trim();const n=/^\d+(\.\d{1,2})?$/.test(s)?+s:0;return n>0&&n<10000?n:0};
+const TEXT={name:60,nameEn:60,desc:220,descEn:220},BOOL=['on','salt'],BADGES=['','الأكثر طلبًا','جديد','حار'];
+const NAMES={kcal:'السعرات',caf:'الكافيين',name:'اسم الصنف',desc:'الوصف',badge:'الشارة',salt:'عالي الملح',nameEn:'الاسم بالإنجليزي',descEn:'الوصف بالإنجليزي'};
+const COLS=['name','p','p2','on','id','kcal','kcal2','desc','badge','salt','caf','caf2','nameEn','descEn'];
+// The value to store, or undefined when what was typed cannot be saved.
+function norm(f,v){
+  if(BOOL.includes(f))return !!v;
+  if(f=='badge')return BADGES.includes(v)?v:'';
+  if(TEXT[f]){const s=String(v??'').replace(/[<>"`]/g,'').replace(/\s+/g,' ').trim().replace(/^[=+\-@\s]+/,'').slice(0,TEXT[f]);return s||(f=='name'||f=='desc'?undefined:'')}
+  if(f=='p'||f=='p2')return num(v)||undefined;
+  const s=String(v??'').trim();if(!s)return f.startsWith('caf')?null:undefined;
+  const n=num(s);return n?(Number.isInteger(n)?n:undefined):/^[0٠]$/.test(s)?0:undefined;
+}
+const val=(r,f)=>draft[r.id]?.[f]??r[f];
+const size=(r,f)=>r.p2==null?'':item(r.id)[2]?.[+second(f)]||(second(f)?'الحجم الثاني':'الحجم الأول');
+const label=(r,f)=>f=='p'||f=='p2'?size(r,f)||'السعر':NAMES[f.replace('2','')]+(/^(kcal|caf)/.test(f)&&size(r,f)?'، '+size(r,f):'');
+const count=n=>n==1?'تعديل واحد':n==2?'تعديلين':n<11?n+' تعديلات':n+' تعديل';
+const changes=()=>rows.flatMap(r=>Object.entries(draft[r.id]||{}).map(([f,v])=>({r,f,v})));
+
+/* data: Apps Script when api is set, this browser otherwise */
+async function call(a,body={}){
+  if(DEMO){
+    if(a=='login'&&body.pin!=C.demoPin)return{ok:false,error:'pin'};
+    const old=get(':rows',[]);let d=C.demo.map(r=>{const o=old.find(x=>x.id==r.id);if(!o)return r;if('desc' in o||'nameEn' in o)return{...r,...o};return{...r,p:o.p,p2:o.p2,on:o.on}}); // rows saved before details existed keep their prices
+    if(a=='save'){d=d.map(r=>({...r,...body.changes.find(c=>c.id==r.id)}));put(':rows',d)}
+    return{ok:true,token:'demo',rows:d};
+  }
+  const c=new AbortController(),k=setTimeout(()=>c.abort(),25000);
+  // text/plain keeps this a simple request: Apps Script does not answer CORS preflights
+  try{const r=await fetch(C.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a,token,...body}),signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}
+  finally{clearTimeout(k)}
+}
+
+/* menu preview */
+const csv=()=>[COLS,...rows.map(r=>COLS.map(f=>BOOL.includes(f)?(r[f]?'نعم':'لا'):r[f]??''))].map(l=>l.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+const feed=()=>$('fr').contentWindow?.postMessage({menuCsv:csv(),demo:DEMO},'*');
+$('fr').addEventListener('load',feed);
+const wide=matchMedia('(min-width:1080px)');
+const frame=()=>{if(!$('fr').getAttribute('src'))$('fr').src=C.menu};
+wide.addEventListener('change',()=>wide.matches&&!$('app').hidden&&frame());
+
+/* drawing */
+function stateText(r){
+  if(!val(r,'on'))return 'مخفي من المنيو';
+  const gone=(C.needs?.[r.id]||[]).map(row).filter(x=>x&&!val(x,'on'));
+  return gone.length?'مخفي لأن '+gone[0].name+' خلص':'ظاهر في المنيو';
+}
+const wrap=(r,f,c,inner)=>`<label data-f="${f}" class="${c}">${esc(label(r,f))}<span class="fld">${inner}</span><span class="was"></span></label>`;
+const attr=(r,f)=>`id="${f}-${esc(r.id)}" data-id="${esc(r.id)}" data-f="${f}"`;
+function details(r){
+  const k=item(r.id)[0],two=r.p2!=null,ed=f=>f.endsWith('En')?'full en':'full',
+  nums=(f,u)=>[f,...(two?[f+2]:[])].map(x=>wrap(r,x,'',`<input ${attr(r,x)} inputmode="numeric" autocomplete="off" maxlength="5" value="${esc(val(r,x))}">${u}`)).join(''),
+  text=f=>wrap(r,f,ed(f),`<input ${attr(r,f)} autocomplete="off" maxlength="${TEXT[f]}" value="${esc(val(r,f))}">`),
+  area=f=>wrap(r,f,ed(f),`<textarea ${attr(r,f)} rows="3" maxlength="${TEXT[f]}">${esc(val(r,f))}</textarea>`),
+  plain=k!='offer'&&k!='extra';
+  return (k=='offer'?'':nums('kcal','سعرة'))+text('name')+(plain?area('desc')+wrap(r,'badge','',`<select ${attr(r,'badge')}>${BADGES.map(b=>`<option value="${b}" ${b==(val(r,'badge')||'')?'selected':''}>${b||'بدون شارة'}</option>`).join('')}</select>`)+`<label data-f="salt" class="chk"><input type="checkbox" ${attr(r,'salt')} ${val(r,'salt')?'checked':''}>عالي الملح<span class="was"></span></label>`+(k=='drink'||r.caf!=null?nums('caf','ملجم'):''):'')
+   +(C.english?text('nameEn')+(plain?area('descEn'):''):'')+(k=='offer'?'<p class="tip full">سعرات العرض تنحسب تلقائيًا من أصنافه.</p>':plain?'<p class="tip full">دقائق المشي تنحسب تلقائيًا من السعرات.</p>':'');
+}
+const moreText=r=>item(r.id)[0]=='offer'?'':[r.kcal,r.p2!=null?r.kcal2:null].filter(v=>v!=null).join(' / ')+' سعرة';
+const field=(r,f)=>`<label data-f="${f}">${esc(label(r,f))}<span class="fld"><input id="${f}-${esc(r.id)}" data-id="${esc(r.id)}" data-f="${f}" inputmode="decimal" autocomplete="off" maxlength="7" value="${esc(val(r,f))}" aria-label="${esc(r.name+'، '+label(r,f))}">ريال</span><span class="was"></span></label>`;
+function list(){
+  const q=$('q').value.trim().replace(/[أإآ]/g,'ا'),hit=r=>!q||r.name.replace(/[أإآ]/g,'ا').includes(q);
+  const cats=[...C.cats,['other','أصناف أخرى']];
+  $('list').innerHTML=cats.map(([k,n])=>{
+    const g=rows.filter(r=>(cats.some(c=>c[0]==item(r.id)[0])?item(r.id)[0]:'other')==k&&hit(r)&&(q||cat=='all'||cat==k||cat=='off'&&!r.on));
+    return g.length?`<section><h2>${esc(n)}</h2>${k=='extra'?'<p class="tip">أي تعديل هنا يظهر في كل صنف فيه هذي الإضافة.</p>':''}${g.map(r=>`<div class="it" data-row="${esc(r.id)}">${item(r.id)[1]?`<img src="${esc(C.img)}${esc(item(r.id)[1])}.webp" alt="" loading="lazy" width="60" height="60">`:'<span></span>'}<div><b>${esc(r.name)}</b><div class="st"></div></div><label class="sw"><input type="checkbox" role="switch" id="on-${esc(r.id)}" data-id="${esc(r.id)}" data-f="on" ${val(r,'on')?'checked':''} aria-label="${esc(r.name)} متوفر"></label><div class="pr">${field(r,'p')}${r.p2!=null?field(r,'p2'):''}</div><button class="more" id="more-${esc(r.id)}" data-more="${esc(r.id)}" aria-expanded="${opened.has(r.id)}"><b>${item(r.id)[0]=='offer'?'تعديل الاسم':item(r.id)[0]=='extra'?'السعرات والاسم':'السعرات والتفاصيل'}</b><span>${moreText(r)}</span></button>${opened.has(r.id)?`<div class="det">${details(r)}</div>`:''}</div>`).join('')}</section>`:'';
+  }).join('')||`<p class="none">${q?'ما لقينا صنف بهذا الاسم. جرّب اسم أقصر.':'كل الأصناف ظاهرة في المنيو.'}</p>`;
+  marks();
+}
+function chips(){
+  const off=rows.filter(r=>!r.on).length;
+  if(cat=='off'&&!off)cat='all';
+  $('cats').innerHTML=[['all','الكل'],...(off?[['off',`المخفية ${off}`]]:[]),...C.cats].map(([k,n])=>`<button data-cat="${k}" aria-pressed="${k==cat}">${esc(n)}</button>`).join('');
+}
+function marks(){
+  document.querySelectorAll('[data-row]').forEach(e=>{
+    const r=row(e.dataset.row),s=stateText(r);e.classList.toggle('off',s!='ظاهر في المنيو');e.querySelector('.st').textContent=s;
+    e.querySelectorAll('[data-f]').forEach(l=>{if(l.tagName!='LABEL')return;const f=l.dataset.f,v=draft[r.id]?.[f],bad=v!==undefined&&norm(f,v)===undefined;
+      l.classList.toggle('chg',v!==undefined&&!bad);l.classList.toggle('err',bad);l.querySelector('[data-id]').setAttribute('aria-invalid',bad);
+      l.querySelector('.was').textContent=bad?(TEXT[f]?'لا يمكن تركه فارغ':'اكتب رقم صحيح'):v===undefined?'':TEXT[f]||BOOL.includes(f)||r[f]==null||r[f]===''?'تغيّر':'كان '+r[f]});
+  });
+  const n=changes().length;
+  $('bar').hidden=!n&&!note;$('save').hidden=!n;
+  $('undo').textContent=n?'إلغاء':'تراجع';$('undo').hidden=!n&&!last;
+  $('msg').textContent=n?count(n)+' لم تُحفظ':note;
+  $('sub').textContent=`${rows.filter(r=>!/^(offer|extra)-/.test(r.id)).length} صنف، ${rows.filter(r=>!r.on).length||'لا يوجد'} مخفي`;
+}
+const all=()=>{chips();list();feed()};
+function set(id,f,v){
+  const r=row(id),same=norm(f,v)===(r[f]??norm(f,r[f]));
+  const d={...draft[id]};same?delete d[f]:d[f]=v;
+  Object.keys(d).length?draft[id]=d:delete draft[id];
+  note='';last=null;put(':draft',draft);marks();
+}
+function use(d){
+  rows=d.rows;if(d.token){token=d.token;put(':token',token)}
+  for(const id in draft){const r=row(id);if(!r){delete draft[id];continue}for(const f in draft[id])if(norm(f,draft[id][f])===(r[f]??norm(f,r[f])))delete draft[id][f];if(!Object.keys(draft[id]).length)delete draft[id]}
+}
+function enter(d){draft=get(':draft',{});use(d);$('login').hidden=true;$('app').hidden=false;all();if(wide.matches)frame()}
+function leave(m=''){token=null;put(':token',null);rows=[];$('app').hidden=true;$('login').hidden=false;$('perr').textContent=m;$('pin').value='';document.body.classList.remove('showmenu')}
+
+/* saving */
+async function send(list){
+  const by={};for(const {r,f,v} of list)(by[r.id]??={id:r.id})[f]=norm(f,v);
+  return call('save',{changes:Object.values(by)});
+}
+const fail=e=>({pin:'الرقم السري غير صحيح.',locked:'محاولات كثيرة. حاول بعد 10 دقائق.',busy:'فيه تعديل ثاني ينحفظ الآن. حاول بعد لحظات.'}[e]||'ما وصل الحفظ. تعديلاتك باقية هنا، تأكد من الإنترنت وحاول مرة ثانية.');
+async function busy(b,t,fn){const o=b.textContent;b.disabled=true;b.textContent=t;try{return await fn()}catch{return{ok:false,error:'net'}}finally{b.disabled=false;b.textContent=o}}
+function review(){
+  const bad=changes().find(c=>norm(c.f,c.v)===undefined);
+  if(bad){$('q').value='';cat='all';if(!/^p2?$/.test(bad.f))opened.add(bad.r.id);chips();list();$(bad.f+'-'+bad.r.id)?.focus();return}
+  $('rerr').textContent='';
+  $('rows').innerHTML=changes().map(({r,f,v})=>{
+    const x=norm(f,v),n=/^(p|kcal|caf)2?$/.test(f),j=n&&r[f]>0&&x!=null&&Math.abs(x-r[f])/r[f]>=.5,u=f[0]=='p'?'ريال':f[0]=='k'?'سعرة':'ملجم',what=f=='on'||f=='p'&&r.p2==null?'':label(r,f);
+    return `<div><b>${esc(r.name)}${what?' ('+esc(what)+')':''}</b><span>${f=='on'?(v?'يرجع للمنيو':'يختفي من المنيو'):n?`${r[f]==null?'':`<s>${r[f]}</s> ← `}<b>${x==null?'بدون':x+' '+u}</b>`:f=='salt'?(x?'تظهر العلامة':'تختفي العلامة'):esc(x||'بدون')}</span>${j?'<small>الفرق كبير عن الرقم الحالي، تأكد من الرقم.</small>':''}</div>`}).join('');
+  $('dlg').showModal();
+}
+$('ok').addEventListener('click',async()=>{
+  const list=changes(),old=list.map(({r,f})=>({r:{id:r.id},f,v:r[f]}));
+  const d=await busy($('ok'),'جاري الحفظ…',()=>send(list));
+  if(!d.ok){if(d.error=='auth'){$('dlg').close();return leave('انتهت الجلسة. ادخل مرة ثانية، وتعديلاتك باقية.')}$('rerr').textContent=fail(d.error);return}
+  draft={};put(':draft',null);use(d);last=old;note=DEMO?'انحفظت وظهرت في المنيو.':'انحفظت. تظهر في المنيو خلال دقيقة تقريبًا.';$('dlg').close();all();
+});
+$('undo').addEventListener('click',async()=>{
+  if(changes().length){draft={};put(':draft',null);note='';list();return}
+  if(!last)return;
+  const d=await busy($('undo'),'لحظة…',()=>send(last));
+  if(!d.ok){if(d.error=='auth')return leave('انتهت الجلسة. ادخل مرة ثانية.');$('msg').textContent='ما تم التراجع. حاول مرة ثانية.';return}
+  last=null;use(d);note='رجعت الأسعار السابقة.';all();
+});
+
+/* events */
+$('lf').addEventListener('submit',async e=>{
+  e.preventDefault();$('perr').textContent='';
+  const pin=$('pin').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();if(!pin)return $('pin').focus();
+  const d=await busy($('go'),'جاري الدخول…',()=>call('login',{pin}));
+  if(d.ok)enter(d);else{$('perr').textContent=d.error=='net'?'ما قدرنا نوصل للوحة. تأكد من الإنترنت.':fail(d.error);$('pin').select()}
+});
+$('list').addEventListener('input',e=>{const i=e.target,{id,f}=i.dataset;if(f)set(id,f,BOOL.includes(f)?i.checked:i.value)});
+$('list').addEventListener('focusin',e=>{if(e.target.inputMode=='decimal')e.target.select()});
+$('list').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.inputMode=='decimal')e.target.blur()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(!b)return;const id=b.dataset.more;opened.has(id)?opened.delete(id):opened.add(id);const o=opened.has(id);b.setAttribute('aria-expanded',o);if(o){b.insertAdjacentHTML('afterend',`<div class="det">${details(row(id))}</div>`);marks()}else b.nextElementSibling.remove()});
+$('q').addEventListener('input',list);
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;$('q').value='';$('cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));list();const y=$('list').offsetTop-140;if(scrollY>y)scrollTo(0,y)});
+$('save').addEventListener('click',review);$('back').addEventListener('click',()=>$('dlg').close());
+$('see').addEventListener('click',()=>{frame();document.body.classList.add('showmenu')});
+$('shut').addEventListener('click',()=>document.body.classList.remove('showmenu'));
+$('out').addEventListener('click',()=>{if(!DEMO)call('logout').catch(()=>{});leave()});
+
+document.querySelectorAll('[data-name]').forEach(e=>e.textContent=C.name);
+$('note').textContent='إضافة صنف جديد أو صورة تكون عن طريق Binto design.';
+if(DEMO){$('demo').hidden=false;$('demo').textContent=`جرّبوا براحتكم، التعديلات تظهر لكم وحدكم. الرقم السري: ${C.demoPin}`}
+if(token)call('read').then(d=>d.ok?enter(d):leave()).catch(()=>{$('perr').textContent='ما قدرنا نوصل للوحة. تأكد من الإنترنت.'});
+}
+</script>
+</body>
+</html>

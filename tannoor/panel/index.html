@@ -174,7 +174,7 @@ async function call(a,body={}){
 
 /* menu preview */
 const csv=()=>[COLS,...rows.map(r=>COLS.map(f=>BOOL.includes(f)?(r[f]?'نعم':'لا'):r[f]??''))].map(l=>l.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-const feed=()=>$('fr').contentWindow?.postMessage({menuCsv:csv()},'*');
+const feed=()=>$('fr').contentWindow?.postMessage({menuCsv:csv(),demo:DEMO},'*');
 $('fr').addEventListener('load',feed);
 const wide=matchMedia('(min-width:1080px)');
 const frame=()=>{if(!$('fr').getAttribute('src'))$('fr').src=C.menu};
@@ -290,7 +290,7 @@ $('out').addEventListener('click',()=>{if(!DEMO)call('logout').catch(()=>{});lea
 
 document.querySelectorAll('[data-name]').forEach(e=>e.textContent=C.name);
 $('note').textContent='إضافة صنف جديد أو صورة تكون عن طريق Binto design.';
-if(DEMO){$('demo').hidden=false;$('demo').textContent=`نسخة تجريبية لمطعم تخيلي. الرقم السري: ${C.demoPin}`}
+if(DEMO){$('demo').hidden=false;$('demo').textContent=`جرّبوا براحتكم، التعديلات تظهر لكم وحدكم. الرقم السري: ${C.demoPin}`}
 if(token)call('read').then(d=>d.ok?enter(d):leave()).catch(()=>{$('perr').textContent='ما قدرنا نوصل للوحة. تأكد من الإنترنت.'});
 }
 </script>
