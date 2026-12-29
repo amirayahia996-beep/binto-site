@@ -1,6 +1,6 @@
 {
 /* صفحة صوتك: الأسعار والكميات هنا، وأي تعديل ينعكس على الصفحة كلها */
-const WA='966534189330',M=3,OFF=.15;
+const WA='966534189330';
 const PLANS=[
  {id:'presence',name:'الحضور',price:790,text:4,design:3,carousel:1,slides:5,sess:1,mins:30,plan:'مبسطة',sched:'اختيارية',report:'',say:'بداية منتظمة!',fit:'للمدير الذي يريد بداية مهنية منتظمة.',has:['أسئلة دورية بالصوت أو الكتابة','خطة محتوى مبسطة','كتابة المنشورات ومراجعتها','بانر لينكدإن']},
  {id:'influence',name:'التأثير',price:1190,text:5,design:5,carousel:2,slides:6,sess:1,mins:45,plan:'شهرية',sched:'اختيارية',report:'',say:'صوتك صار أوضح!',fit:'لمن يريد حضورًا مستمرًا ومحتوى متنوعًا.',has:['أسئلة دورية وجلسة حوار أطول','خطة محتوى شهرية','كتابة المنشورات ومراجعتها','بانر لينكدإن','جدولة اختيارية']},
@@ -58,28 +58,26 @@ let topic=0,lang='ar',run=0;
  p.onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);ev('identity',{label:PALS[k][0]})}};arrows(p,PALS.length,()=>k,go);go(0)}
 
 // الباقات
-let cur=1,term=1;
-const three=p=>{const base=p*M,total=Math.round(base*(1-OFF));return{base,total,month:Math.round(total/M),save:base-total}},posts=p=>p.text+p.design+p.carousel;
-const doors=$('doors'),seg=$('seg');
+let cur=1;
+const posts=p=>p.text+p.design+p.carousel;
+const doors=$('doors');
 const sess=p=>`${p.sess===2?'جلستان':'جلسة'} ${p.mins} دقيقة`;
 doors.innerHTML=PLANS.map((p,i)=>`<button class="door" type="button" role="radio" data-i="${i}" aria-label="باقة ${p.name}"><i aria-hidden="true"></i><b>${p.name}</b><strong></strong><span></span></button>`).join('');
-seg.innerHTML=`<button type="button" role="radio" data-t="1">شهري</button><button type="button" role="radio" data-t="${M}">${M} أشهر <em>وفر ${OFF*100}%</em></button>`;
 const board=p=>{const R=[['text','نصية',p.text],['design','بتصميم',p.design],['carousel','كاروسيل',p.carousel],['mic',p.sess===2?'جلستا حوار':'جلسة حوار',p.sess]];
  $('pb').innerHTML=`<h3>شكل شهرك<span>${posts(p)} ${posts(p)>10?'منشورًا':'منشورات'} بلغتين</span></h3>`+R.map(([k,l,n])=>`<div class="row"><p><b>${n}</b>${l}</p><div class="tiles">${Array.from({length:n},(_,i)=>`<i class="t ${k}" style="--i:${i}"></i>`).join('')}</div></div>`).join('')+`<div class="plats"><span>عربي + إنجليزي</span><span>الكاروسيل حتى ${p.slides} شرائح</span><span>${p.mins} دقيقة للجلسة</span></div>`};
 const ROWS=[['المنشورات',posts],['نصية',p=>p.text],['بتصميم',p=>p.design],['كاروسيل',p=>`${p.carousel}<small>حتى ${p.slides} شرائح</small>`],['جلسات الحوار',p=>`${p.sess}<small>${p.mins} دقيقة</small>`],['عربي وإنجليزي',()=>1],['بانر لينكدإن',()=>1],['الهوية المهنية',()=>'<small>إضافة 390 مرة واحدة</small>'],['خطة المحتوى',p=>p.plan],['الجدولة',p=>p.sched],['تقرير أداء',p=>p.report||0]];
 const cell=(v,r)=>v===1&&/^(عربي|بانر)/.test(r)?'<span class="yes" role="img" aria-label="مشمول">✓</span>':v===0?'<span role="img" aria-label="غير مشمول">—</span>':v;
-const paint=()=>{const p=PLANS[cur],t=three(p.price),q=term!==1;pickOne(seg,q?1:0);
- [...doors.children].forEach((b,k)=>{const x=PLANS[k].price,y=three(x);b.querySelector('strong').textContent=num(q?y.month:x);b.querySelector('span').innerHTML='ريال / شهر'+(q?`<br>الإجمالي ${num(y.total)}`:'')});
- $('pc').innerHTML=q?`<b>${num(t.total)} ريال</b> لثلاثة أشهر بدل <s>${num(t.base)}</s>، توفّر ${num(t.save)}`:`<b>${num(p.price)} ريال شهريًا</b>`;
- $('bp').textContent=q?`${num(t.total)} ريال / ${M} أشهر`:`${num(p.price)} ريال / شهر`;
- $('pw').href=$('bw').href=wa(`السلام عليكم، أبغى باقة ${p.name} من خدمة صوتك (${q?`لمدة ${M} أشهر بخصم ${OFF*100}%، الإجمالي ${num(t.total)} ريال`:`${num(p.price)} ريال شهرياً`}).`);
- $('vat').textContent=(q?'خصم 15% عند سداد ثلاثة أشهر متتالية كاملة مقدمًا. ':'')+'الأسعار نهائية، ولا تُضاف عليها ضريبة.';
+const paint=()=>{const p=PLANS[cur];
+ [...doors.children].forEach((b,k)=>{b.querySelector('strong').textContent=num(PLANS[k].price);b.querySelector('span').textContent='ريال / شهر'});
+ $('pc').innerHTML=`<b>${num(p.price)} ريال شهريًا</b>`;
+ $('bp').textContent=`${num(p.price)} ريال / شهر`;
+ $('pw').href=$('bw').href=wa(`السلام عليكم، أبغى باقة ${p.name} من خدمة صوتك (${num(p.price)} ريال شهرياً).`);
+ $('vat').textContent='الأسعار نهائية، ولا تُضاف عليها ضريبة.';
  const on=k=>k===cur?' class="on"':'';
- $('ct').innerHTML=`<caption class="vh">مقارنة باقات صوتك</caption><thead><tr><td></td>${PLANS.map((p,k)=>`<th scope="col"${on(k)}><button type="button" data-i="${k}" aria-pressed="${k===cur}" aria-label="اختيار باقة ${p.name}"><b>${p.name}</b><span>${num(q?three(p.price).month:p.price)}</span></button></th>`).join('')}</tr></thead><tbody>${ROWS.map(r=>`<tr><th scope="row">${r[0]}</th>${PLANS.map((p,k)=>`<td${on(k)}>${cell(r[1](p),r[0])}</td>`).join('')}</tr>`).join('')}</tbody>`};
+ $('ct').innerHTML=`<caption class="vh">مقارنة باقات صوتك</caption><thead><tr><td></td>${PLANS.map((p,k)=>`<th scope="col"${on(k)}><button type="button" data-i="${k}" aria-pressed="${k===cur}" aria-label="اختيار باقة ${p.name}"><b>${p.name}</b><span>${num(p.price)}</span></button></th>`).join('')}</tr></thead><tbody>${ROWS.map(r=>`<tr><th scope="row">${r[0]}</th>${PLANS.map((p,k)=>`<td${on(k)}>${cell(r[1](p),r[0])}</td>`).join('')}</tr>`).join('')}</tbody>`};
 const show=(i,user)=>{cur=i;const p=PLANS[i];pickOne(doors,i);board(p);$('pn').textContent='باقة '+p.name;$('bn').textContent='باقة '+p.name;$('pf').textContent=p.fit;
  $('ph').innerHTML=p.has.map(h=>`<li>${h}</li>`).join('');$('pw').lastElementChild.textContent='اطلب باقة '+p.name;$('pw').dataset.label=$('bw').dataset.label=p.id;$('s1').dataset.slot=p.say;paint();if(user){hop();place();ev('plan_view',{label:p.id})}};
 doors.onclick=e=>{const b=e.target.closest('.door');if(b)show(+b.dataset.i,1)};arrows(doors,3,()=>cur,k=>show(k,1));
-const setTerm=t=>{term=t;paint();ev('term',{label:t})};seg.onclick=e=>{const b=e.target.closest('button');if(b)setTerm(+b.dataset.t)};arrows(seg,2,()=>term===1?0:1,k=>setTerm(k?M:1));
 $('ct').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i,1);$('ct').querySelector(`[data-i="${cur}"]`).focus({preventScroll:true})}};
 
 // شريط الطلب
