@@ -38,3 +38,7 @@
   X-Robots-Tag: noindex, nofollow
 /en/sawtak.html
   X-Robots-Tag: noindex, nofollow
+/tannoor
+  X-Robots-Tag: noindex, nofollow
+/tannoor/*
+  X-Robots-Tag: noindex, nofollow
