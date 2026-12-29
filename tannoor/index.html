@@ -315,7 +315,7 @@ const O={breakfast:{n:['فطور لشخصين','Breakfast for two'],i:[['platter
 const SALT='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 7h8l2 10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM6 6a4 4 0 0 1 8 0z"/></svg>';
 const base=Object.fromEntries(I.map(i=>[i.id,i.s.map(z=>z[2])]));
 // Google Sheet ID that drives prices and availability. Empty: the prices written above, with the on-page demo panel.
-const SHEET='';
+const SHEET='1PeZZExu9x7UcSWSyNoHukNhHxtRT9rULriCavNfhhHM';
 let gone=new Set(),off=new Set(),L='ar',tm,cart=[],table=7,note='',cur=null;
 const n=()=>L=='ar'?0:1,t=k=>T[L][k],walk=k=>Math.round(k/4.5);
 const img=(id,c='',e=1)=>`<img src="img/${id}.webp" alt="" class="${c}" width="480" height="480" ${e?'loading="lazy"':''}>`;

@@ -128,7 +128,7 @@ dialog{margin:auto;border-radius:24px}
 </div>
 <dialog id="dlg" aria-labelledby="rh"><div id="rev"><h2 id="rh">تأكيد التعديلات</h2><div id="rows"></div><p id="rerr" role="alert"></p><div class="act"><button class="line" id="back">رجوع</button><button class="btn" id="ok">حفظ في المنيو</button></div></div></dialog>
 
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script>
 {
 const C=window.PANEL,$=i=>document.getElementById(i),DEMO=!C.api,KEY='menu-panel:'+(C.api||'demo');
@@ -174,7 +174,7 @@ async function call(a,body={}){
 
 /* menu preview */
 const csv=()=>[COLS,...rows.map(r=>COLS.map(f=>BOOL.includes(f)?(r[f]?'نعم':'لا'):r[f]??''))].map(l=>l.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-const feed=()=>DEMO&&$('fr').contentWindow?.postMessage({menuCsv:csv()},'*');
+const feed=()=>$('fr').contentWindow?.postMessage({menuCsv:csv()},'*');
 $('fr').addEventListener('load',feed);
 const wide=matchMedia('(min-width:1080px)');
 const frame=()=>{if(!$('fr').getAttribute('src'))$('fr').src=C.menu};
